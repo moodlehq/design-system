@@ -501,3 +501,50 @@
   align-items: flex-start;
   /* No position:relative needed — the menu is portaled via FloatingPortal */
 }
+
+/* ------------------------------------------------------------------ */
+/* Forced colors (Windows High Contrast)                               */
+/* ------------------------------------------------------------------ */
+
+/* Chevrons, the selection check and the list circle are masks over
+   background-color, and the divider is a background-color line. Forced
+   colors repaints all of them to Canvas, so the trigger loses its affordance
+   and selected/submenu cues vanish. Opt them out and paint them with system
+   colour keywords. currentColor can't be used: once opted out it resolves to
+   the unforced token colour, e.g. white on the dark trigger. */
+@media (forced-colors: active) {
+  .mds-dropdown-trigger__chevron,
+  .mds-dropdown-item__check,
+  .mds-dropdown-item__chevron-right {
+    forced-color-adjust: none;
+    background-color: ButtonText;
+  }
+
+  .mds-dropdown-trigger:disabled .mds-dropdown-trigger__chevron,
+  .mds-dropdown-item:disabled .mds-dropdown-item__check,
+  .mds-dropdown-item[aria-disabled='true'] .mds-dropdown-item__check,
+  .mds-dropdown-item[aria-disabled='true'] .mds-dropdown-item__chevron-right {
+    background-color: GrayText;
+  }
+
+  /* List items are aria-disabled only for read-only semantics; like the
+     normal-mode rule above, keep their indicator at full strength. */
+  .mds-dropdown-item--list[aria-disabled='true'] .mds-dropdown-item__check {
+    background-color: ButtonText;
+  }
+
+  .mds-dropdown-divider {
+    forced-color-adjust: none;
+    background-color: GrayText;
+  }
+
+  /* The open outlined trigger sets inverse (near-white) text on a dark fill.
+     Forced colors repaints the fill to ButtonFace and the text to ButtonText,
+     but the computed colour stays the token value, so axe reports a 1.05:1
+     false positive. Set it explicitly so the computed value matches what renders. */
+  /* [class] lifts specificity to 4 to tie the .btn-outline-secondary open rule;
+     this block comes later, so it wins. */
+  .mds-dropdown-trigger--open.mds-btn.btn[class] {
+    color: ButtonText;
+  }
+}
