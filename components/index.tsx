@@ -96,6 +96,13 @@ export type {
   SelectProps,
 } from './select/index.js';
 
+export { Spinner } from './spinner/index.js';
+export type {
+  SpinnerAppearance,
+  SpinnerProps,
+  SpinnerSize,
+} from './spinner/index.js';
+
 export { Switch } from './switch/index.js';
 export type { SwitchProps } from './switch/index.js';
 
