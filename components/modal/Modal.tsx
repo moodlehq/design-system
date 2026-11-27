@@ -1,0 +1,298 @@
+import {
+  FloatingFocusManager,
+  FloatingPortal,
+  useDismiss,
+  useFloating,
+  useInteractions,
+  useMergeRefs,
+  useRole,
+} from '@floating-ui/react';
+import type { HTMLAttributes, ReactNode, RefObject } from 'react';
+import { forwardRef, useEffect, useId, useLayoutEffect, useState } from 'react';
+import { Backdrop } from '../_internal/Backdrop';
+import type { ButtonProps } from '../button';
+import { Button } from '../button';
+import type { CheckboxProps } from '../checkbox';
+import { Checkbox } from '../checkbox';
+import { CloseButton } from '../close-button';
+import type { LinkProps } from '../link';
+import { Link } from '../link';
+
+/** ARIA role of the modal: `dialog`, or `alertdialog` when it needs an immediate answer. */
+export type ModalRole = 'dialog' | 'alertdialog';
+
+/** Action button in the modal footer. The label is required and has no default. */
+export interface ModalAction extends Omit<
+  ButtonProps,
+  'label' | 'variant' | 'size' | 'startIcon' | 'endIcon'
+> {
+  /** Visible button text. Use a specific verb that matches the title. */
+  label: string;
+}
+
+/**
+ * The secondary action. `onClick` is required: the Modal never closes itself,
+ * so the consumer decides what the action does (usually calling the same
+ * handler as `onClose`).
+ */
+export interface ModalSecondaryAction extends ModalAction {
+  /** Called when the action is clicked. Close the modal here if the action is a way back. */
+  onClick: NonNullable<ButtonProps['onClick']>;
+}
+
+/** The primary action. Use `danger` only when the action is destructive and hard to undo. */
+export interface ModalPrimaryAction extends ModalAction {
+  /** Visual style of the primary action: `primary` or `danger`. Defaults to `primary`. */
+  variant?: 'primary' | 'danger';
+}
+
+/**
+ * The one optional footer element: plain `supporting-text`, a low-prominence
+ * `button`, a `link` or a `checkbox`. Pick it with `kind`. It is not a slot.
+ */
+export type ModalFooterContent =
+  | {
+      /** Short note or status about the task. Plain text only. */
+      kind: 'supporting-text';
+      /** Pre-translated text shown in the footer. */
+      text: string;
+    }
+  | ({ kind: 'button' } & ModalAction)
+  | ({ kind: 'link' } & Omit<LinkProps, 'variant'>)
+  | ({ kind: 'checkbox' } & CheckboxProps);
+
+/** Props for Modal. */
+export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
+  /** Whether the modal is open. The modal is controlled: update it from `onClose`. */
+  open: boolean;
+  /** Called when people close the modal with the Close button, Esc or an outside click. */
+  onClose: () => void;
+  /** Pre-translated title. Rendered as an `h2` and used as the modal's accessible name. */
+  title: string;
+  /** Pre-translated accessible name for the Close button. */
+  closeAriaLabel: string;
+  /** Content slot for the body. Start any headings at level 3. */
+  children?: ReactNode;
+  /** The action that completes the task the title names. Always shown. */
+  primaryAction: ModalPrimaryAction;
+  /**
+   * The other answer to the title's question. Leave out when there is no other
+   * answer. It never closes the modal on its own: `onClick` is required, so
+   * call `onClose` (or your own close handler) from it when it is a way back.
+   */
+  secondaryAction?: ModalSecondaryAction;
+  /** One optional footer element, shown beside the actions (above them on small screens). */
+  footerContent?: ModalFooterContent;
+  /**
+   * Use `alertdialog` for a confirmation that needs an immediate answer. Link
+   * the confirmation's short message to the modal with `aria-describedby`, so
+   * it is read with the title.
+   */
+  role?: ModalRole;
+  /** Element to focus on open instead of the first interactive control, such as the least destructive action. */
+  initialFocusRef?: RefObject<HTMLElement | null>;
+}
+
+const allowedRoles: ModalRole[] = ['dialog', 'alertdialog'];
+
+// Outside clicks are ignored while the body holds input so a stray click never
+// discards what people have typed. Hidden inputs hold no user input.
+const INPUT_SELECTOR =
+  'input:not([type="hidden"]), select, textarea, [contenteditable]:not([contenteditable="false"])';
+
+// Drops the `kind` discriminator so the rest can be spread onto the component.
+// The cast is safe: `kind` is the only key removed, and Omit<T, 'kind'> is
+// exactly the remaining shape.
+const withoutKind = <T extends { kind: string }>(value: T): Omit<T, 'kind'> => {
+  const rest: Partial<T> = { ...value };
+  delete rest.kind;
+  return rest as Omit<T, 'kind'>;
+};
+
+const renderFooterContent = (footerContent: ModalFooterContent) => {
+  switch (footerContent.kind) {
+    case 'supporting-text':
+      return <p className="mds-modal__supporting-text">{footerContent.text}</p>;
+    case 'button': {
+      const buttonProps = withoutKind(footerContent);
+      return <Button variant="ghost" size="lg" {...buttonProps} />;
+    }
+    case 'link': {
+      const linkProps = withoutKind(footerContent);
+      return <Link variant="primary" {...linkProps} />;
+    }
+    case 'checkbox': {
+      const checkboxProps = withoutKind(footerContent);
+      return <Checkbox {...checkboxProps} />;
+    }
+    default:
+      return null;
+  }
+};
+
+/** Dialog that sits on top of the page for one short, focused task and asks people to respond before they carry on. Not for passive feedback (toast), short help (popover), a task that needs the page usable (drawer) or multi-step work (full page). */
+export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
+  {
+    open,
+    onClose,
+    title,
+    closeAriaLabel,
+    children,
+    primaryAction,
+    secondaryAction,
+    footerContent,
+    role,
+    initialFocusRef,
+    className,
+    ...props
+  },
+  ref,
+) {
+  const titleId = useId();
+  // State, not a ref: FloatingPortal mounts its children one render after `open`
+  // turns true, so effects that depend on the body must re-run when it appears.
+  const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null);
+  const [isBodyScrollable, setIsBodyScrollable] = useState(false);
+  // FloatingPortal mounts under document.body, so the modal does not inherit
+  // direction from a local `dir` wrapper (only from the document). A hidden
+  // anchor rendered in place gives us the direction the caller is in, and it is
+  // mirrored onto the portaled overlay, as Dropdown does for its menu. The
+  // anchor is a `<span>`, so render Modal outside `<table>`, `<tbody>` and
+  // `<ul>`/`<ol>` parents, where a span child is invalid DOM nesting.
+  const [anchorEl, setAnchorEl] = useState<HTMLSpanElement | null>(null);
+  const [direction, setDirection] = useState<'ltr' | 'rtl'>('ltr');
+
+  useEffect(() => {
+    if (import.meta.env.DEV && role && !allowedRoles.includes(role)) {
+      console.warn(
+        `[MDS Modal] Invalid role "${role}". Falling back to "dialog". Allowed: ${allowedRoles.join(', ')}`,
+      );
+    }
+  }, [role]);
+
+  const resolvedRole: ModalRole =
+    role && allowedRoles.includes(role) ? role : 'dialog';
+
+  // A scrolling region with no focusable content can't be scrolled with the
+  // keyboard (WCAG 2.1.1), so the body only becomes a tab stop while it overflows.
+  useLayoutEffect(() => {
+    if (!bodyEl) {
+      return undefined;
+    }
+    const measure = () =>
+      setIsBodyScrollable(bodyEl.scrollHeight > bodyEl.clientHeight);
+    // Measure once now: the observer's first callback arrives a frame later,
+    // which leaves a scrollable body unreachable by keyboard until then.
+    measure();
+    if (typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(bodyEl);
+    return () => observer.disconnect();
+  }, [bodyEl]);
+
+  useLayoutEffect(() => {
+    if (anchorEl) {
+      setDirection(
+        getComputedStyle(anchorEl).direction === 'rtl' ? 'rtl' : 'ltr',
+      );
+    }
+  }, [anchorEl]);
+
+  const { refs, context } = useFloating({
+    open,
+    onOpenChange: (nextOpen) => {
+      if (!nextOpen) {
+        onClose();
+      }
+    },
+  });
+
+  const dismiss = useDismiss(context, {
+    // Esc always closes. Outside click only closes a modal without input.
+    outsidePress: () => !bodyEl || !bodyEl.querySelector(INPUT_SELECTOR),
+  });
+  const floatingRole = useRole(context, { role: resolvedRole });
+  const { getFloatingProps } = useInteractions([dismiss, floatingRole]);
+
+  const mergedRef = useMergeRefs([refs.setFloating, ref]);
+
+  if (!open) {
+    return null;
+  }
+
+  const classes = ['mds-modal'];
+  if (className) {
+    classes.push(className);
+  }
+
+  const { variant: primaryVariant = 'primary', ...primaryProps } =
+    primaryAction;
+
+  return (
+    <>
+      <span ref={setAnchorEl} hidden aria-hidden="true" />
+      <FloatingPortal>
+        <Backdrop lockScroll className="mds-modal__overlay" dir={direction}>
+          {/* modal + outsideElementsInert make the page behind inert, not just aria-hidden. */}
+          <FloatingFocusManager
+            context={context}
+            modal
+            outsideElementsInert
+            initialFocus={initialFocusRef ?? 0}
+            returnFocus
+          >
+            <div
+              ref={mergedRef}
+              className={classes.join(' ')}
+              aria-labelledby={titleId}
+              aria-modal="true"
+              {...getFloatingProps(props)}
+            >
+              <div className="mds-modal__header">
+                <h2 id={titleId} className="mds-modal__title">
+                  {title}
+                </h2>
+                <CloseButton
+                  className="mds-modal__close"
+                  aria-label={closeAriaLabel}
+                  onClick={onClose}
+                />
+              </div>
+              <div
+                ref={setBodyEl}
+                className="mds-modal__body"
+                tabIndex={isBodyScrollable ? 0 : undefined}
+              >
+                {children}
+              </div>
+              <div className="mds-modal__footer">
+                {footerContent && (
+                  <div className="mds-modal__footer-content">
+                    {renderFooterContent(footerContent)}
+                  </div>
+                )}
+                <div className="mds-modal__actions">
+                  {secondaryAction && (
+                    <Button
+                      variant="outline-secondary"
+                      size="lg"
+                      {...secondaryAction}
+                    />
+                  )}
+                  <Button
+                    variant={primaryVariant}
+                    size="lg"
+                    {...primaryProps}
+                  />
+                </div>
+              </div>
+            </div>
+          </FloatingFocusManager>
+        </Backdrop>
+      </FloatingPortal>
+    </>
+  );
+});
+Modal.displayName = 'Modal';

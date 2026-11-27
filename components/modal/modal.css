@@ -1,0 +1,201 @@
+.mds-modal__overlay {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* 16 px margin on each side on small screens, per ZeroHeight. */
+  padding: var(--mds-spacing-md);
+  /* The dim and blur come from the shared Backdrop (_internal/backdrop.css). */
+  /* No z-index tokens exist. Sits in Bootstrap's modal layer (1055), below
+     Tooltip (1080) so tooltips inside the modal stay visible. */
+  z-index: 1055;
+}
+
+.mds-modal {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  /* sm: fills the screen or container width, at least 300 px. */
+  inline-size: 100%;
+  min-inline-size: 300px; /* Figma and ZeroHeight define the sm minimum as fixed 300 px. */
+  /* sm: leaves a strip of the page visible. 64 px is fixed in ZeroHeight. */
+  max-block-size: calc(100dvh - 64px);
+  overflow: hidden;
+  border-radius: var(--mds-border-radius-xl);
+  background-color: var(--mds-bg-surface-default);
+  color: var(--mds-text-default);
+  font-family: var(--mds-font-family-base);
+  letter-spacing: var(--mds-letter-spacing-default);
+}
+
+/* The scrim gives the modal its edge, but forced-colors replaces author colours,
+   so the modal and the page behind both become Canvas and the edge vanishes.
+   A border drawn only in forced-colors keeps the normal design unchanged
+   (WCAG 1.4.11: the modal's edge must stay visible). */
+@media (forced-colors: active) {
+  .mds-modal {
+    border: var(--mds-stroke-weight-sm) solid CanvasText;
+  }
+}
+
+/* A focused dialog surface shows no ring: focus moves to a control inside it. */
+.mds-modal:focus {
+  outline: none;
+}
+
+.mds-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--mds-spacing-xs);
+  flex: 0 0 auto;
+  padding-block: var(--mds-spacing-lg) var(--mds-spacing-xs);
+  padding-inline: var(--mds-spacing-md);
+}
+
+.mds-modal__title.mds-modal__title {
+  margin: 0;
+  /* A long title wraps; it never truncates. */
+  overflow-wrap: anywhere;
+  font-size: var(--mds-font-size-headings-6);
+  font-weight: var(--mds-font-weight-medium);
+  line-height: var(--mds-line-height-headings-6);
+  color: var(--mds-text-default);
+}
+
+/* sm uses the small Close button. CloseButton sizes by prop, and the modal's
+   size follows the viewport, so the sm dimensions are applied here in CSS. */
+.mds-modal__close.mds-close-button.btn-close.mds-close-button--md {
+  flex: 0 0 auto;
+  inline-size: var(--mds-icons-sm);
+  block-size: var(--mds-icons-sm);
+}
+
+.mds-modal__close.mds-close-button.btn-close.mds-close-button--md::before {
+  inline-size: var(--mds-icons-xxs);
+  block-size: var(--mds-icons-xxs);
+}
+
+/* ZeroHeight: the Close button's target is at least 24 x 24 px. Figma draws the
+   icon at 16 px (sm) or 20 px (md), so an invisible pseudo-element extends the
+   hit area without moving or resizing the icon. Insets of 50% minus half the
+   target size centre it on every side, in LTR and RTL alike. Auto margins don't
+   work here: a box larger than its container only overflows towards the end. */
+.mds-modal__close.mds-close-button.btn-close {
+  position: relative;
+}
+
+.mds-modal__close.mds-close-button.btn-close::after {
+  content: '';
+  position: absolute;
+  /* ZeroHeight defines the minimum target as a fixed 24 x 24 px (half is 12 px). */
+  inset: calc(50% - 12px);
+}
+
+.mds-modal__body {
+  flex: 1 1 auto;
+  /* Lets the body shrink and scroll while header and footer stay in view. */
+  min-block-size: 0;
+  overflow-y: auto;
+  padding-block: var(--mds-spacing-xs);
+  padding-inline: var(--mds-spacing-md);
+}
+
+.mds-modal__body:focus-visible {
+  outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+  outline-offset: calc(-1 * var(--mds-stroke-weight-md));
+  box-shadow: none;
+}
+
+.mds-modal__footer {
+  /* sm: footer content sits above the actions. */
+  display: flex;
+  flex-direction: column;
+  gap: var(--mds-spacing-md);
+  flex: 0 0 auto;
+  padding: var(--mds-spacing-md);
+  border-block-start: var(--mds-stroke-weight-sm) solid
+    var(--mds-border-default);
+}
+
+.mds-modal__footer-content {
+  padding-block: var(--mds-spacing-xxs);
+}
+
+.mds-modal__supporting-text {
+  margin: 0;
+  font-size: var(--mds-font-size-paragraph-small);
+  line-height: var(--mds-line-height-paragraph-small);
+  color: var(--mds-text-subtle);
+}
+
+.mds-modal__actions {
+  display: flex;
+  /* sm: stacked at full width with the primary on top, per the ZeroHeight Button
+     page. The DOM order stays secondary then primary (the md row order), so
+     column-reverse flips only the visual order. Tab order therefore runs
+     bottom to top on sm. */
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: var(--mds-spacing-xs);
+}
+
+/* Button has no width variant yet, so the modal makes the actions full width. */
+.mds-modal__actions > .mds-btn {
+  flex: 0 0 auto;
+  min-inline-size: 0;
+}
+
+/* Breakpoints mirror Bootstrap's sm (576 px) and lg (992 px). CSS custom
+   properties can't be used in media queries, so the values are literal. */
+@media (min-width: 576px) {
+  /* md: up to 500 px wide, and the height fits the content up to 560 px. */
+  .mds-modal {
+    inline-size: auto;
+    max-inline-size: 500px; /* Figma and ZeroHeight define the md maximum as fixed 500 px. */
+    max-block-size: 560px; /* Figma defines the md/lg overall maximum as fixed 560 px. */
+  }
+
+  .mds-modal__title.mds-modal__title {
+    font-size: var(--mds-font-size-headings-5);
+    line-height: var(--mds-line-height-headings-5);
+  }
+
+  .mds-modal__close.mds-close-button.btn-close.mds-close-button--md {
+    inline-size: var(--mds-icons-md);
+    block-size: var(--mds-icons-md);
+  }
+
+  .mds-modal__close.mds-close-button.btn-close.mds-close-button--md::before {
+    inline-size: var(--mds-icons-xs);
+    block-size: var(--mds-icons-xs);
+  }
+
+  .mds-modal__footer {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .mds-modal__footer-content {
+    flex: 1 1 0;
+    min-inline-size: 0;
+  }
+
+  .mds-modal__actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+  }
+
+  .mds-modal__actions > .mds-btn {
+    flex: 0 0 auto;
+  }
+}
+
+@media (min-width: 992px) {
+  /* lg: from 500 to 800 px wide. */
+  .mds-modal {
+    min-inline-size: 500px; /* ZeroHeight defines the lg range as a fixed 500 to 800 px. */
+    max-inline-size: 800px; /* Figma and ZeroHeight define the lg maximum as fixed 800 px. */
+  }
+}
