@@ -2,7 +2,7 @@
 component: Combobox
 slug: combobox
 package: "@moodlehq/design-system@5.6.0"
-status: In progress
+status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/37396a-combobox
 import: @moodlehq/design-system/components/combobox
 types: dist/components/combobox/index.d.ts
@@ -18,6 +18,27 @@ A search field that opens a list of options. People type to narrow the list, the
 
 Select · Dropdown · Search · Input
 
+## Accessibility
+
+- Keyboard:
+  - `Tab`: Moves focus to the field. When the menu is open, adds the highlighted item as a tag, closes the menu, and moves focus on
+  - `Shift` + `Tab`: Moves focus back, reaching each tag's close button
+  - `Arrow Down`: Menu closed: opens the menu and highlights the first item. Menu open: highlights the next item, skipping disabled items
+  - `Arrow Up`: Menu closed: opens the menu and highlights the last item. Menu open: highlights the previous item
+  - `Alt` + `Arrow Down`: Opens the menu without highlighting an item
+  - `Enter`: Adds the highlighted item as a tag. The menu stays open
+  - `Escape`: Closes the menu and clears any typed text. Chosen tags stay
+  - `Home` / `End`: Moves the text cursor to the start / end of the typed text
+  - `Enter` / `Space` on a tag's close button: Removes that value and returns focus to the field
+- Role: Not documented
+- Required attributes:
+  - The field needs an accessible name via its label, or `aria-label` when Show label is off. Focus stays on the field. The highlighted item is tracked with `aria-activedescendant`, which is cleared when the menu closes. Disabled items expose `aria-disabled="true"`. They remain in the accessibility tree so the list structure is preserved. The chevron needs an `aria-label`, for example "Show options". Invalid fields use `aria-invalid="true"`, with the error message linked via `aria-describedby`. Required fields use `aria-required="true"`.
+- Announced:
+  - Open/close state is announced through `aria-expanded` on the field.
+  - After filtering, announce the number of results through a polite live region, for example "5 results available".
+  - Announce loading ("Loading results") and no results ("No matches for 'Jsoe'") through the same live region.
+  - Announce each change to the chosen values, for example "Jessica Parker added" or "Jessica Parker removed".
+- Focus: Not documented
 
 ## Props
 
@@ -216,6 +237,54 @@ Every item in the menu is the same `combobox.item`. Its content comes from a nes
 * Each tag's close button names what it removes ("Remove Jessica Parker"), not a generic "Close".
 * The chevron has its own accessible name, for example "Show options".
 
+## Code
+
+### Implementation
+
+Use the panel below to test every prop, state, and variant of this component interactively. Changes you make here are reflected in the code snippet, so you can copy exactly what you need. For the full list of props and detailed documentation, click **View in Storybook**.
+
+[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-combobox--default)
+
+### Accessibility implementation
+
+#### Keyboard interaction
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves focus to the field. When the menu is open, adds the highlighted item as a tag, closes the menu, and moves focus on |
+| `Shift` + `Tab` | Moves focus back, reaching each tag's close button |
+| `Arrow Down` | Menu closed: opens the menu and highlights the first item. Menu open: highlights the next item, skipping disabled items |
+| `Arrow Up` | Menu closed: opens the menu and highlights the last item. Menu open: highlights the previous item |
+| `Alt` + `Arrow Down` | Opens the menu without highlighting an item |
+| `Enter` | Adds the highlighted item as a tag. The menu stays open |
+| `Escape` | Closes the menu and clears any typed text. Chosen tags stay |
+| `Home` / `End` | Moves the text cursor to the start / end of the typed text |
+| `Enter` / `Space` on a tag's close button | Removes that value and returns focus to the field |
+
+#### ARIA
+
+* Roles:
+    * The field uses `role="combobox"` with `aria-expanded` reflecting the open state, `aria-controls` pointing to the menu, and `aria-autocomplete="list"`.
+    * The menu uses `role="listbox"`, labelled by the field's label, with `aria-multiselectable="true"`.
+    * Items use `role="option"` with `aria-selected` reflecting whether the value is chosen.
+    * The chevron is a native `button`, removed from the tab order with `tabindex="-1"`.
+    * Each tag's close button is a native `button`, following the [Tag](/25b418-tag) page.
+* Required attributes:
+    * The field needs an accessible name via its label, or `aria-label` when Show label is off.
+    * Focus stays on the field. The highlighted item is tracked with `aria-activedescendant`, which is cleared when the menu closes.
+    * Disabled items expose `aria-disabled="true"`. They remain in the accessibility tree so the list structure is preserved.
+    * The chevron needs an `aria-label`, for example "Show options".
+    * Invalid fields use `aria-invalid="true"`, with the error message linked via `aria-describedby`. Required fields use `aria-required="true"`.
+* Optional attributes:
+    * The avatar image should be `aria-hidden="true"` or use `alt=""` so the accessible name comes from the visible text.
+
+#### Dynamic announcements
+
+* Open/close state is announced through `aria-expanded` on the field.
+* After filtering, announce the number of results through a polite live region, for example "5 results available".
+* Announce loading ("Loading results") and no results ("No matches for 'Jsoe'") through the same live region.
+* Announce each change to the chosen values, for example "Jessica Parker added" or "Jessica Parker removed".
+
 ## Specs
 
 ### Anatomy
@@ -248,7 +317,7 @@ The item is the wrapper for every row in the menu. Every item shares the same st
 * Filtering ignores case and accents, and matches anywhere in the label: "jose" finds "José".
 * If the user leaves the field with text that doesn't match an option, the text is cleared and the chosen tags stay. Typed text never becomes a value on its own.
 * Show the loading message straight away while results load, so a slow connection doesn't look like a broken field.
-* Cursor: text cursor in the field, pointer on items and on each tag's close button, not-allowed on disabled items.
+* Cursor: text cursor in the field, pointer on items and on each tag's close button.
 
 ### Responsive behaviour
 

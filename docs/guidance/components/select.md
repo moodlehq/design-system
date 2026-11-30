@@ -2,7 +2,7 @@
 component: Select
 slug: select
 package: "@moodlehq/design-system@5.6.0"
-status: In progress
+status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/013ac0-select
 import: @moodlehq/design-system/components/select
 types: dist/components/select/index.d.ts
@@ -18,6 +18,22 @@ A form field for choosing one option from a short, fixed list, using the browser
 
 Radio group · Switch · Combobox · Choicebox · Dropdown
 
+## Accessibility
+
+- Keyboard:
+  - `Tab`: Moves focus to the field.
+  - `Shift + Tab`: Moves focus to the previous interactive element.
+  - `Space` / `Enter` / `Down arrow` (closed): Opens the native option list. Exact key and visual behaviour is controlled by the browser or OS, not custom-built.
+  - `Up` / `Down arrow` (open): Moves the highlighted option.
+  - `Enter` (open): Commits the highlighted option and closes the list.
+  - `Escape` (open): Closes the list without changing the value.
+  - Typing a letter: Jumps to the next option starting with that character, native browser behaviour.
+- Role:
+  - native `<select>`. The browser exposes this to assistive technology on its own, don't build a custom `role="listbox"` or `role="combobox"` widget for it, that pattern belongs to Combobox instead, keeping the two disambiguated for people and for AI code generators alike.
+- Required attributes:
+  - accessible name via `<label for>` or `aria-labelledby`; pair `isInvalid` with `aria-invalid="true"` and connect the supporting text via `aria-describedby`; pair the Required toggle with the native `required` attribute so validation actually fires.
+- Announced: Not documented
+- Focus: Not documented
 
 ## Props
 
@@ -58,7 +74,7 @@ Select lets people choose one option from a list, tucking the full set of choice
 
 #### ❌ When not to use
 
-* Don't use for 2 to 5 options that people need to see all at once, use [Radio group](https://design.moodle.com/98292f05f/p/366522) instead.
+* Don't use for 2 to 5 options that people need to see all at once, use [Radio group](https://design.moodle.com/98292f05f/p/366522) (`RadioGroup`, exported from `@moodlehq/design-system/components/radio`) instead.
 * Don't use for a single binary yes/no or on/off choice, use [Switch](https://design.moodle.com/98292f05f/p/585368) instead.
 * Don't use when the option list is long enough that typing to filter would genuinely help, or when people need to pick more than one value, that's a [Combobox](https://design.moodle.com/98292f05f/p/37396a) job.
 * Don't use when each option needs a description, an icon, or enough visual weight that a plain text label isn't enough to choose correctly, use [Choicebox](https://design.moodle.com/98292f05f/p/78314c) instead.
@@ -145,6 +161,36 @@ use when each option needs a description, an icon, or enough visual weight that 
 **Switch**
 
 use for a single binary yes/no or on/off choice, not a list of options.
+
+## Code
+
+### Implementation
+
+[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-select--default)
+
+### Accessibility implementation
+
+#### Keyboard interaction
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves focus to the field. |
+| `Shift + Tab` | Moves focus to the previous interactive element. |
+| `Space` / `Enter` / `Down arrow` (closed) | Opens the native option list. Exact key and visual behaviour is controlled by the browser or OS, not custom-built. |
+| `Up` / `Down arrow` (open) | Moves the highlighted option. |
+| `Enter` (open) | Commits the highlighted option and closes the list. |
+| `Escape` (open) | Closes the list without changing the value. |
+| Typing a letter | Jumps to the next option starting with that character, native browser behaviour. |
+
+#### ARIA
+
+* Role: native `<select>`. The browser exposes this to assistive technology on its own, don't build a custom `role="listbox"` or `role="combobox"` widget for it, that pattern belongs to Combobox instead, keeping the two disambiguated for people and for AI code generators alike.
+* Required attributes: accessible name via `<label for>` or `aria-labelledby`; pair `isInvalid` with `aria-invalid="true"` and connect the supporting text via `aria-describedby`; pair the Required toggle with the native `required` attribute so validation actually fires.
+* Optional attributes: `aria-label` when the label is visually hidden; a dedicated `aria-label` on the info icon-button when it's shown.
+
+#### Dynamic announcements 
+
+Selection changes are announced automatically through the browser's own native `<select>` handling, no custom live region is needed for the value change itself. Reserve a live region only for a knock-on effect elsewhere on the page, for example a dependent field appearing after the choice changes.
 
 ## Specs
 
