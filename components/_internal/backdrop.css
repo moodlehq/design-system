@@ -1,0 +1,14 @@
+/* Scrim behind layered surfaces (see Backdrop.tsx).
+   Design decision (Q1, Slack): black at 42% opacity, which gives the modal
+   edge 3:1 against a white page, plus a blur of 8 px.
+   TODO: two tokens (scrim colour and blur) are in a ZeroHeight PR. Replace
+   both literals below with them once they land in tokens/css/. The blur has
+   no existing token (blur-sm is 4 px, blur-md is 16 px). */
+.mds-backdrop {
+  background-color: color-mix(
+    in srgb,
+    var(--mds-color-gray-black) 42%,
+    transparent
+  );
+  backdrop-filter: blur(8px);
+}
