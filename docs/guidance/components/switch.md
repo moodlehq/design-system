@@ -79,7 +79,7 @@ Switch is always binary. There's no indeterminate or multi-select behaviour.
 #### ❌ When not to use
 
 * Don't use a Switch when supporting text is needed to explain the option, or when the selection is submitted as part of a form. Use a [Checkbox](https://design.moodle.com/98292f05f/p/12e8f6) instead.
-* Don't use a Switch when users must choose one option from a mutually exclusive set. Use a [Radio group](https://design.moodle.com/98292f05f/p/366522) instead.
+* Don't use a Switch when users must choose one option from a mutually exclusive set. Use a [Radio group](https://design.moodle.com/98292f05f/p/366522) (`RadioGroup`, exported from `@moodlehq/design-system/components/radio`) instead.
 * Don't use a Switch when the action has irreversible or destructive consequences. Use a button with a confirmation step.
 
 ### Variants

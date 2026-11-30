@@ -70,7 +70,7 @@ Choicebox is a rich selection control for forms and option-picker interfaces. It
 
 #### ❌ When not to use
 
-* Don't use when options are self-explanatory. Use [Radio group](https://design.moodle.com/98292f05f/p/366522) instead.
+* Don't use when options are self-explanatory. Use [Radio group](https://design.moodle.com/98292f05f/p/366522) (`RadioGroup`, exported from `@moodlehq/design-system/components/radio`) instead.
 * Don't use for multi-select scenarios. Use [Checkbox](https://design.moodle.com/98292f05f/p/12e8f6) instead.
 * Don't use for binary on/off settings. Use Switch instead.
 * Don't use when space is constrained and a compact list is more appropriate. Use [Select](https://design.moodle.com/98292f05f/p/013ac0) instead.

@@ -18,7 +18,7 @@ Radio buttons let users select exactly one option from a group of mutually exclu
 
 Radio group · Checkbox · Select · Choicebox
 
-Use instead: Radio group; Checkbox.
+Use instead: Checkbox.
 
 ## Accessibility
 
@@ -89,7 +89,7 @@ Radio buttons always sit inside a [Radio group](https://design.moodle.com/98292f
 
 #### When to use
 
-* Radio buttons are the options inside a [Radio group](https://design.moodle.com/98292f05f/p/366522). To let people choose one option from 2 to 5, use Radio group instead, and don't use radio buttons on their own.
+* Radio buttons are the options inside a [Radio group](https://design.moodle.com/98292f05f/p/366522). To let people choose one option from 2 to 5, use Radio group (`RadioGroup`, exported from `@moodlehq/design-system/components/radio`) instead, and don't use radio buttons on their own.
 * When users must select exactly one option from a predefined list.
 * When users benefit from seeing all options before making a decision. Unlike a [Select](https://design.moodle.com/98292f05f/p/013ac0), radio buttons expose all choices immediately.
 * When the choice is mutually exclusive.
