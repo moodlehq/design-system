@@ -28,6 +28,15 @@
   -webkit-mask-size: 100%;
 }
 
+/* Forced colors replaces author colours, so the mask's background-color (set from
+   `currentColor`) is overridden and the icon paints as Canvas on Canvas. Pinning
+   the colour to a system colour keeps the X visible. */
+@media (forced-colors: active) {
+  .mds-close-button.btn-close::before {
+    background-color: ButtonText;
+  }
+}
+
 .mds-close-button.btn-close:hover {
   color: var(--mds-text-emphasis);
 }
