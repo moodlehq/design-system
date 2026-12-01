@@ -73,7 +73,7 @@
   background-color: transparent;
   border: var(--mds-stroke-weight-sm) solid
     var(--mds-border-interactive-secondary-default);
-  border-radius: var(--mds-border-radius-sm);
+  border-radius: var(--mds-border-radius-md);
 
   /* Animate default -> hover fill; border state changes remain immediate. */
   transition: background-color 150ms ease;
