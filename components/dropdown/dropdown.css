@@ -82,6 +82,10 @@
   border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
   border-radius: var(--mds-border-radius-md);
   overflow: clip;
+  /* The menu is portaled, so inside a Modal (overlay z-index 1055) it would
+     paint behind it and could not be clicked. No z-index tokens exist, so this
+     sits just above the Modal layer and below Tooltip (1080). */
+  z-index: 1060;
 }
 
 /* ------------------------------------------------------------------ */
