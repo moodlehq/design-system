@@ -34,6 +34,13 @@ describe('Modal: Unit Test', () => {
     expect(dialog).toHaveAttribute('aria-modal', 'true');
   });
 
+  it('keeps aria-modal true when a consumer passes aria-modal', () => {
+    // The spread would otherwise let aria-modal={false} turn off the inert and
+    // trap contract.
+    renderModal({ 'aria-modal': false });
+    expect(screen.getByRole('dialog')).toHaveAttribute('aria-modal', 'true');
+  });
+
   it('labels the dialog with the title rendered as an h2', () => {
     renderModal();
     const heading = screen.getByRole('heading', {

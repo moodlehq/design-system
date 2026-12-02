@@ -130,11 +130,10 @@
 
 .mds-modal__actions {
   display: flex;
-  /* sm: stacked at full width with the primary on top, per the ZeroHeight Button
-     page. The DOM order stays secondary then primary (the md row order), so
-     column-reverse flips only the visual order. Tab order therefore runs
-     bottom to top on sm. */
-  flex-direction: column-reverse;
+  /* sm: stacked at full width in DOM order (secondary above primary), so the
+     tab order and the visual order agree (WCAG 2.4.3, 1.3.2). Do not use
+     column-reverse to put the primary on top: it flips only the visual order. */
+  flex-direction: column;
   align-items: stretch;
   gap: var(--mds-spacing-xs);
 }

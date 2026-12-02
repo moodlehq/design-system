@@ -235,7 +235,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
       <span ref={setAnchorEl} hidden aria-hidden="true" />
       <FloatingPortal>
         <Backdrop lockScroll className="mds-modal__overlay" dir={direction}>
-          {/* modal + outsideElementsInert make the page behind inert, not just aria-hidden. */}
+          {/* A div with Floating UI rather than native <dialog>: decided, to match the
+              repo's overlay pattern. modal + outsideElementsInert make the page behind
+              inert, not just aria-hidden. */}
           <FloatingFocusManager
             context={context}
             modal
@@ -247,8 +249,10 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               ref={mergedRef}
               className={classes.join(' ')}
               aria-labelledby={titleId}
-              aria-modal="true"
               {...getFloatingProps(props)}
+              // After the spread so a consumer can't turn it off: aria-modal={false}
+              // would break the inert and focus trap contract this component makes.
+              aria-modal="true"
             >
               <div className="mds-modal__header">
                 <h2 id={titleId} className="mds-modal__title">
