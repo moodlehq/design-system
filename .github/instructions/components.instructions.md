@@ -317,6 +317,19 @@ const feedbackId = invalid && invalidFeedback ? `${id}-feedback` : undefined;
 
 Components that open a floating surface (menus, dropdowns, tooltips, popovers) must use [`@floating-ui/react`](https://floating-ui.com/docs/react) for positioning, portal rendering, and keyboard interaction. Do not reimplement these manually.
 
+### Layer order (z-index)
+
+There are no z-index tokens and none are planned, so overlays use hand-picked values on Bootstrap's scale. Keep to this order so a layer opened from another stays on top:
+
+| Layer               | z-index |
+| ------------------- | ------- |
+| Modal (and overlay) | 1055    |
+| Dropdown menu       | 1060    |
+| Popover             | 1070    |
+| Tooltip             | 1080    |
+
+Only the topmost layer reacts to Esc. A layer that opens above another (Tooltip above Modal) must stop the key reaching the layer beneath it.
+
 ### Required hooks and wrappers
 
 | Concern                                                 | Hook / wrapper                                                               |

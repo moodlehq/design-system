@@ -69,6 +69,16 @@ export type {
 export { Link } from './link';
 export type { LinkProps } from './link';
 
+export { Modal } from './modal';
+export type {
+  ModalAction,
+  ModalFooterContent,
+  ModalPrimaryAction,
+  ModalProps,
+  ModalRole,
+  ModalSecondaryAction,
+} from './modal';
+
 export { NavPill } from './nav-pill';
 export type { NavPillProps } from './nav-pill';
 

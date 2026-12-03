@@ -1,3 +1,4 @@
+@import './_internal/backdrop.css';
 @import './_internal/field-info-button.css';
 @import './_internal/tag-content.css';
 @import './activity-icon/activity-icon.css';
@@ -16,6 +17,7 @@
 @import './input/password-input.css';
 @import './input/search-input.css';
 @import './link/link.css';
+@import './modal/modal.css';
 @import './nav-pill/nav-pill.css';
 @import './pagination/pagination.css';
 @import './progress-bar/progress-bar.css';

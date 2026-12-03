@@ -170,6 +170,8 @@ const PURPOSES: Record<string, string> = {
   input:
     'Single-line text input with label, supporting text, and validation feedback for non-password text-like values that are saved with a form. Not for search — use SearchInput. Multi-line text uses Textarea.',
   link: 'Anchor element with variant and optional icon support.',
+  modal:
+    'Dialog over the page for one short, focused task: confirming an action, a small form, a choice or a message to acknowledge. The page behind is inert until people respond. Not for passive feedback (toast), short contextual help (popover), a task that needs the page usable (drawer) or multi-step work (full page).',
   'nav-pill': 'Compact pill-style navigation link for section switching.',
   pagination: 'Page navigation control.',
   'progress-bar': 'Visual progress indicator with status and label variants.',
