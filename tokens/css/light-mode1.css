@@ -183,6 +183,7 @@
   --mds-breakpoints-lg: 62rem;
   --mds-breakpoints-md: 48rem;
   --mds-breakpoints-sm: 36rem;
+  --mds-background: rgba(0, 0, 0, 0.42);
   --mds-line-height-paragraph-lead: var(--mds-typography-line-height-paragraph-lg); /** Extended line height for large body text. */
   --mds-line-height-paragraph-default: var(--mds-typography-line-height-paragraph-base); /** Comfortable line height for paragraphs. */
   --mds-line-height-paragraph-small: var(--mds-typography-line-height-paragraph-sm); /** Compact line height for small text. */
@@ -352,6 +353,7 @@
   --mds-avatars-md: var(--mds-scale-1000);
   --mds-avatars-sm: var(--mds-scale-800);
   --mds-avatars-xs: var(--mds-scale-600);
+  --mds-blur: var(--mds-scale-300);
   --mds-margin-bottom-paragraph: var(--mds-spacing-md); /** Default margin below a paragraph. */
   --mds-margin-bottom-heading: var(--mds-spacing-xs); /** Default margin below a Headings. */
   --mds-margin-bottom-display: var(--mds-spacing-none); /** Default margin below a Displays. */
@@ -363,5 +365,6 @@
   --mds-border-interactive-danger-default: var(--mds-bg-interactive-danger-default);
   --mds-bg-interactive-secondary-active: var(--mds-bg-interactive-secondary-default);
   --mds-bg-feedback-danger-default: var(--mds-bg-interactive-danger-default);
+  --mds-grid-gutter: var(--mds-spacing-md);
   --mds-focus-default: var(--mds-border-interactive-primary-default);
 }
