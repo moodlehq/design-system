@@ -245,6 +245,13 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     return null;
   }
 
+  // Deliberately no Bootstrap `modal-header`, `modal-body` or `modal-footer`
+  // classes, unlike most MDS components. They are not behaviour-free: they set
+  // flex-wrap, padding and borders from `--bs-modal-*` variables that only exist
+  // under Bootstrap's `.modal`, give `.btn-close` negative margins and add a
+  // margin to every footer child, so each would need resetting. Moodle theme
+  // overrides and Behat selectors for those classes would also restyle the new
+  // layout. `.modal` itself is left out because Bootstrap hides it.
   const classes = ['mds-modal'];
   if (className) {
     classes.push(className);

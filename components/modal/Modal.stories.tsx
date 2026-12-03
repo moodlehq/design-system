@@ -6,12 +6,17 @@ import { Combobox } from '../combobox';
 import { Dropdown, DropdownItemAction } from '../dropdown';
 import { Input } from '../input';
 import { Tooltip } from '../tooltip';
-import type { ModalProps } from './Modal';
+import type { ModalPrimaryAction, ModalProps } from './Modal';
 import { Modal } from './Modal';
+
+// Args that exist only in the stories, not on Modal.
+type StoryOnlyArgs = Pick<DemoProps, 'primaryActionVariant'>;
 
 // open and onClose come from the story args (the Controls and Actions panels).
 type DemoProps = Omit<ModalProps, 'open' | 'onClose'> &
   Partial<Pick<ModalProps, 'open' | 'onClose'>> & {
+    /** Story-only: lifts `primaryAction.variant` into its own control. */
+    primaryActionVariant?: ModalPrimaryAction['variant'];
     /** Story-only: render the modal open on first load. */
     initiallyOpen?: boolean;
     /** Story-only: the story context's `updateArgs`, used to keep the `open` control in step. */
@@ -27,6 +32,7 @@ const ModalDemo = ({
   open: openArg,
   onClose: onCloseArg,
   updateArgs,
+  primaryActionVariant,
   ...args
 }: DemoProps) => {
   const [open, setOpenState] = useState(initiallyOpen);
@@ -71,6 +77,11 @@ const ModalDemo = ({
       <Button label="Open modal" onClick={() => setOpen(true)} />
       <Modal
         {...args}
+        primaryAction={{
+          ...args.primaryAction,
+          // The control wins, so changing it always shows in the modal.
+          variant: primaryActionVariant ?? args.primaryAction.variant,
+        }}
         open={open}
         onClose={close}
         // The Modal never closes from the secondary action, so the demo does it
@@ -163,8 +174,20 @@ const meta = {
     primaryAction: {
       control: { type: 'object' },
       description:
-        'The action that completes the task. Always shown. `variant` is `primary` or `danger`.',
+        'The action that completes the task. Always shown. Edit the `label` here; in the real prop `variant` sits inside this object too, but the story lifts it into the `primaryActionVariant` control below so it is easy to find.',
       table: { type: { summary: 'ModalPrimaryAction' } },
+    },
+    // Story-only: not a Modal prop. ModalDemo merges it into `primaryAction`.
+    primaryActionVariant: {
+      control: { type: 'inline-radio' },
+      options: ['primary', 'danger'],
+      description:
+        'Story control for `primaryAction.variant`. Use `danger` only when the action is destructive and hard to undo.',
+      table: {
+        category: 'primaryAction',
+        type: { summary: 'primary | danger' },
+        defaultValue: { summary: 'primary' },
+      },
     },
     secondaryAction: {
       control: { type: 'object' },
@@ -172,10 +195,24 @@ const meta = {
         'The other answer to the title’s question. Leave out when there is no other answer. `onClick` is required: the Modal never closes itself from this action.',
       table: { type: { summary: 'ModalSecondaryAction' } },
     },
+    // The real prop is an object chosen by `kind`. The story offers a select that
+    // maps each name to a ready-made object, so the options are discoverable.
+    // Story args must equal a mapped object for the select to show it.
     footerContent: {
-      control: { type: 'object' },
+      control: { type: 'select' },
+      options: ['None', 'Supporting text', 'Button', 'Link', 'Checkbox'],
+      mapping: {
+        None: undefined,
+        'Supporting text': {
+          kind: 'supporting-text',
+          text: '4 students selected',
+        },
+        Button: { kind: 'button', label: 'Preview' },
+        Link: { kind: 'link', label: 'What is MoodleNet?', href: '#' },
+        Checkbox: { kind: 'checkbox', label: 'Notify students by email' },
+      },
       description:
-        'One optional footer element, chosen with `kind`: `supporting-text`, `button`, `link` or `checkbox`.',
+        'One optional footer element, chosen with `kind`: `supporting-text`, `button`, `link` or `checkbox`. The story control picks a ready-made example of each.',
       table: { type: { summary: 'ModalFooterContent' } },
     },
     role: {
@@ -201,6 +238,7 @@ const meta = {
     title: 'Publish quiz?',
     closeAriaLabel: 'Close',
     primaryAction: { label: 'Publish' },
+    primaryActionVariant: 'primary',
     secondaryAction: { label: 'Cancel', onClick: () => {} },
     children: 'Students will be able to see it straight away.',
   },
@@ -214,7 +252,7 @@ const meta = {
       updateArgs={updateArgs}
     />
   ),
-} satisfies Meta<typeof Modal>;
+} satisfies Meta<ModalProps & StoryOnlyArgs>;
 
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -345,7 +383,8 @@ export const Confirmation: Story = {
   args: {
     role: 'alertdialog',
     title: 'Delete course?',
-    primaryAction: { label: 'Delete', variant: 'danger' },
+    primaryAction: { label: 'Delete' },
+    primaryActionVariant: 'danger',
     'aria-describedby': 'confirmation-message',
     children: (
       <p id="confirmation-message">
@@ -376,22 +415,6 @@ export const Confirmation: Story = {
  */
 export const FooterContent: Story = {
   parameters: { chromatic: { viewports: [375, 768, 1280] } },
-  argTypes: {
-    footerContent: {
-      control: { type: 'select' },
-      options: ['None', 'Supporting text', 'Button', 'Link', 'Checkbox'],
-      mapping: {
-        None: undefined,
-        'Supporting text': {
-          kind: 'supporting-text',
-          text: '4 students selected',
-        },
-        Button: { kind: 'button', label: 'Preview' },
-        Link: { kind: 'link', label: 'What is MoodleNet?', href: '#' },
-        Checkbox: { kind: 'checkbox', label: 'Notify students by email' },
-      },
-    },
-  },
   args: {
     title: 'Add students?',
     primaryAction: { label: 'Add students' },
