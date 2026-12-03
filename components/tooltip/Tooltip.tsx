@@ -151,7 +151,30 @@ export const Tooltip = ({
   // useClick enables tap-to-toggle on touch devices where hover never fires.
   // ignoreMouse prevents double-firing on pointer devices that also emit click.
   const click = useClick(context, { ignoreMouse: true });
-  const dismiss = useDismiss(context, { outsidePress: true });
+  // Esc is handled below so it only dismisses the tooltip (see the effect).
+  const dismiss = useDismiss(context, {
+    outsidePress: true,
+    escapeKey: false,
+  });
+
+  // A tooltip is the topmost layer, so Esc must dismiss it and nothing beneath
+  // it (WCAG 1.4.13). Floating UI's useDismiss listens on document in the bubble
+  // phase, and so does a Modal underneath, so both would react to one press.
+  // A capture listener on document runs first: it closes the tooltip and stops
+  // the event before any bubble-phase listener (such as the Modal's) sees it.
+  useEffect(() => {
+    if (!isTooltipOpen || isForcedOpen) {
+      return undefined;
+    }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.stopPropagation();
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('keydown', onKeyDown, true);
+    return () => document.removeEventListener('keydown', onKeyDown, true);
+  }, [isTooltipOpen, isForcedOpen]);
   const role = useRole(context, { role: 'tooltip' });
 
   const { getReferenceProps, getFloatingProps } = useInteractions([

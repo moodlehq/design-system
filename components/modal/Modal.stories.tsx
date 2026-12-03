@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { expect, screen, waitFor } from 'storybook/test';
 import { Button } from '../button';
 import { Combobox } from '../combobox';
@@ -14,6 +14,8 @@ type DemoProps = Omit<ModalProps, 'open' | 'onClose'> &
   Partial<Pick<ModalProps, 'open' | 'onClose'>> & {
     /** Story-only: render the modal open on first load. */
     initiallyOpen?: boolean;
+    /** Story-only: the story context's `updateArgs`, used to keep the `open` control in step. */
+    updateArgs?: (args: { open: boolean }) => void;
   };
 
 /**
@@ -24,9 +26,27 @@ const ModalDemo = ({
   initiallyOpen = true,
   open: openArg,
   onClose: onCloseArg,
+  updateArgs,
   ...args
 }: DemoProps) => {
-  const [open, setOpen] = useState(initiallyOpen);
+  const [open, setOpenState] = useState(initiallyOpen);
+  // Keeps the `open` control in step with the modal, so closing it (or opening
+  // it from the trigger) flips the control as well as the other way round.
+  const setOpen = (nextOpen: boolean) => {
+    setOpenState(nextOpen);
+    // Optional: the Vitest story runner has no controls, so no `updateArgs`.
+    updateArgs?.({ open: nextOpen });
+  };
+
+  // The arg defaults to true, but stories that start closed (the docs page and
+  // OpenFromTrigger) would show a control that disagrees with the modal.
+  useEffect(() => {
+    if (!initiallyOpen) {
+      updateArgs?.({ open: false });
+    }
+    // Mount only: later changes are handled by setOpen and the control.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Apply the `open` control when it changes, not on first render: the arg
   // defaults to true, which would reopen the stories that start closed (the
@@ -36,7 +56,7 @@ const ModalDemo = ({
   if (openArg !== previousOpenArg) {
     setPreviousOpenArg(openArg);
     if (openArg !== undefined) {
-      setOpen(openArg);
+      setOpenState(openArg);
     }
   }
 
@@ -187,8 +207,12 @@ const meta = {
   // An open Modal takes focus and covers the viewport, so on the docs page every
   // story starts closed (trigger only). Otherwise each story would steal focus
   // from the last as the page loads.
-  render: (args, { viewMode }) => (
-    <ModalDemo {...args} initiallyOpen={viewMode !== 'docs'} />
+  render: (args, { viewMode, updateArgs }) => (
+    <ModalDemo
+      {...args}
+      initiallyOpen={viewMode !== 'docs'}
+      updateArgs={updateArgs}
+    />
   ),
 } satisfies Meta<typeof Modal>;
 
@@ -253,7 +277,9 @@ export const Default: Story = {
  * `Default` covers the visuals.
  */
 export const OpenFromTrigger: Story = {
-  render: (args) => <ModalDemo {...args} initiallyOpen={false} />,
+  render: (args, { updateArgs }) => (
+    <ModalDemo {...args} initiallyOpen={false} updateArgs={updateArgs} />
+  ),
   parameters: { chromatic: { disableSnapshot: true } },
   play: async ({ canvas, userEvent }) => {
     const trigger = canvas.getByRole('button', { name: 'Open modal' });
@@ -304,12 +330,13 @@ export const NoSecondaryAction: Story = {
  * the least destructive action instead of the first control.
  */
 export const Confirmation: Story = {
-  render: function Render(args, { viewMode }) {
+  render: function Render(args, { viewMode, updateArgs }) {
     const cancelRef = useRef<HTMLButtonElement>(null);
     return (
       <ModalDemo
         {...args}
         initiallyOpen={viewMode !== 'docs'}
+        updateArgs={updateArgs}
         initialFocusRef={cancelRef}
         secondaryAction={{ label: 'Cancel', ref: cancelRef, onClick: () => {} }}
       />
@@ -348,6 +375,7 @@ export const Confirmation: Story = {
  * checkbox is an option about the action. Use the control to switch between them.
  */
 export const FooterContent: Story = {
+  parameters: { chromatic: { viewports: [375, 768, 1280] } },
   argTypes: {
     footerContent: {
       control: { type: 'select' },
@@ -417,7 +445,6 @@ export const Overflow: Story = {
   },
 };
 
-/** With input in the body, an outside click does nothing. Esc still closes it (covered in the unit tests). */
 /**
  * Layers opened from inside the modal: a Dropdown menu, a Tooltip and a Combobox
  * listbox. Each is checked in a real browser (jsdom does not paint) to be the
@@ -494,6 +521,7 @@ export const WithLayers: Story = {
   },
 };
 
+/** With input in the body, an outside click does nothing. Esc still closes it (covered in the unit tests). */
 export const WithForm: Story = {
   args: {
     title: 'Rename section',
@@ -505,6 +533,36 @@ export const WithForm: Story = {
     await screen.findByRole('dialog', { name: 'Rename section' });
     await userEvent.click(document.body);
     await expect(screen.getByRole('dialog')).toBeVisible();
+  },
+};
+
+/** On a short screen (a phone held sideways, 844 x 390) the modal is capped to the viewport height, so the Close button and actions stay reachable and the body scrolls. */
+export const ShortScreen: Story = {
+  parameters: {
+    viewport: {
+      options: {
+        shortScreen: {
+          name: 'Short screen (landscape phone)',
+          styles: { width: '844px', height: '390px' },
+        },
+      },
+    },
+  },
+  globals: { viewport: { value: 'shortScreen', isRotated: false } },
+  args: {
+    title: 'Accept the terms of use?',
+    primaryAction: { label: 'Accept' },
+    children: longMessage,
+  },
+  play: async () => {
+    const dialog = await screen.findByRole('dialog', {
+      name: 'Accept the terms of use?',
+    });
+    // The whole modal, including the Close button and the primary action, fits
+    // inside the viewport instead of running off the top and bottom.
+    const box = dialog.getBoundingClientRect();
+    await expect(box.top).toBeGreaterThanOrEqual(0);
+    await expect(box.bottom).toBeLessThanOrEqual(window.innerHeight);
   },
 };
 

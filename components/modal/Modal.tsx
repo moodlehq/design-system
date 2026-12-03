@@ -94,6 +94,10 @@ export interface ModalProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 const allowedRoles: ModalRole[] = ['dialog', 'alertdialog'];
+const allowedPrimaryVariants: NonNullable<ModalPrimaryAction['variant']>[] = [
+  'primary',
+  'danger',
+];
 
 // Outside clicks are ignored while the body holds input so a stray click never
 // discards what people have typed. Hidden inputs hold no user input.
@@ -115,7 +119,8 @@ const renderFooterContent = (footerContent: ModalFooterContent) => {
       return <p className="mds-modal__supporting-text">{footerContent.text}</p>;
     case 'button': {
       const buttonProps = withoutKind(footerContent);
-      return <Button variant="ghost" size="lg" {...buttonProps} />;
+      // Fixed variant and size come last so untyped callers can't override them.
+      return <Button {...buttonProps} variant="ghost" size="lg" />;
     }
     case 'link': {
       const linkProps = withoutKind(footerContent);
@@ -130,7 +135,7 @@ const renderFooterContent = (footerContent: ModalFooterContent) => {
   }
 };
 
-/** Dialog that sits on top of the page for one short, focused task and asks people to respond before they carry on. Not for passive feedback (toast), short help (popover), a task that needs the page usable (drawer) or multi-step work (full page). */
+/** Dialog that sits on top of the page for one short, focused task and asks people to respond before they carry on. Not for passive feedback (toast), short help (popover), a task that needs the page usable (drawer) or multi-step work (full page). Render Modal outside table and list markup (`<table>`, `<tbody>`, `<ul>`, `<ol>`): it renders a hidden `<span>` where it is declared, which is invalid there. */
 export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   {
     open,
@@ -152,6 +157,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   // State, not a ref: FloatingPortal mounts its children one render after `open`
   // turns true, so effects that depend on the body must re-run when it appears.
   const [bodyEl, setBodyEl] = useState<HTMLDivElement | null>(null);
+  // Inner wrapper around `children`. Once the body reaches its max height its own
+  // box stops changing, so growing content is only visible through this element.
+  const [contentEl, setContentEl] = useState<HTMLDivElement | null>(null);
   const [isBodyScrollable, setIsBodyScrollable] = useState(false);
   // FloatingPortal mounts under document.body, so the modal does not inherit
   // direction from a local `dir` wrapper (only from the document). A hidden
@@ -169,6 +177,18 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
       );
     }
   }, [role]);
+
+  useEffect(() => {
+    if (
+      import.meta.env.DEV &&
+      primaryAction.variant &&
+      !allowedPrimaryVariants.includes(primaryAction.variant)
+    ) {
+      console.warn(
+        `[MDS Modal] Invalid primaryAction.variant "${primaryAction.variant}". Falling back to "primary". Allowed: ${allowedPrimaryVariants.join(', ')}`,
+      );
+    }
+  }, [primaryAction.variant]);
 
   const resolvedRole: ModalRole =
     role && allowedRoles.includes(role) ? role : 'dialog';
@@ -189,8 +209,11 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     }
     const observer = new ResizeObserver(measure);
     observer.observe(bodyEl);
+    if (contentEl) {
+      observer.observe(contentEl);
+    }
     return () => observer.disconnect();
-  }, [bodyEl]);
+  }, [bodyEl, contentEl]);
 
   useLayoutEffect(() => {
     if (anchorEl) {
@@ -227,8 +250,13 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     classes.push(className);
   }
 
-  const { variant: primaryVariant = 'primary', ...primaryProps } =
-    primaryAction;
+  // The prop is typed as a narrow union but JS callers can pass anything, so the
+  // value is checked at runtime and falls back to the safe default.
+  const { variant: requestedVariant, ...primaryProps } = primaryAction;
+  const primaryVariant =
+    requestedVariant && allowedPrimaryVariants.includes(requestedVariant)
+      ? requestedVariant
+      : 'primary';
 
   return (
     <>
@@ -269,7 +297,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                 className="mds-modal__body"
                 tabIndex={isBodyScrollable ? 0 : undefined}
               >
-                {children}
+                <div ref={setContentEl}>{children}</div>
               </div>
               <div className="mds-modal__footer">
                 {footerContent && (
@@ -279,16 +307,18 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                 )}
                 <div className="mds-modal__actions">
                   {secondaryAction && (
+                    // Consumer props first so untyped callers can't override the
+                    // fixed variant and size that keep the button hierarchy.
                     <Button
+                      {...secondaryAction}
                       variant="outline-secondary"
                       size="lg"
-                      {...secondaryAction}
                     />
                   )}
                   <Button
+                    {...primaryProps}
                     variant={primaryVariant}
                     size="lg"
-                    {...primaryProps}
                   />
                 </div>
               </div>

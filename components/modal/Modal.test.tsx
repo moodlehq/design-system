@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { createRef, useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Dropdown, DropdownItemAction } from '../dropdown';
+import { Tooltip } from '../tooltip';
 import type { ModalProps } from './Modal';
 import { Modal } from './Modal';
 
@@ -133,7 +134,99 @@ describe('Modal: Unit Test', () => {
     expect(onClose).toHaveBeenCalledTimes(1);
   });
 
+  describe('primary action variant', () => {
+    it('falls back to primary for an invalid variant and warns in development', () => {
+      const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      renderModal({
+        // A JS caller can pass any string, so cast past the narrow union.
+        primaryAction: {
+          label: 'Publish',
+          variant: 'ghost' as unknown as 'primary',
+        },
+      });
+      expect(screen.getByRole('button', { name: 'Publish' })).toHaveClass(
+        'btn-primary',
+      );
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('Invalid primaryAction.variant "ghost"'),
+      );
+    });
+
+    it('keeps danger', () => {
+      renderModal({ primaryAction: { label: 'Delete', variant: 'danger' } });
+      expect(screen.getByRole('button', { name: 'Delete' })).toHaveClass(
+        'btn-danger',
+      );
+    });
+
+    it('does not let untyped props override the secondary button variant', () => {
+      renderModal({
+        secondaryAction: {
+          label: 'Cancel',
+          onClick: () => {},
+          ...({ variant: 'danger' } as object),
+        },
+      });
+      expect(screen.getByRole('button', { name: 'Cancel' })).toHaveClass(
+        'btn-outline-secondary',
+      );
+    });
+  });
+
+  describe('body scroll observer', () => {
+    it('observes the content wrapper as well as the body', async () => {
+      const observed: Element[] = [];
+      vi.stubGlobal(
+        'ResizeObserver',
+        class {
+          observe = (element: Element) => observed.push(element);
+          disconnect = () => {};
+          unobserve = () => {};
+        },
+      );
+      try {
+        renderModal({ children: <p>Content</p> });
+        const content = (await screen.findByText('Content')).parentElement;
+        await waitFor(() => expect(observed).toContain(content));
+        // The body's own box stops changing at max height, so the inner
+        // wrapper is what reveals content that grows later.
+        expect(observed).toContain(content?.parentElement);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+  });
+
   describe('nested layers', () => {
+    it('closes an open Tooltip on Esc without closing the modal', async () => {
+      const user = userEvent.setup();
+      const onClose = vi.fn();
+      renderModal({
+        onClose,
+        children: (
+          <Tooltip label="More detail">
+            <button type="button">Trigger</button>
+          </Tooltip>
+        ),
+      });
+
+      // The bubble stays mounted and CSS toggles it from `data-open`, which jsdom
+      // can't paint, so the attribute is what shows whether it is open.
+      const tooltip = screen.getByRole('tooltip', { hidden: true });
+      // Hover, not click: focus stays on the Close button, so the key press never
+      // passes through the tooltip's own handlers and only the document-level
+      // Esc listeners see it. That is the case that closed the modal too.
+      await user.hover(screen.getByRole('button', { name: 'Trigger' }));
+      await waitFor(() => expect(tooltip).toHaveAttribute('data-open'));
+
+      await user.keyboard('{Escape}');
+      await waitFor(() => expect(tooltip).not.toHaveAttribute('data-open'));
+      expect(onClose).not.toHaveBeenCalled();
+
+      await user.keyboard('{Escape}');
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
     it('closes an open Dropdown on Esc before it closes the modal', async () => {
       const user = userEvent.setup();
       const onClose = vi.fn();
