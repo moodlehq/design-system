@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.7.0](https://github.com/moodlehq/design-system/compare/design-system-v5.6.0...design-system-v5.7.0) (2026-12-03)
+
+
+### Features
+
+* **tokens:** Add new Scrim tokens and the missing Grid tokens ([#431](https://github.com/moodlehq/design-system/issues/431)) ([46d40fb](https://github.com/moodlehq/design-system/commit/46d40fb87be23c9abd71b7af45cbdb786bf78c4d))
+
 ## [5.6.0](https://github.com/moodlehq/design-system/compare/design-system-v5.5.0...design-system-v5.6.0) (2026-11-25)
 
 
