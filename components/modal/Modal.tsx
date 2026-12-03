@@ -7,7 +7,7 @@ import {
   useMergeRefs,
   useRole,
 } from '@floating-ui/react';
-import type { HTMLAttributes, ReactNode, RefObject } from 'react';
+import type { HTMLAttributes, ReactNode, Ref, RefObject } from 'react';
 import { forwardRef, useEffect, useId, useLayoutEffect, useState } from 'react';
 import { Backdrop } from '../_internal/Backdrop';
 import type { ButtonProps } from '../button';
@@ -28,6 +28,11 @@ export interface ModalAction extends Omit<
 > {
   /** Visible button text. Use a specific verb that matches the title. */
   label: string;
+  /**
+   * Ref to the button. Pass the same ref as `initialFocusRef` to focus the least
+   * destructive action when a confirmation opens.
+   */
+  ref?: Ref<HTMLButtonElement>;
 }
 
 /**

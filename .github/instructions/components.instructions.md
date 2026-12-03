@@ -319,7 +319,7 @@ Components that open a floating surface (menus, dropdowns, tooltips, popovers) m
 
 ### Layer order (z-index)
 
-No z-index tokens exist yet (request them at <https://design.moodle.com/>), so overlays use hand-picked values on Bootstrap's scale. Keep to this order so a layer opened from another stays on top:
+There are no z-index tokens and none are planned, so overlays use hand-picked values on Bootstrap's scale. Keep to this order so a layer opened from another stays on top:
 
 | Layer               | z-index |
 | ------------------- | ------- |
