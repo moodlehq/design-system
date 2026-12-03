@@ -55,8 +55,9 @@
   padding-inline: var(--mds-spacing-sm);
 
   background-color: transparent;
-  border: var(--mds-stroke-weight-sm) solid var(--mds-border-default);
-  border-radius: var(--mds-border-radius-sm);
+  border: var(--mds-stroke-weight-sm) solid
+    var(--mds-border-interactive-secondary-default);
+  border-radius: var(--mds-border-radius-md);
   transition: background-color 150ms ease;
 }
 
@@ -141,7 +142,7 @@
 
 .mds-input[class] .mds-input-field-wrapper:has(.mds-input-field:focus) {
   background-color: var(--mds-bg-surface-default);
-  border-color: var(--mds-border-default);
+  border-color: var(--mds-border-interactive-secondary-default);
 }
 
 .mds-input[class] .mds-input-field-wrapper:has(.mds-input-field:focus-visible) {
@@ -186,7 +187,7 @@
 }
 
 .mds-input[class] .mds-input-field-wrapper:has(.mds-input-field--readonly) {
-  border-color: var(--mds-border-default);
+  border-color: var(--mds-border-interactive-secondary-disabled);
 }
 
 .mds-input[class] .mds-input-field[class]:disabled {
