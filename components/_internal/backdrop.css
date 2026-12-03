@@ -12,3 +12,11 @@
   );
   backdrop-filter: blur(8px);
 }
+
+/* A full-screen blur is costly to paint and reads as transparency, so drop it
+   for people who ask for less. The dim stays, so the modal edge keeps its contrast. */
+@media (prefers-reduced-transparency: reduce) {
+  .mds-backdrop {
+    backdrop-filter: none;
+  }
+}
