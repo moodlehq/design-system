@@ -181,6 +181,7 @@ $mds-breakpoints-xl: 75rem !default;
 $mds-breakpoints-lg: 62rem !default;
 $mds-breakpoints-md: 48rem !default;
 $mds-breakpoints-sm: 36rem !default;
+$mds-scrim-background: rgba(0, 0, 0, 0.42) !default;
 $mds-line-height-paragraph-lead: $mds-typography-line-height-paragraph-lg !default; // Extended line height for large body text.
 $mds-line-height-paragraph-default: $mds-typography-line-height-paragraph-base !default; // Comfortable line height for paragraphs.
 $mds-line-height-paragraph-small: $mds-typography-line-height-paragraph-sm !default; // Compact line height for small text.
@@ -350,6 +351,7 @@ $mds-avatars-lg: $mds-scale-1200 !default;
 $mds-avatars-md: $mds-scale-1000 !default;
 $mds-avatars-sm: $mds-scale-800 !default;
 $mds-avatars-xs: $mds-scale-600 !default;
+$mds-scrim-blur: $mds-scale-300 !default;
 $mds-margin-bottom-paragraph: $mds-spacing-md !default; // Default margin below a paragraph.
 $mds-margin-bottom-heading: $mds-spacing-xs !default; // Default margin below a Headings.
 $mds-margin-bottom-display: $mds-spacing-none !default; // Default margin below a Displays.
@@ -361,4 +363,5 @@ $mds-border-interactive-danger-hover: $mds-bg-interactive-danger-default !defaul
 $mds-border-interactive-danger-default: $mds-bg-interactive-danger-default !default;
 $mds-bg-interactive-secondary-active: $mds-bg-interactive-secondary-default !default;
 $mds-bg-feedback-danger-default: $mds-bg-interactive-danger-default !default;
+$mds-grid-gutter: $mds-spacing-md !default;
 $mds-focus-default: $mds-border-interactive-primary-default !default;
