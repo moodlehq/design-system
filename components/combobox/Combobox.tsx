@@ -405,12 +405,19 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
         // tag inputs. The caret is at the start, so no text is lost.
         handleRemove(chosen[chosen.length - 1].value);
       } else if (event.key === 'Escape') {
+        // One thing per press: close the list, then clear the text, and only
+        // then let Esc reach a surrounding layer such as a Modal. preventDefault
+        // isn't enough: Floating UI's document-level Esc listeners ignore it, so
+        // the native event is stopped before it reaches them. With nothing to
+        // close or clear, Esc passes through untouched.
         if (expanded) {
           event.preventDefault();
+          event.stopPropagation();
           setOpen(false);
           setActiveIndex(null);
         } else if (inputValue) {
           event.preventDefault();
+          event.stopPropagation();
           setInputValue('');
         }
       }
