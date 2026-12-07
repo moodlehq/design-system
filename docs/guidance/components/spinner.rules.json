@@ -1,0 +1,19 @@
+{
+  "component": "Spinner",
+  "slug": "spinner",
+  "must": [],
+  "mustNot": [
+    "Don't use when the total is known or progress can be measured. Use a [Progress bar](/76a5ba-progress-bar) instead.",
+    "Don't use to load content for the first time when its layout is already known. Show a placeholder that matches the layout, and replace it when the content arrives.",
+    "Don't use for waits that finish almost straight away. Show nothing.",
+    "Don't use to cover content with a translucent layer. Show the wait where it happens: a placeholder for a first load, or a spinner next to the item for a save.",
+    "Don't use as a stand-in for an error or an empty state. Show the actual message.",
+    "Don't put other content, such as icons or counts, inside the spinner."
+  ],
+  "useInstead": [
+    "[Progress bar](/76a5ba-progress-bar)"
+  ],
+  "lookAlikes": [
+    "Progress bar"
+  ]
+}
