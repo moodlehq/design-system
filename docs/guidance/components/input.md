@@ -96,7 +96,7 @@ Generated from the component source and CSS, not from ZeroHeight.
 
 - MDS components: button, close-button, tooltip
 
-- Semantic tokens: `--mds-bg-surface-default`, `--mds-bg-surface-strong`, `--mds-border-default`, `--mds-border-interactive-danger-default`, `--mds-border-interactive-primary-default`, `--mds-border-interactive-secondary-default`, `--mds-border-radius-sm`, `--mds-focus-danger`, `--mds-focus-default`, `--mds-font-family-base`, `--mds-font-size-paragraph-default`, `--mds-font-size-paragraph-small`, `--mds-font-weight-bold`, `--mds-font-weight-medium`, `--mds-font-weight-regular`, `--mds-icons-xs`, `--mds-letter-spacing-default`, `--mds-line-height-paragraph-default`, `--mds-line-height-paragraph-small`, `--mds-line-height-paragraph-xs`, `--mds-spacing-sm`, `--mds-spacing-xs`, `--mds-spacing-xxs`, `--mds-stroke-weight-md`, `--mds-stroke-weight-sm`, `--mds-text-danger`, `--mds-text-default`, `--mds-text-muted`, `--mds-text-subtle`
+- Semantic tokens: `--mds-bg-surface-default`, `--mds-bg-surface-strong`, `--mds-border-interactive-danger-default`, `--mds-border-interactive-primary-default`, `--mds-border-interactive-secondary-default`, `--mds-border-interactive-secondary-disabled`, `--mds-border-radius-md`, `--mds-focus-danger`, `--mds-focus-default`, `--mds-font-family-base`, `--mds-font-size-paragraph-default`, `--mds-font-size-paragraph-small`, `--mds-font-weight-bold`, `--mds-font-weight-medium`, `--mds-font-weight-regular`, `--mds-icons-xs`, `--mds-letter-spacing-default`, `--mds-line-height-paragraph-default`, `--mds-line-height-paragraph-small`, `--mds-line-height-paragraph-xs`, `--mds-spacing-sm`, `--mds-spacing-xs`, `--mds-spacing-xxs`, `--mds-stroke-weight-md`, `--mds-stroke-weight-sm`, `--mds-text-danger`, `--mds-text-default`, `--mds-text-muted`, `--mds-text-subtle`
 
 ## Usage
 
@@ -111,8 +111,8 @@ It supports a label, placeholder, filled content, supporting text, validation me
 #### When to use
 
 * Use **Text** for single-line, short values where the expected length is predictable: names, emails, usernames, short labels. **Text** is the default input variant.
-* Use [Password](https://design.moodle.com/98292f05f/p/004fcf-password) when the value should be masked by default with an optional reveal.
-* Use [Search](https://design.moodle.com/98292f05f/p/38ca1d-search) when the person is filtering content, either instantly or through an in-place results list.
+* Use Password when the value should be masked by default with an optional reveal.
+* Use Search when the person is filtering content, either instantly or through an in-place results list.
 
 #### ❌ When not to use
 
@@ -153,7 +153,7 @@ These two are easy to confuse, because neither of them can be edited. Disabled i
 
 #### Type
 
-Input has three types: Text, [Password](https://design.moodle.com/98292f05f/p/004fcf), and [Search](https://design.moodle.com/98292f05f/p/38ca1d).
+Input has three types: Text, Password, and Search.
 
 In code, each type is its own component: `Input`, `PasswordInput` and `SearchInput`. On `Input`, set the HTML type with the `type` prop. If you leave it out, you get `text`.
 
@@ -178,13 +178,13 @@ Pick the right HTML type to give users the correct mobile keyboard, browser vali
 | Do | | | MUST use the tel type for any phone number, including international ones. |
 | Don't | | | MUST NOT use the number type for phone numbers. It strips leading zeros and blocks +. |
 
-##### Password
+**Password**
 
-See [Password](https://design.moodle.com/98292f05f/p/004fcf).
+use when the value should be masked by default, with an optional reveal.
 
-##### Search
+**Search**
 
-See [Search](https://design.moodle.com/98292f05f/p/38ca1d).
+use when the person is filtering content, either instantly or through an in-place results list.
 
 ### Guidelines
 

@@ -33,7 +33,7 @@ In code: `--mds-stroke-weight-sm` (1px), `--mds-stroke-weight-md` (2px), `--mds-
 
 | | `--mds-stroke-weight-sm` Used for fine outlines, subtle dividers or light borders on cards. |
 | :--- | :--- |
-| | `--mds-stroke-weight-md` Used for inputs, containers or lightly emphasised components. |
+| | `--mds-stroke-weight-md` Used for focus rings, containers or lightly emphasised components. |
 | | `--mds-stroke-weight-lg` Not currently used by any component. |
 | | `--mds-stroke-weight-xl` Used for banners or elements needing strong visual emphasis. |
 | | `--mds-stroke-weight-xxl` Used sparingly for highly prominent components or callouts. |
@@ -44,10 +44,10 @@ Radius tokens set the roundness of corners to ensure shape consistency across th
 
 In code: `--mds-border-radius-none` (0), `--mds-border-radius-xs` (4px), `--mds-border-radius-sm` (6px), `--mds-border-radius-md` (8px), `--mds-border-radius-lg` (12px), `--mds-border-radius-xl` (16px), `--mds-border-radius-xxl` (32px) and `--mds-border-radius-pill`.
 
-| | `--mds-border-radius-xs` Used for buttons or inputs in compact components. |
+| | `--mds-border-radius-xs` Used for buttons or compact components. |
 | :--- | :--- |
 | | `--mds-border-radius-sm` Used for cards, panels and standard containers. |
-| | `--mds-border-radius-md` Used when softer curves are needed for visual balance. |
+| | `--mds-border-radius-md` Used for Input, Select and Text area, and when softer curves are needed for visual balance. |
 | | `--mds-border-radius-lg` Used when softer curves are needed for visual balance. |
 | | `--mds-border-radius-xl` Used for overlays, modals or large pill-style buttons. |
 | | `--mds-border-radius-xxl` Used for large tags or rounded panels. |
@@ -61,7 +61,7 @@ It is defined by two properties: colour and stroke weight. The stroke weight is 
 
 #### Examples
 
-* Inputs use`--mds-stroke-weight-md`by default; the focus ring uses `--mds-stroke-weight-md` (2px)
+* Inputs use `--mds-stroke-weight-sm` (1px) by default; the focus ring uses `--mds-stroke-weight-md` (2px)
 * Cards/panels use `--mds-border-radius-md`; pills use`--mds-border-radius-pill`only when shape requires it
 
 #### Accessibility considerations
