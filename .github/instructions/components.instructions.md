@@ -436,6 +436,16 @@ Never use `!important` — always resolve conflicts through specificity or casca
 
 Token naming follows `--mds-{category}-{subcategory}-{modifier}` — for example `--mds-bg-interactive-primary-default`, `--mds-spacing-xs`, `--mds-font-size-paragraph-default`. See `tokens/css/` for the full set.
 
+## Forced colors (Windows High Contrast)
+
+Forced colors repaints every `background-color` to `Canvas`, so anything drawn as a filled background or a CSS mask over `background-color` (icons, state indicators, switch tracks) disappears. Put the fix in a `@media (forced-colors: active)` block at the end of the component's CSS file:
+
+- Paint glyphs with system colour keywords (`ButtonText`, `GrayText`, `Highlight`, `CanvasText`), not `currentColor`. If the element opts out with `forced-color-adjust: none`, `currentColor` resolves to the unforced token colour.
+- Only opt out with `forced-color-adjust: none` where the element is otherwise repainted to `Canvas` and a system colour keyword alone doesn't fix it.
+- Use `--mds-stroke-weight-*` for outline widths. System colour keywords are the one allowed literal colour here.
+- For native-input controls (Checkbox, Radio), `appearance: auto` hands drawing to the OS. Error styling is then carried by the feedback text only.
+- Add a `ForcedColors` story with `parameters.chromatic.forcedColors: 'active'` so Chromatic snapshots it.
+
 ## Focus ring pattern
 
 All MDS components must use `outline` + `outline-offset` for focus rings — **not** `box-shadow` or `border**`. This is a deliberate, documented divergence from Bootstrap's default focus ring pattern and Figma handoff data.

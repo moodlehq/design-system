@@ -475,7 +475,7 @@ export const ForcedColors: Story = {
       source: { code: null },
       description: {
         story:
-          'Forced-colors (Windows High Contrast) snapshot for Chromatic. To check locally, open DevTools → Rendering → "Emulate CSS media feature forced-colors" → active. Checked, indeterminate and unchecked must look different, including when disabled.',
+          'Forced-colors (Windows High Contrast) snapshot for Chromatic. To check locally, open DevTools → Rendering → "Emulate CSS media feature forced-colors" → active. Checked, indeterminate and unchecked must look different, including when disabled, and the invalid checkbox must be outlined.',
       },
     },
   },
@@ -497,6 +497,13 @@ export const ForcedColors: Story = {
         disabled
         defaultChecked
       />
+      <Checkbox
+        {...args}
+        name="fc-invalid"
+        label="Invalid"
+        invalid
+        invalidFeedback="Select this option to continue"
+      />
     </div>
   ),
   play: async ({ canvas }) => {
@@ -506,5 +513,8 @@ export const ForcedColors: Story = {
     await expect(
       canvas.getByRole('checkbox', { name: 'Disabled checked' }),
     ).toBeDisabled();
+    await expect(
+      canvas.getByRole('checkbox', { name: 'Invalid' }),
+    ).toBeInvalid();
   },
 };

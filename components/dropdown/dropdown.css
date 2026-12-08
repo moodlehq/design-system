@@ -509,14 +509,12 @@
 /* Chevrons, the selection check and the list circle are masks over
    background-color, and the divider is a background-color line. Forced
    colors repaints all of them to Canvas, so the trigger loses its affordance
-   and selected/submenu cues vanish. Opt them out and paint them with system
-   colour keywords. currentColor can't be used: once opted out it resolves to
-   the unforced token colour, e.g. white on the dark trigger. */
+   and selected/submenu cues vanish. Paint them with system colour keywords,
+   which forced colors leaves alone. */
 @media (forced-colors: active) {
   .mds-dropdown-trigger__chevron,
   .mds-dropdown-item__check,
   .mds-dropdown-item__chevron-right {
-    forced-color-adjust: none;
     background-color: ButtonText;
   }
 
@@ -534,7 +532,6 @@
   }
 
   .mds-dropdown-divider {
-    forced-color-adjust: none;
     background-color: GrayText;
   }
 

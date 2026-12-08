@@ -442,7 +442,7 @@ export const ForcedColors: Story = {
       source: { code: null },
       description: {
         story:
-          'Forced-colors (Windows High Contrast) snapshot for Chromatic. To check locally, open DevTools → Rendering → "Emulate CSS media feature forced-colors" → active. Selected and unselected must look different, including when disabled.',
+          'Forced-colors (Windows High Contrast) snapshot for Chromatic. To check locally, open DevTools → Rendering → "Emulate CSS media feature forced-colors" → active. Selected and unselected must look different, including when disabled, and the invalid radio must be outlined.',
       },
     },
   },
@@ -465,10 +465,19 @@ export const ForcedColors: Story = {
         disabled
         defaultChecked
       />
+      <Radio
+        {...args}
+        name="fc-invalid"
+        value="a"
+        label="Invalid"
+        invalid
+        invalidFeedback="Please select an option"
+      />
     </div>
   ),
   play: async ({ canvas }) => {
     await expect(canvas.getByRole('radio', { name: 'Selected' })).toBeChecked();
+    await expect(canvas.getByRole('radio', { name: 'Invalid' })).toBeInvalid();
     await expect(
       canvas.getByRole('radio', { name: 'Disabled selected' }),
     ).toBeDisabled();
