@@ -158,7 +158,25 @@ export function propsForPage(
     const others = new Set(
       exports.filter((e) => e.name !== own).map((e) => `${e.name}Props`),
     );
-    return props.filter((p) => !others.has(p.name));
+    const kept = props.filter((p) => !others.has(p.name));
+    // A part that omits keys from a shared base (PasswordInput drops startIcon)
+    // must not leave them in the base's table, or readers will try to pass them.
+    const omitted = new Map<string, Set<string>>();
+    for (const doc of kept) {
+      for (const b of doc.extends ?? []) {
+        if (!b.omit.length) continue;
+        omitted.set(
+          b.name,
+          new Set([...(omitted.get(b.name) ?? []), ...b.omit]),
+        );
+      }
+    }
+    return kept.map((doc) => {
+      const drop = omitted.get(doc.name);
+      return drop
+        ? { ...doc, props: doc.props.filter((p) => !drop.has(p.name)) }
+        : doc;
+    });
   }
   const claimed = new Set(
     allNames
@@ -401,7 +419,9 @@ export function renderComponent(
   const markdown = [
     '---',
     `component: ${name}`,
-    `slug: ${target}`,
+    // The page's own slug, matching its file name. `folder` is where the code lives, shared by parts such as Radio group.
+    `slug: ${slug}`,
+    `folder: ${target}`,
     `package: "${PACKAGE_NAME}@${version}"`,
     `status: ${status}`,
     `source: ${url}`,

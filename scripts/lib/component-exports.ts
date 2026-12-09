@@ -13,6 +13,10 @@ export interface ComponentExport {
   file: string;
 }
 
+// The scripts are one-shot and never edit a barrel mid-run. Without this,
+// matching every page to its exports re-reads every barrel once per page.
+const barrelCache = new Map<string, ComponentExport[]>();
+
 /**
  * Public components a folder exports, read from its index.ts barrel. The barrel
  * is the public surface, so internals such as DropdownContext stay out.
@@ -22,6 +26,14 @@ export function readBarrelExports(
   slug: string,
 ): ComponentExport[] {
   const dir = join(componentsDir, slug);
+  const cached = barrelCache.get(dir);
+  if (cached) return cached;
+  const exports = readFolderExports(dir);
+  barrelCache.set(dir, exports);
+  return exports;
+}
+
+function readFolderExports(dir: string): ComponentExport[] {
   const barrel = findFirstExisting([
     join(dir, 'index.ts'),
     join(dir, 'index.tsx'),

@@ -77,7 +77,7 @@ function partPages(slug: string): Map<string, string> {
   for (const file of fs.readdirSync(GUIDANCE_DIR)) {
     if (!file.endsWith('.md')) continue;
     const md = fs.readFileSync(path.join(GUIDANCE_DIR, file), 'utf-8');
-    if (md.match(/^slug: (.+)$/m)?.[1] !== slug) continue;
+    if (md.match(/^folder: (.+)$/m)?.[1] !== slug) continue;
     const component = md.match(/^component: (.+)$/m)?.[1];
     const exportName = component && pageExport(component, slug, exports);
     if (exportName) out.set(exportName, file.replace(/\.md$/, ''));

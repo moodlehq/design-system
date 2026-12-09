@@ -254,6 +254,44 @@ describe('page-to-export matching', () => {
     ).toEqual(['BaseInputProps', 'PasswordInputProps']);
   });
 
+  it('drops keys a part omits from the shared base table', () => {
+    const prop = (name: string) => ({
+      name,
+      type: 'string',
+      optional: true,
+      description: '',
+    });
+    const props: PropsDoc[] = [
+      {
+        name: 'BaseInputProps',
+        props: [prop('label'), prop('startIcon'), prop('trailingAction')],
+      },
+      {
+        name: 'PasswordInputProps',
+        props: [],
+        extends: [
+          { name: 'BaseInputProps', omit: ['startIcon', 'trailingAction'] },
+        ],
+      },
+      { name: 'InputProps', props: [] },
+    ];
+    const [base] = propsForPage(
+      'Password',
+      'input',
+      ['Input', 'Password'],
+      props,
+    );
+    expect(base.props.map((p) => p.name)).toEqual(['label']);
+    // The main Input page still accepts them, so its base table is untouched.
+    const [mainBase] = propsForPage(
+      'Input',
+      'input',
+      ['Input', 'Password'],
+      props,
+    );
+    expect(mainBase.props).toHaveLength(3);
+  });
+
   it('keeps every props interface when no part has its own page', () => {
     const props = ['Dropdown', 'DropdownItemAction'].map((n) => ({
       name: `${n}Props`,
