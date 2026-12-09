@@ -12,6 +12,8 @@ export interface SubcomponentIndexItem {
   name: string;
   purpose: string;
   exportName: string;
+  /** Guidance page for this part, when it has one of its own (RadioGroup). */
+  guidancePath?: string;
   implementationPath: string;
 }
 
