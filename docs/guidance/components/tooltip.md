@@ -52,6 +52,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### TooltipProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Tooltip text displayed in the popup. Must be a caller-supplied translated string. |

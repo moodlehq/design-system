@@ -66,6 +66,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### BaseInputProps
 
+Extends `InputHTMLAttributes<HTMLInputElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` |  | Visible label text. Must be a caller-supplied translated string. |
@@ -83,24 +85,9 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 | `wrapField` | `(input: ReactElement) => ReactNode` |  | Wraps the native `<input>` inside the field wrapper, between the start icon and the trailing action. Lets consumers such as Combobox render chosen values as siblings of the input within one wrapping flex row. |
 | `inputRequired` | `boolean` |  | Overrides the native `required` attribute on the `<input>` without changing the required asterisk, which follows `required`. Lets consumers such as Combobox keep the field marked required visually while only enforcing it natively when no value has been chosen. |
 
-### InputProps
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `type` | `InputType` |  | Restricts input type to design-system-supported non-password text-like types. |
-
-Allowed values:
-
-- `type`: `email`, `number`, `tel`, `text`, `url`
-
-### PasswordInputProps
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `passwordToggleShowLabel` (required) | `string` |  | Accessible label for the visibility toggle when the password is hidden. |
-| `passwordToggleHideLabel` (required) | `string` |  | Accessible label for the visibility toggle when the password is visible. |
-
 ### SearchInputProps
+
+Extends `BaseInputProps`, except `inputType`, `startIcon`, `type`, `readOnly`, `suppressNativeInvalid`, `wrapperProps`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -78,6 +78,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### ChoiceboxProps
 
+Extends `InputHTMLAttributes<HTMLInputElement>`, except `type`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Required primary label text identifying the option. Keep to 1–5 words for readability. |

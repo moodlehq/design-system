@@ -92,6 +92,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### ButtonProps
 
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` |  | Visible button text. Omit for an icon-only button, and then provide `aria-label` or `aria-labelledby` so it has an accessible name. |

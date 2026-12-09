@@ -57,6 +57,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### ProgressBarProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `value` | `number` | `0` | Current progress value in the range defined by `min` and `max`. |

@@ -56,6 +56,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### FavouriteButtonProps
 
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, except `type`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `selected` | `boolean` | `false` | Whether the item is currently selected as a favourite. Controls the filled/outlined icon state and `aria-pressed`. |

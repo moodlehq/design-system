@@ -49,6 +49,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### CloseButtonProps
 
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, except `type`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `aria-label` (required) | `string` |  | Accessible name announced by screen readers for the close button control. Must be a translated string provided by the caller. |

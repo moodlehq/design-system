@@ -76,6 +76,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### TextareaProps
 
+Extends `TextareaHTMLAttributes<HTMLTextAreaElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` |  | Visible label text. When hideLabel is true this also serves as the aria-label fallback if no explicit aria-label prop is provided. |

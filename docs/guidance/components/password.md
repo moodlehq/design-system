@@ -66,6 +66,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### BaseInputProps
 
+Extends `InputHTMLAttributes<HTMLInputElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` |  | Visible label text. Must be a caller-supplied translated string. |
@@ -83,36 +85,14 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 | `wrapField` | `(input: ReactElement) => ReactNode` |  | Wraps the native `<input>` inside the field wrapper, between the start icon and the trailing action. Lets consumers such as Combobox render chosen values as siblings of the input within one wrapping flex row. |
 | `inputRequired` | `boolean` |  | Overrides the native `required` attribute on the `<input>` without changing the required asterisk, which follows `required`. Lets consumers such as Combobox keep the field marked required visually while only enforcing it natively when no value has been chosen. |
 
-### InputProps
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `type` | `InputType` |  | Restricts input type to design-system-supported non-password text-like types. |
-
-Allowed values:
-
-- `type`: `email`, `number`, `tel`, `text`, `url`
-
 ### PasswordInputProps
+
+Extends `BaseInputProps`, except `inputType`, `startIcon`, `trailingAction`, `type`, `suppressNativeInvalid`, `wrapperProps`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `passwordToggleShowLabel` (required) | `string` |  | Accessible label for the visibility toggle when the password is hidden. |
 | `passwordToggleHideLabel` (required) | `string` |  | Accessible label for the visibility toggle when the password is visible. |
-
-### SearchInputProps
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `clearLabel` (required) | `string` |  | Accessible label for the button that clears the field's current value. |
-| `hideSearchIcon` | `boolean` | `false` | Hides the leading magnifying-glass icon. Only for composites such as Combobox, where the icon is dropped once the field holds chosen values. |
-| `landmark` | `boolean` | `false` | Renders the field's root as a `role="search"` landmark, named by the field's accessible name (`aria-labelledby`, `label`, or `aria-label` when the label is hidden). Give each landmark on a page a unique name so they can be told apart. Use for a page- or site-level search. Leave off for filters inside a table, toolbar, or panel, and when the consumer already wraps the field in `<search>` or `<form role="search">`, so the page doesn't collect redundant or nested landmarks. |
-| `onDebouncedChange` | `(value: string) => void` |  | Called with the field's current value `debounceMs` after the user stops typing — use this (not `onChange`) to trigger the actual search/filter request so instant search doesn't fire on every keystroke. Fires immediately, bypassing the debounce, when the value is cleared. |
-| `debounceMs` | `number` | `DEFAULT_DEBOUNCE_MS` | Debounce interval, in milliseconds, for `onDebouncedChange`. |
-| `trailingAction` | `ReactNode` |  | Extra control rendered after the clear button, at the end of the field (e.g. Combobox's open/close chevron). |
-| `showClear` | `boolean` |  | Overrides when the clear button is shown. By default it shows while the field has text. Pass `true` to keep it available when the field text is empty but the consumer holds other cleared-with-it state (e.g. Combobox's chosen values), or `false` to hide it. Never shown while `disabled`. |
-| `onClear` | `() => void` |  | Called after the clear button is activated and the field text has been cleared. Lets a consumer reset any state it holds alongside the text. |
-| `respectDefaultPrevented` | `boolean` | `false` | When true, a key that the consumer's `onKeyDown` marked handled with `event.preventDefault()` is not also handled by SearchInput (no Escape clear, no Enter block). Off by default, so existing callers that call `preventDefault()` for their own reasons keep today's behaviour. |
 
 ## Built from
 
