@@ -27,6 +27,16 @@
 - [ ] Breaking change assessment complete — no prop, export, or token removed/renamed without a major version bump
 - [ ] Instruction files updated if this change introduces new patterns or anti-patterns
 
+## Design and code drift
+
+<!-- Keep design, docs and code in step. See "Keeping design and code in sync" in .github/CONTRIBUTING.md for which system owns what. Tick "N/A" items by writing why. -->
+
+- [ ] ZeroHeight page updated, or not needed (say why)
+- [ ] Code Connect mapping (`ComponentName.figma.ts`) updated, or not needed
+- [ ] Figma variants match the props and variants in code
+- [ ] Agent guidance regenerated (`npm run build-guidance`), or not needed
+- [ ] New or changed props are reflected in stories
+
 ## Additional Notes
 
 <!-- Add any other context or information reviewers should know -->

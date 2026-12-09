@@ -51,6 +51,16 @@
 
 - [ ] Instruction files updated if this component introduces new patterns or anti-patterns
 
+## Design and code drift (author checklist)
+
+<!-- Keep design, docs and code in step. See "Keeping design and code in sync" in .github/CONTRIBUTING.md for which system owns what. Tick "N/A" items by writing why. -->
+
+- [ ] ZeroHeight page updated, or not needed (say why)
+- [ ] Code Connect mapping (`ComponentName.figma.ts`) updated, or not needed
+- [ ] Figma variants match the props and variants in code
+- [ ] Agent guidance regenerated (`npm run build-guidance`), or not needed
+- [ ] New or changed props are reflected in stories
+
 ## Cross-system parity
 
 - [ ] Component name, prop names, and variant names are consistent across code, Storybook, Figma, and Zeroheight
