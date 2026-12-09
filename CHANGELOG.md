@@ -1,5 +1,24 @@
 # Changelog
 
+## [5.7.0](https://github.com/moodlehq/design-system/compare/design-system-v5.6.0...design-system-v5.7.0) (2026-12-09)
+
+
+### Features
+
+* **Internal:** Add scrim page backdrop component ([c8a2eb7](https://github.com/moodlehq/design-system/commit/c8a2eb7d3082bb5ae8827479c669e6f400d91c20))
+* **Modal:** Introduce Modal ([72fa668](https://github.com/moodlehq/design-system/commit/72fa6682dde0438647e048a2dfe158db7ffb45aa))
+* **Spinner:** Add new Spinner component ([#420](https://github.com/moodlehq/design-system/issues/420)) ([93a8684](https://github.com/moodlehq/design-system/commit/93a8684df144532e16ab6dba3f73853aa91f73fe))
+* **tokens:** Add new Scrim tokens and the missing Grid tokens ([#431](https://github.com/moodlehq/design-system/issues/431)) ([46d40fb](https://github.com/moodlehq/design-system/commit/46d40fb87be23c9abd71b7af45cbdb786bf78c4d))
+
+
+### Bug Fixes
+
+* Add explicit .js extensions to relative imports for NodeNext consumers ([#421](https://github.com/moodlehq/design-system/issues/421)) ([f33c0db](https://github.com/moodlehq/design-system/commit/f33c0dbeb587f7fd641876fce2daa06be899b0e7))
+* **CloseButton:** Show the icon in forced-colors mode ([f6a52f0](https://github.com/moodlehq/design-system/commit/f6a52f0e2b644e4d6795e943d963978f53ad8143))
+* **Combobox:** Keep Esc inside the field until it has nothing to close or clear ([e1593da](https://github.com/moodlehq/design-system/commit/e1593da6dbc3f5948eac12312995179cf31d1ebb))
+* **Dropdown:** Open the menu above the Modal layer ([c30e1d1](https://github.com/moodlehq/design-system/commit/c30e1d1bd96600d21aa47a24530ecee81ef852c0))
+* **Input, Select, Textarea:** Update border and radius tokens ([#428](https://github.com/moodlehq/design-system/issues/428)) ([d95caf2](https://github.com/moodlehq/design-system/commit/d95caf2fee85e20891387d35c5ccedc394657c8b))
+
 ## [5.6.0](https://github.com/moodlehq/design-system/compare/design-system-v5.5.0...design-system-v5.6.0) (2026-11-25)
 
 
