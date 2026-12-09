@@ -1,6 +1,7 @@
 ---
 component: Combobox
 slug: combobox
+folder: combobox
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/37396a-combobox
@@ -73,6 +74,8 @@ Select · Dropdown · Search · Input
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### ComboboxBaseProps
+
+Extends `Pick< SearchInputProps, | 'hideLabel' | 'invalid' | 'invalidFeedback' | 'supportingText' | 'infoTooltipLabel' >`; `InputHTMLAttributes<HTMLInputElement>`, except `value`, `defaultValue`, `onChange`, `type`, `role`, `list`, `children`, `name`, `readOnly`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

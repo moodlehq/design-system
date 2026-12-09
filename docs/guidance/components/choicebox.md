@@ -1,6 +1,7 @@
 ---
 component: Choicebox
 slug: choicebox
+folder: choicebox
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/78314c-choicebox
@@ -77,6 +78,8 @@ Use instead: Switch.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### ChoiceboxProps
+
+Extends `InputHTMLAttributes<HTMLInputElement>`, except `type`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

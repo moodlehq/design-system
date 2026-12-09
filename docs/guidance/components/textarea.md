@@ -1,6 +1,7 @@
 ---
 component: Text area
 slug: textarea
+folder: textarea
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/343bd2-text-area
@@ -75,6 +76,8 @@ Use instead: **Input**; `Read-only`.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### TextareaProps
+
+Extends `TextareaHTMLAttributes<HTMLTextAreaElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

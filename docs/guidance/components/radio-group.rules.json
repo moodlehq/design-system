@@ -1,0 +1,18 @@
+{
+  "component": "Radio group",
+  "slug": "radio-group",
+  "must": [],
+  "mustNot": [
+    "Don't use when people can select more than one option, use [Checkbox](https://design.moodle.com/98292f05f/v/latest/p/12e8f6) instead.",
+    "Don't use for a single on or off setting that takes effect immediately, use [Switch](https://design.moodle.com/98292f05f/p/585368) instead.",
+    "Don't use for 6 or more options, use [Select](https://design.moodle.com/98292f05f/v/latest/p/013ac0-select) instead.",
+    "Don't use when each option needs a description or an icon, use [Choicebox](https://design.moodle.com/98292f05f/v/latest/p/78314c-choicebox) instead."
+  ],
+  "useInstead": [],
+  "lookAlikes": [
+    "Checkbox",
+    "Select",
+    "Switch",
+    "Choicebox"
+  ]
+}

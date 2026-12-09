@@ -1,6 +1,7 @@
 ---
 component: Close button
 slug: close-button
+folder: close-button
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/778206-close-button
@@ -48,6 +49,8 @@ Button
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### CloseButtonProps
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, except `type`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

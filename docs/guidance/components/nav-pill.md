@@ -1,6 +1,7 @@
 ---
 component: Nav pill
 slug: nav-pill
+folder: nav-pill
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/981bd1-nav-pill
@@ -60,6 +61,8 @@ Use instead: Button; Tabs.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### NavPillProps
+
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>`, except `href`, `aria-current`, `aria-disabled`, `role`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
