@@ -53,99 +53,6 @@ const GUIDANCE_DIR = path.join(ROOT_DIR, 'docs', 'guidance', 'components');
 
 const RESERVED_DIR_NAMES = new Set(['assets']);
 
-const SUBCOMPONENTS: Record<string, ComponentSubcomponentIndexItem[]> = {
-  input: [
-    {
-      name: 'PasswordInput',
-      purpose:
-        'Password-specific input with a built-in visibility toggle and shared form-field states.',
-      exportName: 'PasswordInput',
-      implementationPath: 'dist/input/PasswordInput.js',
-    },
-    {
-      name: 'SearchInput',
-      purpose:
-        'Search field (<input type="search">) for finding or filtering content shown elsewhere, with a fixed magnifier, clear button, and debounced onDebouncedChange. Use instead of Input with a magnifier icon. If the user picks a row from a list that is saved with the form, use Combobox, not SearchInput. Pass landmark only for page- or site-level search.',
-      exportName: 'SearchInput',
-      implementationPath: 'dist/input/SearchInput.js',
-    },
-  ],
-  radio: [
-    {
-      name: 'RadioGroup',
-      purpose:
-        'Labelled form field for choosing exactly one of 2 to 5 options that stay in view: group label, required marker, info button, and supporting/error text, vertical or horizontal. Use Select for 6+ options, Checkbox for multiple, Switch for a single on/off setting, Choicebox when options need an icon or description.',
-      exportName: 'RadioGroup',
-      implementationPath: 'dist/radio/RadioGroup.js',
-    },
-  ],
-  dropdown: [
-    {
-      name: 'DropdownTrigger',
-      purpose: 'Trigger button that opens/closes the menu panel.',
-      exportName: 'DropdownTrigger',
-      implementationPath: 'dist/dropdown/DropdownTrigger.js',
-    },
-    {
-      name: 'DropdownMenu',
-      purpose: 'Menu container that hosts dropdown items.',
-      exportName: 'DropdownMenu',
-      implementationPath: 'dist/dropdown/Dropdown.js',
-    },
-    {
-      name: 'DropdownItemAction',
-      purpose: 'Standard clickable action item (button or link behavior).',
-      exportName: 'DropdownItemAction',
-      implementationPath: 'dist/dropdown/DropdownItemAction.js',
-    },
-    {
-      name: 'DropdownItemSelect',
-      purpose:
-        'Single-select item with selected state (menuitemradio semantics).',
-      exportName: 'DropdownItemSelect',
-      implementationPath: 'dist/dropdown/DropdownItemSelect.js',
-    },
-    {
-      name: 'DropdownItemMultiselect',
-      purpose:
-        'Multi-select item with checked state (menuitemcheckbox semantics).',
-      exportName: 'DropdownItemMultiselect',
-      implementationPath: 'dist/dropdown/DropdownItemMultiselect.js',
-    },
-    {
-      name: 'DropdownItemExpandable',
-      purpose: 'Item that opens a nested submenu.',
-      exportName: 'DropdownItemExpandable',
-      implementationPath: 'dist/dropdown/DropdownItemExpandable.js',
-    },
-    {
-      name: 'DropdownItemHeader',
-      purpose: 'Non-interactive section heading within the menu.',
-      exportName: 'DropdownItemHeader',
-      implementationPath: 'dist/dropdown/DropdownItemHeader.js',
-    },
-    {
-      name: 'DropdownItemDivider',
-      purpose: 'Visual separator between groups of items.',
-      exportName: 'DropdownItemDivider',
-      implementationPath: 'dist/dropdown/DropdownItemDivider.js',
-    },
-    {
-      name: 'DropdownItemCustom',
-      purpose:
-        'Wrapper for custom menu content when built-in item variants are not enough.',
-      exportName: 'DropdownItemCustom',
-      implementationPath: 'dist/dropdown/DropdownItemCustom.js',
-    },
-    {
-      name: 'DropdownItemGroup',
-      purpose: 'Semantic grouping container for related menu items.',
-      exportName: 'DropdownItemGroup',
-      implementationPath: 'dist/dropdown/DropdownItemGroup.js',
-    },
-  ],
-};
-
 function toPosix(filePath: string): string {
   return filePath.split(path.sep).join('/');
 }
@@ -204,6 +111,63 @@ function readJsDoc(file: string, name: string): string | undefined {
   return text || undefined;
 }
 
+/**
+ * Public components a folder exports besides its main one (PasswordInput in
+ * input/, DropdownItemAction in dropdown/). The barrel is the public surface,
+ * so it decides what counts: internals such as DropdownContext stay out.
+ * Purpose comes from each component's JSDoc, so nothing is kept by hand.
+ */
+function collectSubcomponents(
+  slug: string,
+  mainName: string,
+): ComponentSubcomponentIndexItem[] | undefined {
+  const dir = path.join(COMPONENTS_DIR, slug);
+  const barrel = findFirstExisting([
+    path.join(dir, 'index.ts'),
+    path.join(dir, 'index.tsx'),
+  ]);
+  if (!barrel) return undefined;
+
+  const exported: { name: string; file: string }[] = [];
+  for (const line of fs.readFileSync(barrel, 'utf-8').split('\n')) {
+    // `export type { ... }` lines never match: the pattern needs `{` right after `export`.
+    const named = line.match(/^export \{([^}]*)\} from '\.\/(\w+)\.js';/);
+    if (named) {
+      for (const name of named[1].split(',').map((n) => n.trim())) {
+        if (/^[A-Z]/.test(name)) exported.push({ name, file: named[2] });
+      }
+      continue;
+    }
+    // `export *` re-exports everything, so read the component names from that file.
+    const star = line.match(/^export \* from '\.\/(\w+)\.js';/);
+    if (star) {
+      const src = fs.readFileSync(path.join(dir, `${star[1]}.tsx`), 'utf-8');
+      for (const m of src.matchAll(/^export (?:const|function) ([A-Z]\w*)/gm)) {
+        // Skip ALL_CAPS constants, which are exports but not components.
+        if (/[a-z]/.test(m[1])) exported.push({ name: m[1], file: star[1] });
+      }
+    }
+  }
+
+  const subcomponents = exported
+    .filter(({ name }) => name !== mainName)
+    .map(({ name, file }) => {
+      const purpose = readJsDoc(path.join(dir, `${file}.tsx`), name);
+      if (!purpose) {
+        throw new Error(
+          `No purpose for subcomponent "${name}": add a JSDoc description above its export in components/${slug}/${file}.tsx.`,
+        );
+      }
+      return {
+        name,
+        purpose,
+        exportName: name,
+        implementationPath: `dist/components/${slug}/${file}.js`,
+      };
+    });
+  return subcomponents.length ? subcomponents : undefined;
+}
+
 function collectComponent(
   slug: string,
   allSlugs: string[],
@@ -250,7 +214,7 @@ function collectComponent(
     implementationPath: `dist/components/${slug}/index.js`,
     // Vite emits each component's CSS as index.css next to its index.js.
     cssPath: css ? `dist/components/${slug}/index.css` : undefined,
-    subcomponents: SUBCOMPONENTS[slug],
+    subcomponents: collectSubcomponents(slug, componentName),
   };
 }
 
