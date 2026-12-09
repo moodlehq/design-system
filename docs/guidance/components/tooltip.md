@@ -6,6 +6,21 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/59b4a5-tooltip
 import: @moodlehq/design-system/components/tooltip
 types: dist/components/tooltip/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-feedback-secondary-dark
+    - --mds-bg-feedback-secondary-default
+    - --mds-border-radius-sm
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-text-default
+    - --mds-text-inverse
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

@@ -16,7 +16,7 @@ One page per shipped component. Check `status` and `package` in each page before
 - [Badge](components/badge.md) · Ready · Badges are small labels that show short status information. They help users recognise status quickly.
 - [Progress bar](components/progress-bar.md) · Ready · A visual indicator that shows how much of a task is complete, using a progress bar.
 - [Tooltip](components/tooltip.md) · Ready · A tooltip is a small popup that displays brief informational text next to a trigger element.
-- [Spinner](components/spinner.md) · Unknown · Shows that something is in progress when the length of the wait can't be measured.
+- [Spinner](components/spinner.md) · Ready · Shows that something is in progress when the length of the wait can't be measured.
 - [Radio button](components/radio.md) · Ready · Radio buttons let users select exactly one option from a group of mutually exclusive choices.
 - [Input](components/input.md) · Ready · Use Input to capture a single, short value in a form: a name, an email address, a phone number, or similar freeform or structured data.
 - [Password](components/password.md) · Ready · Use Password when someone needs to enter a sensitive value, like an account password, that should stay hidden by default but can be checked before submitting.
@@ -44,6 +44,7 @@ One page per shipped component. Check `status` and `package` in each page before
 
 ## Documented but not in this package version
 
-- Modal · In progress
+- Modal · Ready
 - Board tile · In progress
+- Toast · In progress
 - Radio group · Ready

@@ -6,6 +6,37 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/12e8f6-checkbox
 import: @moodlehq/design-system/components/checkbox
 types: dist/components/checkbox/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-danger-default
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-disabled
+    - --mds-bg-interactive-secondary-disabled
+    - --mds-bg-surface-default
+    - --mds-border-feedback-danger
+    - --mds-border-interactive-danger-default
+    - --mds-border-interactive-secondary-default
+    - --mds-border-interactive-secondary-disabled
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-none
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-danger
+    - --mds-text-default
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

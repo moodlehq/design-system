@@ -6,6 +6,20 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/778206-close-button
 import: @moodlehq/design-system/components/close-button
 types: dist/components/close-button/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-icons-lg
+    - --mds-icons-md
+    - --mds-icons-sm
+    - --mds-icons-xs
+    - --mds-icons-xxs
+    - --mds-stroke-weight-md
+    - --mds-text-emphasis
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

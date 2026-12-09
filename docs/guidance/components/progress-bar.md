@@ -6,6 +6,28 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/76a5ba-progress-bar
 import: @moodlehq/design-system/components/progress-bar
 types: dist/components/progress-bar/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-feedback-danger-default
+    - --mds-bg-feedback-danger-subtle
+    - --mds-bg-feedback-primary-subtle
+    - --mds-bg-feedback-secondary-default
+    - --mds-bg-feedback-success-default
+    - --mds-bg-feedback-warning-default
+    - --mds-bg-feedback-warning-subtle
+    - --mds-bg-interactive-primary-default
+    - --mds-border-radius-pill
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-spacing-xxl
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

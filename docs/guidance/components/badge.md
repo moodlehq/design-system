@@ -6,6 +6,45 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/28c702-badge
 import: @moodlehq/design-system/components/badge
 types: dist/components/badge/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-feedback-danger-default
+    - --mds-bg-feedback-danger-subtle
+    - --mds-bg-feedback-info-default
+    - --mds-bg-feedback-info-subtle
+    - --mds-bg-feedback-primary-default
+    - --mds-bg-feedback-primary-subtle
+    - --mds-bg-feedback-secondary-default
+    - --mds-bg-feedback-secondary-subtle
+    - --mds-bg-feedback-success-default
+    - --mds-bg-feedback-success-subtle
+    - --mds-bg-feedback-warning-default
+    - --mds-bg-feedback-warning-subtle
+    - --mds-border-feedback-danger
+    - --mds-border-feedback-info
+    - --mds-border-feedback-primary
+    - --mds-border-feedback-secondary
+    - --mds-border-feedback-success
+    - --mds-border-feedback-warning
+    - --mds-border-radius-pill
+    - --mds-border-radius-sm
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-icons-xxs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-sm
+    - --mds-text-feedback-danger
+    - --mds-text-feedback-info
+    - --mds-text-feedback-primary
+    - --mds-text-feedback-secondary
+    - --mds-text-feedback-success
+    - --mds-text-feedback-warning
+    - --mds-text-inverse
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

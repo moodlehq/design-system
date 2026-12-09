@@ -6,6 +6,25 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/89e46c-breadcrumb
 import: @moodlehq/design-system/components/breadcrumb
 types: dist/components/breadcrumb/index.d.ts
+builtFrom:
+  components:
+    - dropdown
+    - link
+    - tooltip
+  tokens:
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-hover
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

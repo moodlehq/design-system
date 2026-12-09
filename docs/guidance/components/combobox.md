@@ -6,6 +6,34 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/37396a-combobox
 import: @moodlehq/design-system/components/combobox
 types: dist/components/combobox/index.d.ts
+builtFrom:
+  components:
+    - input
+    - tag
+  tokens:
+    - --mds-bg-interactive-primary-default-light
+    - --mds-bg-surface-default
+    - --mds-border-default
+    - --mds-border-radius-md
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-icons-xxs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-offset
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-default
+    - --mds-text-emphasis
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

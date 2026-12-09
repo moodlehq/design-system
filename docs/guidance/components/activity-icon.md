@@ -6,6 +6,19 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/220cec-activity-icons
 import: @moodlehq/design-system/components/activity-icon
 types: dist/components/activity-icon/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-border-radius-lg
+    - --mds-border-radius-none
+    - --mds-border-radius-xl
+    - --mds-border-radius-xs
+    - --mds-icons-lg
+    - --mds-icons-sm
+    - --mds-icons-xl
+    - --mds-icons-xxl
+    - --mds-spacing-sm
+    - --mds-spacing-xs
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

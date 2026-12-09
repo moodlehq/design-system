@@ -6,6 +6,26 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/585368-switch
 import: @moodlehq/design-system/components/switch
 types: dist/components/switch/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-default-light
+    - --mds-bg-interactive-primary-disabled
+    - --mds-bg-interactive-primary-hover
+    - --mds-border-radius-pill
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-none
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
