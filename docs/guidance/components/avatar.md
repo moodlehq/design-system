@@ -6,6 +6,25 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/65838c-avatar
 import: @moodlehq/design-system/components/avatar
 types: dist/components/avatar/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-avatars-lg
+    - --mds-avatars-md
+    - --mds-avatars-sm
+    - --mds-avatars-xl
+    - --mds-avatars-xs
+    - --mds-avatars-xxl
+    - --mds-bg-surface-strong
+    - --mds-border-radius-pill
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-lead
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-text-default
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

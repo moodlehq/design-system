@@ -6,6 +6,26 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/68cbc8-link
 import: @moodlehq/design-system/components/link
 types: dist/components/link/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-icons-xs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-text-default
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-disabled
+    - --mds-text-link-primary-hover
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

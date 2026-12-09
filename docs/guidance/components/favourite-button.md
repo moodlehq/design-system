@@ -6,6 +6,22 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/932a22-favourite-button
 import: @moodlehq/design-system/components/favourite-button
 types: dist/components/favourite-button/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-surface-default
+    - --mds-bg-surface-strong
+    - --mds-bg-surface-subtle
+    - --mds-border-radius-pill
+    - --mds-focus-default
+    - --mds-icons-xs
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-disabled
+    - --mds-text-link-primary-hover
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

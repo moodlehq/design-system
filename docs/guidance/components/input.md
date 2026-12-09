@@ -6,6 +6,41 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/56eea2-input
 import: @moodlehq/design-system/components/input
 types: dist/components/input/index.d.ts
+builtFrom:
+  components:
+    - button
+    - close-button
+    - tooltip
+  tokens:
+    - --mds-bg-surface-default
+    - --mds-bg-surface-strong
+    - --mds-border-interactive-danger-default
+    - --mds-border-interactive-primary-default
+    - --mds-border-interactive-secondary-default
+    - --mds-border-interactive-secondary-disabled
+    - --mds-border-radius-md
+    - --mds-focus-danger
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-bold
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-icons-xs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-small
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-danger
+    - --mds-text-default
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

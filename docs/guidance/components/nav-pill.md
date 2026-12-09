@@ -6,6 +6,25 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/981bd1-nav-pill
 import: @moodlehq/design-system/components/nav-pill
 types: dist/components/nav-pill/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-primary-default
+    - --mds-border-radius-md
+    - --mds-border-radius-pill
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-offset
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-text-default
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

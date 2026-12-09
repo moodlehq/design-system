@@ -6,6 +6,27 @@ status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/285b13-pagination
 import: @moodlehq/design-system/components/pagination
 types: dist/components/pagination/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-primary-active
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-hover
+    - --mds-bg-interactive-secondary-active
+    - --mds-bg-interactive-secondary-hover
+    - --mds-border-interactive-secondary-default
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-icons-sm
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-default
+    - --mds-text-inverse
+    - --mds-text-muted
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

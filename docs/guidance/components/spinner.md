@@ -2,10 +2,24 @@
 component: Spinner
 slug: spinner
 package: "@moodlehq/design-system@5.6.0"
-status: Unknown
+status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/5321c6-spinner
 import: @moodlehq/design-system/components/spinner
 types: dist/components/spinner/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-xl
+    - --mds-text-default
+    - --mds-text-inverse
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

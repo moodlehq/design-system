@@ -11,6 +11,7 @@ import {
   isComponentSpecific,
   readProps,
   renderBuiltFrom,
+  renderBuiltFromFrontmatter,
   renderProps,
 } from './guidance-extras';
 
@@ -103,6 +104,31 @@ describe('builtFrom', () => {
     expect(b.components).toEqual(['close-button']);
     expect(b.tokens).toContain('--mds-spacing-xs');
     expect(renderBuiltFrom(b)).toContain('## Built from');
+  });
+});
+
+describe('renderBuiltFromFrontmatter', () => {
+  it('writes components and tokens as YAML block lists', () => {
+    expect(
+      renderBuiltFromFrontmatter({
+        components: ['button'],
+        tokens: ['--mds-spacing-md'],
+      }),
+    ).toEqual([
+      'builtFrom:',
+      '  components:',
+      '    - button',
+      '  tokens:',
+      '    - --mds-spacing-md',
+    ]);
+  });
+
+  it('writes empty lists explicitly', () => {
+    expect(renderBuiltFromFrontmatter({ components: [], tokens: [] })).toEqual([
+      'builtFrom:',
+      '  components: []',
+      '  tokens: []',
+    ]);
   });
 });
 

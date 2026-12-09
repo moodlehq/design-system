@@ -2,15 +2,29 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import {
+  builtFrom,
+  readTokenNames,
+  type BuiltFrom,
+} from './lib/guidance-extras';
+
 interface ComponentIndexItem {
   name: string;
   slug: string;
   purpose: string;
   exportPath: string;
+  /** Declaration file inside the published package. */
+  typesPath: string;
+  /** Per-component guidance page inside the published package, when generated. */
+  guidancePath?: string;
+  /** Components the guidance says to use instead, and ones it is easily confused with. */
+  useInstead?: string[];
+  lookAlikes?: string[];
+  /** MDS sub-components and semantic tokens used, derived from code and CSS. */
+  builtFrom: BuiltFrom;
+  /** Built JavaScript entry inside the published package. */
   implementationPath: string;
-  storyPath?: string;
-  testPath?: string;
-  figmaPath?: string;
+  /** Built component CSS inside the published package. */
   cssPath?: string;
   subcomponents?: ComponentSubcomponentIndexItem[];
 }
@@ -20,7 +34,6 @@ interface ComponentSubcomponentIndexItem {
   purpose: string;
   exportName: string;
   implementationPath: string;
-  storyPath?: string;
 }
 
 interface ComponentIndex {
@@ -36,155 +49,9 @@ const COMPONENTS_DIR = path.join(ROOT_DIR, 'components');
 const OUTPUT_DIR = path.join(ROOT_DIR, 'dist');
 const OUTPUT_FILE = path.join(OUTPUT_DIR, 'component-index.json');
 
+const GUIDANCE_DIR = path.join(ROOT_DIR, 'docs', 'guidance', 'components');
+
 const RESERVED_DIR_NAMES = new Set(['assets']);
-
-const SUBCOMPONENTS: Record<string, ComponentSubcomponentIndexItem[]> = {
-  input: [
-    {
-      name: 'PasswordInput',
-      purpose:
-        'Password-specific input with a built-in visibility toggle and shared form-field states.',
-      exportName: 'PasswordInput',
-      implementationPath: 'components/input/PasswordInput.tsx',
-      storyPath: 'components/input/PasswordInput.stories.tsx',
-    },
-    {
-      name: 'SearchInput',
-      purpose:
-        'Search field (<input type="search">) for finding or filtering content shown elsewhere, with a fixed magnifier, clear button, and debounced onDebouncedChange. Use instead of Input with a magnifier icon. If the user picks a row from a list that is saved with the form, use Combobox, not SearchInput. Pass landmark only for page- or site-level search.',
-      exportName: 'SearchInput',
-      implementationPath: 'components/input/SearchInput.tsx',
-      storyPath: 'components/input/SearchInput.stories.tsx',
-    },
-  ],
-  radio: [
-    {
-      name: 'RadioGroup',
-      purpose:
-        'Labelled form field for choosing exactly one of 2 to 5 options that stay in view: group label, required marker, info button, and supporting/error text, vertical or horizontal. Use Select for 6+ options, Checkbox for multiple, Switch for a single on/off setting, Choicebox when options need an icon or description.',
-      exportName: 'RadioGroup',
-      implementationPath: 'components/radio/RadioGroup.tsx',
-      storyPath: 'components/radio/RadioGroup.stories.tsx',
-    },
-  ],
-  dropdown: [
-    {
-      name: 'DropdownTrigger',
-      purpose: 'Trigger button that opens/closes the menu panel.',
-      exportName: 'DropdownTrigger',
-      implementationPath: 'components/dropdown/DropdownTrigger.tsx',
-      storyPath: 'components/dropdown/DropdownTrigger.stories.tsx',
-    },
-    {
-      name: 'DropdownMenu',
-      purpose: 'Menu container that hosts dropdown items.',
-      exportName: 'DropdownMenu',
-      implementationPath: 'components/dropdown/Dropdown.tsx',
-    },
-    {
-      name: 'DropdownItemAction',
-      purpose: 'Standard clickable action item (button or link behavior).',
-      exportName: 'DropdownItemAction',
-      implementationPath: 'components/dropdown/DropdownItemAction.tsx',
-      storyPath: 'components/dropdown/DropdownItemAction.stories.tsx',
-    },
-    {
-      name: 'DropdownItemSelect',
-      purpose:
-        'Single-select item with selected state (menuitemradio semantics).',
-      exportName: 'DropdownItemSelect',
-      implementationPath: 'components/dropdown/DropdownItemSelect.tsx',
-      storyPath: 'components/dropdown/DropdownItemSelect.stories.tsx',
-    },
-    {
-      name: 'DropdownItemMultiselect',
-      purpose:
-        'Multi-select item with checked state (menuitemcheckbox semantics).',
-      exportName: 'DropdownItemMultiselect',
-      implementationPath: 'components/dropdown/DropdownItemMultiselect.tsx',
-      storyPath: 'components/dropdown/DropdownItemMultiselect.stories.tsx',
-    },
-    {
-      name: 'DropdownItemExpandable',
-      purpose: 'Item that opens a nested submenu.',
-      exportName: 'DropdownItemExpandable',
-      implementationPath: 'components/dropdown/DropdownItemExpandable.tsx',
-      storyPath: 'components/dropdown/DropdownItemExpandable.stories.tsx',
-    },
-    {
-      name: 'DropdownItemHeader',
-      purpose: 'Non-interactive section heading within the menu.',
-      exportName: 'DropdownItemHeader',
-      implementationPath: 'components/dropdown/DropdownItemHeader.tsx',
-      storyPath: 'components/dropdown/DropdownItemHeader.stories.tsx',
-    },
-    {
-      name: 'DropdownItemDivider',
-      purpose: 'Visual separator between groups of items.',
-      exportName: 'DropdownItemDivider',
-      implementationPath: 'components/dropdown/DropdownItemDivider.tsx',
-      storyPath: 'components/dropdown/DropdownItemDivider.stories.tsx',
-    },
-    {
-      name: 'DropdownItemCustom',
-      purpose:
-        'Wrapper for custom menu content when built-in item variants are not enough.',
-      exportName: 'DropdownItemCustom',
-      implementationPath: 'components/dropdown/DropdownItemCustom.tsx',
-      storyPath: 'components/dropdown/DropdownItemCustom.stories.tsx',
-    },
-    {
-      name: 'DropdownItemGroup',
-      purpose: 'Semantic grouping container for related menu items.',
-      exportName: 'DropdownItemGroup',
-      implementationPath: 'components/dropdown/DropdownItemGroup.tsx',
-      storyPath: 'components/dropdown/DropdownItemGroup.stories.tsx',
-    },
-  ],
-};
-
-// One-line "when to use" guidance per component, kept in sync with
-// .github/instructions/component-index.instructions.md. Ships in the published
-// package so agents that only install @moodlehq/design-system (without the source
-// repo's instruction files) still get decision guidance, not just file paths.
-const PURPOSES: Record<string, string> = {
-  'activity-icon':
-    'Activity/resource/file icon with semantic category styling.',
-  alert:
-    "Persistent, in-flow status message (info/success/warning/danger) that stays until dismissed or the user navigates away. Not for brief auto-dismissing confirmations (toast), single-field validation errors (use the field's invalidFeedback), or blocking messages that need confirmation (modal).",
-  avatar: 'Circular user/entity identity display — photo or initials.',
-  badge: 'Short status, metadata, or count labels.',
-  breadcrumb:
-    'Hierarchical navigation path (2+ levels) with optional truncation and overflow support. Separators are CSS-only — never add separator elements or characters to item labels. The last item is always the current page (plain text, not a link). Not for unrelated top-level sections (tabs) or sequential pages (Pagination).',
-  button: 'Primary and secondary actions.',
-  checkbox:
-    'Independent multi-select controls. No group wrapper is provided — see the Group story for consumer-supplied layout.',
-  choicebox:
-    'Single-select options as larger, card-style choices (icon + label + supporting text). Not interchangeable with Radio — use for options that benefit from extra visual weight or a supporting description.',
-  'close-button': 'Icon-only dismiss action for temporary UI surfaces.',
-  combobox:
-    "Search field that opens a filterable list of options, so people can type to narrow the list and pick one value or several that are saved with the form. Supports server-fetched options (inputValue, onInputChange, loading, filterOptions) and person options with avatar, username, email and institution. Not for a short fixed list people can scan without typing (use Select), actions or view settings (use Dropdown), or finding content with no option to pick (use SearchInput). Never assemble one from an Input or SearchInput with a Dropdown menu beneath it, and don't build a separate user picker — a Combobox with person options is the user picker.",
-  dropdown:
-    'Composable trigger + menu container for action, select, expandable, and multiselect dropdown items.',
-  'favourite-button': 'Icon button to mark/unmark items as favourites.',
-  input:
-    'Single-line text input with label, supporting text, and validation feedback for non-password text-like values that are saved with a form. Not for search — use SearchInput. Multi-line text uses Textarea.',
-  link: 'Anchor element with variant and optional icon support.',
-  'nav-pill': 'Compact pill-style navigation link for section switching.',
-  pagination: 'Page navigation control.',
-  'progress-bar': 'Visual progress indicator with status and label variants.',
-  radio:
-    'A single radio option (native radio input, label only). To ask one question with 2 to 5 options, use RadioGroup rather than laying out Radios by hand.',
-  select:
-    'Native <select> form field for picking one value from a short, fixed list. The value submits with the form — not Dropdown (actions/view settings), Combobox (type-to-filter or multi-select), or Choicebox (options with icon/description).',
-  spinner:
-    'Non-interactive loading indicator for waits of unknown length, with an always-present accessible label. Not ProgressBar (known total) or a skeleton (known layout).',
-  switch: 'Binary toggle control for on/off settings.',
-  tag: 'Compact removable or link token for labelling, categorising, or representing a selected value (person or otherwise). Nests Avatar and CloseButton rather than redrawing either.',
-  textarea:
-    "Multi-line plain-text input with label, placeholder, supporting text, character counter, and validation feedback. Not a rich text editor: for formatting, links, or media use Moodle's editor (not provided by MDS), and use Input for single-line values.",
-  tooltip: 'Contextual label anchored to a trigger element.',
-};
 
 function toPosix(filePath: string): string {
   return filePath.split(path.sep).join('/');
@@ -201,7 +68,111 @@ function findFirstExisting(filePaths: string[]): string | undefined {
   return filePaths.find((filePath) => fs.existsSync(filePath));
 }
 
-function collectComponent(slug: string): ComponentIndexItem | null {
+interface GuidanceInfo {
+  intro?: string;
+  useInstead?: string[];
+  lookAlikes?: string[];
+}
+
+/**
+ * Reads the generated guidance (docs/guidance) for a component. The intro comes
+ * from the page; useInstead and lookAlikes from the structured rules.json
+ * sidecar, so nothing is scraped from rendered prose.
+ */
+function readGuidance(slug: string): GuidanceInfo | undefined {
+  const file = path.join(GUIDANCE_DIR, `${slug}.md`);
+  if (!fs.existsSync(file)) return undefined;
+  const md = fs.readFileSync(file, 'utf-8');
+  const intro = md.match(/^# .+\n\n(?!#)(.+)\n/m)?.[1]?.trim();
+  const rulesFile = path.join(GUIDANCE_DIR, `${slug}.rules.json`);
+  const rules = fs.existsSync(rulesFile)
+    ? (JSON.parse(fs.readFileSync(rulesFile, 'utf-8')) as GuidanceInfo)
+    : {};
+  return {
+    intro,
+    useInstead: rules.useInstead?.length ? rules.useInstead : undefined,
+    lookAlikes: rules.lookAlikes?.length ? rules.lookAlikes : undefined,
+  };
+}
+
+/** Text of the JSDoc block directly above the component's export. */
+function readJsDoc(file: string, name: string): string | undefined {
+  const src = fs.readFileSync(file, 'utf-8');
+  const block = src.match(
+    new RegExp(
+      `/\\*\\*((?:(?!\\*/)[\\s\\S])*?)\\*/\\s*export (?:const|function) ${name}\\b`,
+    ),
+  )?.[1];
+  const text = block
+    ?.split('\n')
+    .map((l) => l.replace(/^\s*\*\s?/, '').trim())
+    .filter((l) => l && !l.startsWith('@'))
+    .join(' ');
+  return text || undefined;
+}
+
+/**
+ * Public components a folder exports besides its main one (PasswordInput in
+ * input/, DropdownItemAction in dropdown/). The barrel is the public surface,
+ * so it decides what counts: internals such as DropdownContext stay out.
+ * Purpose comes from each component's JSDoc, so nothing is kept by hand.
+ */
+function collectSubcomponents(
+  slug: string,
+  mainName: string,
+): ComponentSubcomponentIndexItem[] | undefined {
+  const dir = path.join(COMPONENTS_DIR, slug);
+  const barrel = findFirstExisting([
+    path.join(dir, 'index.ts'),
+    path.join(dir, 'index.tsx'),
+  ]);
+  if (!barrel) return undefined;
+
+  const exported: { name: string; file: string }[] = [];
+  for (const line of fs.readFileSync(barrel, 'utf-8').split('\n')) {
+    // `export type { ... }` lines never match: the pattern needs `{` right after `export`.
+    const named = line.match(/^export \{([^}]*)\} from '\.\/(\w+)\.js';/);
+    if (named) {
+      for (const name of named[1].split(',').map((n) => n.trim())) {
+        if (/^[A-Z]/.test(name)) exported.push({ name, file: named[2] });
+      }
+      continue;
+    }
+    // `export *` re-exports everything, so read the component names from that file.
+    const star = line.match(/^export \* from '\.\/(\w+)\.js';/);
+    if (star) {
+      const src = fs.readFileSync(path.join(dir, `${star[1]}.tsx`), 'utf-8');
+      for (const m of src.matchAll(/^export (?:const|function) ([A-Z]\w*)/gm)) {
+        // Skip ALL_CAPS constants, which are exports but not components.
+        if (/[a-z]/.test(m[1])) exported.push({ name: m[1], file: star[1] });
+      }
+    }
+  }
+
+  const subcomponents = exported
+    .filter(({ name }) => name !== mainName)
+    .map(({ name, file }) => {
+      const purpose = readJsDoc(path.join(dir, `${file}.tsx`), name);
+      if (!purpose) {
+        throw new Error(
+          `No purpose for subcomponent "${name}": add a JSDoc description above its export in components/${slug}/${file}.tsx.`,
+        );
+      }
+      return {
+        name,
+        purpose,
+        exportName: name,
+        implementationPath: `dist/components/${slug}/${file}.js`,
+      };
+    });
+  return subcomponents.length ? subcomponents : undefined;
+}
+
+function collectComponent(
+  slug: string,
+  allSlugs: string[],
+  tokens: Map<string, string>,
+): ComponentIndexItem | null {
   const dir = path.join(COMPONENTS_DIR, slug);
   if (!fs.statSync(dir).isDirectory()) {
     return null;
@@ -217,21 +188,15 @@ function collectComponent(slug: string): ComponentIndexItem | null {
     return null;
   }
 
-  const story = findFirstExisting([
-    path.join(dir, `${componentName}.stories.tsx`),
-  ]);
-  const test = findFirstExisting([path.join(dir, `${componentName}.test.tsx`)]);
-  const figma = findFirstExisting([
-    path.join(dir, `${componentName}.figma.ts`),
-  ]);
   const css = findFirstExisting([path.join(dir, `${slug}.css`)]);
 
-  const rel = (fullPath: string) => toPosix(path.relative(ROOT_DIR, fullPath));
-
-  const purpose = PURPOSES[slug];
+  // Purpose comes from the generated guidance, falling back to the component's
+  // JSDoc, so a new component needs no hand-kept entry.
+  const guidance = readGuidance(slug);
+  const purpose = guidance?.intro ?? readJsDoc(implementation, componentName);
   if (!purpose) {
     throw new Error(
-      `No purpose text defined for component "${slug}" in PURPOSES — add one in scripts/generate-component-index.ts.`,
+      `No purpose for component "${slug}": add a JSDoc description to ${componentName} or generate guidance (npm run build-guidance).`,
     );
   }
 
@@ -240,23 +205,33 @@ function collectComponent(slug: string): ComponentIndexItem | null {
     slug,
     purpose,
     exportPath: `@moodlehq/design-system/components/${slug}`,
-    implementationPath: rel(implementation),
-    storyPath: story ? rel(story) : undefined,
-    testPath: test ? rel(test) : undefined,
-    figmaPath: figma ? rel(figma) : undefined,
-    cssPath: css ? rel(css) : undefined,
-    subcomponents: SUBCOMPONENTS[slug],
+    typesPath: `dist/components/${slug}/index.d.ts`,
+    guidancePath: guidance ? `dist/guidance/components/${slug}.md` : undefined,
+    useInstead: guidance?.useInstead,
+    lookAlikes: guidance?.lookAlikes,
+    // Derived from code and CSS, never from ZeroHeight, whose token lists have drifted.
+    builtFrom: builtFrom(slug, COMPONENTS_DIR, allSlugs, tokens),
+    implementationPath: `dist/components/${slug}/index.js`,
+    // Vite emits each component's CSS as index.css next to its index.js.
+    cssPath: css ? `dist/components/${slug}/index.css` : undefined,
+    subcomponents: collectSubcomponents(slug, componentName),
   };
 }
 
 function buildIndex(): ComponentIndex {
   const entries = fs.readdirSync(COMPONENTS_DIR, { withFileTypes: true });
 
-  const components = entries
+  const slugs = entries
     .filter(
       (entry) => entry.isDirectory() && !RESERVED_DIR_NAMES.has(entry.name),
     )
-    .map((entry) => collectComponent(entry.name))
+    .map((entry) => entry.name);
+  // Match build-guidance: `_`-prefixed folders (e.g. _internal) are not public components.
+  const publicSlugs = slugs.filter((slug) => !slug.startsWith('_'));
+  const tokens = readTokenNames(path.join(ROOT_DIR, 'tokens', 'css'));
+
+  const components = slugs
+    .map((slug) => collectComponent(slug, publicSlugs, tokens))
     .filter((value): value is ComponentIndexItem => value !== null)
     .sort((a, b) => a.slug.localeCompare(b.slug));
 
