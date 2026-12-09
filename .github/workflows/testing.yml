@@ -79,6 +79,26 @@ jobs:
       - name: Build
         run: npm run build
 
+      # Guidance is generated from ZeroHeight, which CI cannot reach without a secret, so this
+      # checks only what is committed: page and component pairing, versions, llms.txt and index
+      # entries, and component-index.json paths. Stale Props and Built from sections only warn:
+      # fixing them needs ZEROHEIGHT_MCP_URL, which fork PRs lack, and the weekly sync fixes them.
+      - name: Check generated files
+        run: npx tsx scripts/check-generated.ts
+
+      # Fails if a *.figma.ts template no longer parses. The output is kept so the drift check
+      # (MDS-731) can read the Figma side of each mapping without parsing twice.
+      - name: Parse Code Connect
+        run: |
+          mkdir -p code-connect
+          npx figma connect parse > code-connect/parse.json
+
+      - name: Upload Code Connect parse output
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: code-connect-parse
+          path: code-connect/parse.json
+
   chromatic:
     if: ${{ !startsWith(github.head_ref, 'dependabot/') }}
     runs-on: ubuntu-latest
