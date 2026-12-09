@@ -1,11 +1,25 @@
 ---
 component: Close button
 slug: close-button
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/778206-close-button
 import: @moodlehq/design-system/components/close-button
 types: dist/components/close-button/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-icons-lg
+    - --mds-icons-md
+    - --mds-icons-sm
+    - --mds-icons-xs
+    - --mds-icons-xxs
+    - --mds-stroke-weight-md
+    - --mds-text-emphasis
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -130,7 +144,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-closebutton--default)
 
-Props and types (TypeScript API): [CloseButton.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/close-button/CloseButton.d.ts)
+Props and types (TypeScript API): [CloseButton.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/close-button/CloseButton.d.ts)
 
 Full list of props and their types for Close button.
 

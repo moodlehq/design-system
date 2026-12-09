@@ -1,11 +1,30 @@
 ---
 component: Breadcrumb
 slug: breadcrumb
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/89e46c-breadcrumb
 import: @moodlehq/design-system/components/breadcrumb
 types: dist/components/breadcrumb/index.d.ts
+builtFrom:
+  components:
+    - dropdown
+    - link
+    - tooltip
+  tokens:
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-hover
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -166,7 +185,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-breadcrumb--default)
 
-Props and types (TypeScript API): [Breadcrumb.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/breadcrumb/Breadcrumb.d.ts)
+Props and types (TypeScript API): [Breadcrumb.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/breadcrumb/Breadcrumb.d.ts)
 
 Full list of props and their types for Breadcrumb.
 

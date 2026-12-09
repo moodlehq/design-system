@@ -1,6 +1,6 @@
 ---
 foundation: Typography
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 source: https://design.moodle.com/
 ---
 

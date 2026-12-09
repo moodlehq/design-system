@@ -1,11 +1,62 @@
 ---
 component: Button
 slug: button
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/877c50-button
 import: @moodlehq/design-system/components/button
 types: dist/components/button/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-danger-active
+    - --mds-bg-interactive-danger-default
+    - --mds-bg-interactive-danger-disabled
+    - --mds-bg-interactive-danger-hover
+    - --mds-bg-interactive-primary-active
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-disabled
+    - --mds-bg-interactive-primary-hover
+    - --mds-bg-interactive-secondary-active
+    - --mds-bg-interactive-secondary-default
+    - --mds-bg-interactive-secondary-disabled
+    - --mds-bg-interactive-secondary-hover
+    - --mds-border-interactive-danger-default
+    - --mds-border-interactive-danger-disabled
+    - --mds-border-interactive-primary-default
+    - --mds-border-interactive-primary-disabled
+    - --mds-border-interactive-secondary-active
+    - --mds-border-interactive-secondary-default
+    - --mds-border-interactive-secondary-disabled
+    - --mds-border-interactive-secondary-hover
+    - --mds-border-radius-md
+    - --mds-border-radius-sm
+    - --mds-border-radius-xl
+    - --mds-focus-danger
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-icons-xs
+    - --mds-icons-xxs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-md
+    - --mds-spacing-offset
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-danger
+    - --mds-text-danger-disabled
+    - --mds-text-inverse
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-disabled
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -198,7 +249,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default Primary](https://moodlehq.github.io/design-system/iframe.html?id=components-button--default-primary)
 
-Props and types (TypeScript API): [Button.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/button/Button.d.ts)
+Props and types (TypeScript API): [Button.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/button/Button.d.ts)
 
 Full list of props and their types for Button.
 

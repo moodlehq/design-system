@@ -1,11 +1,46 @@
 ---
 component: Password
 slug: input
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/004fcf-password
 import: @moodlehq/design-system/components/input
 types: dist/components/input/index.d.ts
+builtFrom:
+  components:
+    - button
+    - close-button
+    - tooltip
+  tokens:
+    - --mds-bg-surface-default
+    - --mds-bg-surface-strong
+    - --mds-border-interactive-danger-default
+    - --mds-border-interactive-primary-default
+    - --mds-border-interactive-secondary-default
+    - --mds-border-interactive-secondary-disabled
+    - --mds-border-radius-md
+    - --mds-focus-danger
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-bold
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-icons-xs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-small
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-danger
+    - --mds-text-default
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -156,7 +191,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-input-passwordinput--default)
 
-Props and types (TypeScript API): [PasswordInput.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/input/PasswordInput.d.ts), with shared field props in [BaseInput.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/input/BaseInput.d.ts)
+Props and types (TypeScript API): [PasswordInput.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/input/PasswordInput.d.ts), with shared field props in [BaseInput.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/input/BaseInput.d.ts)
 
 Full list of props and their types for Password.
 

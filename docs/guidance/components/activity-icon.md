@@ -1,11 +1,24 @@
 ---
 component: Activity icons
 slug: activity-icon
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/220cec-activity-icons
 import: @moodlehq/design-system/components/activity-icon
 types: dist/components/activity-icon/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-border-radius-lg
+    - --mds-border-radius-none
+    - --mds-border-radius-xl
+    - --mds-border-radius-xs
+    - --mds-icons-lg
+    - --mds-icons-sm
+    - --mds-icons-xl
+    - --mds-icons-xxl
+    - --mds-spacing-sm
+    - --mds-spacing-xs
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -197,7 +210,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-activityicon--default)
 
-Props and types (TypeScript API): [ActivityIcon.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/activity-icon/ActivityIcon.d.ts)
+Props and types (TypeScript API): [ActivityIcon.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/activity-icon/ActivityIcon.d.ts)
 
 Full list of props and their types for Activity icon.
 

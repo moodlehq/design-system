@@ -1,11 +1,44 @@
 ---
 component: Alert
 slug: alert
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/3918ca-alert
 import: @moodlehq/design-system/components/alert
 types: dist/components/alert/index.d.ts
+builtFrom:
+  components:
+    - button
+    - close-button
+  tokens:
+    - --mds-bg-feedback-danger-default
+    - --mds-bg-feedback-danger-light
+    - --mds-bg-feedback-primary-default
+    - --mds-bg-feedback-primary-light
+    - --mds-bg-feedback-success-default
+    - --mds-bg-feedback-success-light
+    - --mds-bg-feedback-warning-default
+    - --mds-bg-feedback-warning-light
+    - --mds-border-feedback-danger
+    - --mds-border-feedback-primary
+    - --mds-border-feedback-success
+    - --mds-border-feedback-warning
+    - --mds-border-radius-md
+    - --mds-font-family-base
+    - --mds-font-size-headings-6
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-line-height-headings-6
+    - --mds-line-height-paragraph-default
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-stroke-weight-sm
+    - --mds-text-feedback-danger
+    - --mds-text-feedback-primary
+    - --mds-text-feedback-success
+    - --mds-text-feedback-warning
+    - --mds-text-link-primary-default
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -249,7 +282,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-alert--default)
 
-Props and types (TypeScript API): [Alert.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/alert/Alert.d.ts)
+Props and types (TypeScript API): [Alert.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/alert/Alert.d.ts)
 
 Full list of props and their types for Alert.
 

@@ -1,11 +1,30 @@
 ---
 component: Avatar
 slug: avatar
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/65838c-avatar
 import: @moodlehq/design-system/components/avatar
 types: dist/components/avatar/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-avatars-lg
+    - --mds-avatars-md
+    - --mds-avatars-sm
+    - --mds-avatars-xl
+    - --mds-avatars-xs
+    - --mds-avatars-xxl
+    - --mds-bg-surface-strong
+    - --mds-border-radius-pill
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-lead
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-text-default
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -145,7 +164,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-avatar--default)
 
-Props and types (TypeScript API): [Avatar.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/avatar/Avatar.d.ts)
+Props and types (TypeScript API): [Avatar.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/avatar/Avatar.d.ts)
 
 Full list of props and their types for Avatar.
 

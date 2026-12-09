@@ -1,11 +1,32 @@
 ---
 component: Pagination
 slug: pagination
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/285b13-pagination
 import: @moodlehq/design-system/components/pagination
 types: dist/components/pagination/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-primary-active
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-hover
+    - --mds-bg-interactive-secondary-active
+    - --mds-bg-interactive-secondary-hover
+    - --mds-border-interactive-secondary-default
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-icons-sm
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-default
+    - --mds-text-inverse
+    - --mds-text-muted
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -151,7 +172,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-pagination--default)
 
-Props and types (TypeScript API): [Pagination.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/pagination/Pagination.d.ts)
+Props and types (TypeScript API): [Pagination.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/pagination/Pagination.d.ts)
 
 Full list of props and their types for Pagination.
 

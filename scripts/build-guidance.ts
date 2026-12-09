@@ -36,6 +36,7 @@ import {
   readProps,
   readTokenNames,
   renderBuiltFrom,
+  renderBuiltFromFrontmatter,
   renderProps,
   renderTokenTable,
 } from './lib/guidance-extras';
@@ -311,11 +312,10 @@ export function renderComponent(
   const lookAlikes = renderLookAlikes(rules);
   const target = PART_OF[slug] ?? slug;
   const accessibility = extractAccessibility(sections);
-  const composition = code
-    ? renderBuiltFrom(
-        builtFrom(target, COMPONENTS_DIR, code.slugs, code.tokens),
-      )
-    : '';
+  const built = code
+    ? builtFrom(target, COMPONENTS_DIR, code.slugs, code.tokens)
+    : undefined;
+  const composition = built ? renderBuiltFrom(built) : '';
   const props = code ? renderProps(readProps(target, COMPONENTS_DIR)) : '';
   const markdown = [
     '---',
@@ -326,6 +326,8 @@ export function renderComponent(
     `source: ${url}`,
     `import: ${PACKAGE_NAME}/components/${target}`,
     `types: dist/components/${target}/index.d.ts`,
+    // Same code-derived data as the "Built from" section, in machine-readable form.
+    ...(built ? renderBuiltFromFrontmatter(built) : []),
     '---',
     '',
     GENERATED_NOTE,
