@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pageExport, readBarrelExports } from './lib/component-exports';
 import {
   builtFrom,
   readTokenNames,
@@ -33,6 +34,8 @@ interface ComponentSubcomponentIndexItem {
   name: string;
   purpose: string;
   exportName: string;
+  /** Guidance page for this part, when it has one of its own (RadioGroup). */
+  guidancePath?: string;
   implementationPath: string;
 }
 
@@ -112,6 +115,26 @@ function readJsDoc(file: string, name: string): string | undefined {
 }
 
 /**
+ * Guidance pages that describe one part of a folder, keyed by the export they
+ * document. radio-group.md documents RadioGroup, and password.md documents
+ * PasswordInput. Matched the same way build-guidance matches pages to exports.
+ */
+function partPages(slug: string): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!fs.existsSync(GUIDANCE_DIR)) return out;
+  const exports = readBarrelExports(COMPONENTS_DIR, slug);
+  for (const file of fs.readdirSync(GUIDANCE_DIR)) {
+    if (!file.endsWith('.md')) continue;
+    const md = fs.readFileSync(path.join(GUIDANCE_DIR, file), 'utf-8');
+    if (md.match(/^slug: (.+)$/m)?.[1] !== slug) continue;
+    const component = md.match(/^component: (.+)$/m)?.[1];
+    const exportName = component && pageExport(component, slug, exports);
+    if (exportName) out.set(exportName, file.replace(/\.md$/, ''));
+  }
+  return out;
+}
+
+/**
  * Public components a folder exports besides its main one (PasswordInput in
  * input/, DropdownItemAction in dropdown/). The barrel is the public surface,
  * so it decides what counts: internals such as DropdownContext stay out.
@@ -122,32 +145,8 @@ function collectSubcomponents(
   mainName: string,
 ): ComponentSubcomponentIndexItem[] | undefined {
   const dir = path.join(COMPONENTS_DIR, slug);
-  const barrel = findFirstExisting([
-    path.join(dir, 'index.ts'),
-    path.join(dir, 'index.tsx'),
-  ]);
-  if (!barrel) return undefined;
-
-  const exported: { name: string; file: string }[] = [];
-  for (const line of fs.readFileSync(barrel, 'utf-8').split('\n')) {
-    // `export type { ... }` lines never match: the pattern needs `{` right after `export`.
-    const named = line.match(/^export \{([^}]*)\} from '\.\/(\w+)\.js';/);
-    if (named) {
-      for (const name of named[1].split(',').map((n) => n.trim())) {
-        if (/^[A-Z]/.test(name)) exported.push({ name, file: named[2] });
-      }
-      continue;
-    }
-    // `export *` re-exports everything, so read the component names from that file.
-    const star = line.match(/^export \* from '\.\/(\w+)\.js';/);
-    if (star) {
-      const src = fs.readFileSync(path.join(dir, `${star[1]}.tsx`), 'utf-8');
-      for (const m of src.matchAll(/^export (?:const|function) ([A-Z]\w*)/gm)) {
-        // Skip ALL_CAPS constants, which are exports but not components.
-        if (/[a-z]/.test(m[1])) exported.push({ name: m[1], file: star[1] });
-      }
-    }
-  }
+  const exported = readBarrelExports(COMPONENTS_DIR, slug);
+  const pages = partPages(slug);
 
   const subcomponents = exported
     .filter(({ name }) => name !== mainName)
@@ -162,6 +161,9 @@ function collectSubcomponents(
         name,
         purpose,
         exportName: name,
+        guidancePath: pages.has(name)
+          ? `dist/guidance/components/${pages.get(name)}.md`
+          : undefined,
         implementationPath: `dist/components/${slug}/${file}.js`,
       };
     });

@@ -74,6 +74,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### SelectProps
 
+Extends `SelectHTMLAttributes<HTMLSelectElement>`, except `children`, `multiple`, `size`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `options` (required) | `(SelectOption \| SelectOptionGroup)[]` |  | Options, each a `SelectOption` (`<option>`) or a `SelectOptionGroup` (`<optgroup>`), rendered inside the native `<select>`. Select is single-choice only — multi-select belongs to Combobox. |

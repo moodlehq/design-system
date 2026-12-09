@@ -72,6 +72,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### AlertProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `type` | `AlertType` |  | Semantic alert type that controls icon, colours, and live-region role. |

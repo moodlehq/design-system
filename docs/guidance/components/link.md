@@ -61,6 +61,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### LinkProps
 
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible link text. |

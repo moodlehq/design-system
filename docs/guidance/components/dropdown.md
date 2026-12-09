@@ -84,6 +84,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### DropdownProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` | `string` |  | Trigger label. Must be a caller-supplied translated string. Required unless `trigger` is provided. |
@@ -119,11 +121,15 @@ Allowed values:
 
 ### DropdownItemCustomProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` |  | Arbitrary slot content. The custom item is the escape hatch for item layouts not covered by the typed variants; interactivity and ARIA for the content are the consumer's responsibility. |
 
 ### DropdownItemExpandableProps
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -136,6 +142,8 @@ Allowed values:
 
 ### DropdownItemGroupProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Group section label. Rendered as visible text and used as the accessible name for role="group" via aria-labelledby. |
@@ -143,11 +151,15 @@ Allowed values:
 
 ### DropdownItemHeaderProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible label text. Must be a caller-supplied translated string. |
 
 ### DropdownItemListProps
+
+Extends `HTMLAttributes<HTMLDivElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
@@ -160,6 +172,8 @@ Allowed values:
 
 ### DropdownItemMultiselectProps
 
+Extends `HTMLAttributes<HTMLDivElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible label text. Must be a caller-supplied translated string. |
@@ -169,6 +183,8 @@ Allowed values:
 
 ### DropdownItemSelectProps
 
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible label text. Must be a caller-supplied translated string. |
@@ -177,6 +193,8 @@ Allowed values:
 | `description` | `string` |  | Optional secondary line below the label. Caller-supplied translated string. |
 
 ### DropdownTriggerProps
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -17,6 +17,7 @@ One page per shipped component. Check `status` and `package` in each page before
 - [Progress bar](components/progress-bar.md) · Ready · A visual indicator that shows how much of a task is complete, using a progress bar.
 - [Tooltip](components/tooltip.md) · Ready · A tooltip is a small popup that displays brief informational text next to a trigger element.
 - [Spinner](components/spinner.md) · Ready · Shows that something is in progress when the length of the wait can't be measured.
+- [Radio group](components/radio-group.md) · Ready · A form field that lets people choose exactly one option from a short set that stays in view.
 - [Radio button](components/radio.md) · Ready · Radio buttons let users select exactly one option from a group of mutually exclusive choices.
 - [Input](components/input.md) · Ready · Use Input to capture a single, short value in a form: a name, an email address, a phone number, or similar freeform or structured data.
 - [Password](components/password.md) · Ready · Use Password when someone needs to enter a sensitive value, like an account password, that should stay hidden by default but can be checked before submitting.
@@ -47,4 +48,3 @@ One page per shipped component. Check `status` and `package` in each page before
 - Modal · Ready
 - Board tile · In progress
 - Toast · In progress
-- Radio group · Ready

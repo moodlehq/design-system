@@ -18,6 +18,7 @@ Read the per-component guidance before choosing a component. Each component page
 - [Progress bar](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/progress-bar.md)
 - [Tooltip](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/tooltip.md)
 - [Spinner](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/spinner.md)
+- [Radio group](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/radio-group.md)
 - [Radio button](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/radio.md)
 - [Input](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/input.md)
 - [Password](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/password.md)

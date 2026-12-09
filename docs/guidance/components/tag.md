@@ -91,6 +91,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### TagLinkProps
 
+Extends `TagSharedProps`; `AnchorHTMLAttributes<HTMLAnchorElement>`, except `href`, `content`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `type` (required) | `Extract<TagType, 'link'>` |  | Discriminant — selects the link-mode prop shape. Renders a real `<a>`. |
@@ -102,6 +104,8 @@ Allowed values:
 - `variant`: `default`, `danger`
 
 ### TagRemovableProps
+
+Extends `TagSharedProps`; `TagIdentityProps`; `HTMLAttributes<HTMLSpanElement>`, except `content`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

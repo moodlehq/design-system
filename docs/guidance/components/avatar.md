@@ -47,6 +47,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### AvatarProps
 
+Extends `HTMLAttributes<HTMLSpanElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `size` | `AvatarSize` |  | Visual size of the avatar. xs=16px, sm=24px, md=32px, lg=48px, xl=64px, xxl=96px. Defaults to 'md'. |

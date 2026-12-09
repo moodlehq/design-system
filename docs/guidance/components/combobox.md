@@ -74,6 +74,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### ComboboxBaseProps
 
+Extends `Pick< SearchInputProps, | 'hideLabel' | 'invalid' | 'invalidFeedback' | 'supportingText' | 'infoTooltipLabel' >`; `InputHTMLAttributes<HTMLInputElement>`, except `value`, `defaultValue`, `onChange`, `type`, `role`, `list`, `children`, `name`, `readOnly`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible label. Required — every combobox is named, even with `hideLabel`. |

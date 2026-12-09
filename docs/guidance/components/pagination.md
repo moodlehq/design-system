@@ -55,6 +55,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### PaginationProps
 
+Extends `ComponentPropsWithoutRef<'nav'>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `totalPages` (required) | `number` |  | Total number of pages |

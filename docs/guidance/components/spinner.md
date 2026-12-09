@@ -41,6 +41,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### SpinnerProps
 
+Extends `HTMLAttributes<HTMLSpanElement>`, except `children`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `labelText` (required) | `string` |  | Pre-translated text saying what is happening, e.g. "Saving changes...". Always required: it is the spinner's accessible name, and is shown on screen only when `showLabel` is true. Prefer this over `aria-label`: an `aria-label` override replaces the accessible name, and with `showLabel` on it must still contain the visible text (WCAG 2.5.3 Label in Name). |

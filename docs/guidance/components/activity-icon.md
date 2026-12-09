@@ -46,6 +46,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### ActivityIconProps
 
+Extends `HTMLAttributes<HTMLSpanElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `icon` | `ActivityIconName` |  | Activity/resource icon key used to resolve the SVG asset from the registry. Required unless `src` is provided. |

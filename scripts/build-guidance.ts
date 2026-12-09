@@ -28,6 +28,11 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import {
+  findPageExport,
+  pageExport,
+  readBarrelExports,
+} from './lib/component-exports';
+import {
   FOUNDATIONS,
   builtFrom,
   chooseGuidance,
@@ -39,6 +44,7 @@ import {
   renderBuiltFromFrontmatter,
   renderProps,
   renderTokenTable,
+  type PropsDoc,
 } from './lib/guidance-extras';
 import {
   demoteHeadings,
@@ -61,9 +67,6 @@ const SLUG_ALIASES: Record<string, string> = {
   'radio-button': 'radio',
   'activity-icons': 'activity-icon',
 };
-
-/** Documented pages that ship as part of another component's package directory. */
-const PART_OF: Record<string, string> = { password: 'input', search: 'input' };
 
 /** ZeroHeight links type declarations at the latest release; pin them to this version. */
 const UNPKG_LATEST = `https://unpkg.com/${PACKAGE_NAME}/`;
@@ -129,8 +132,82 @@ export function slugFor(name: string): string {
 /** Package directory a documented page ships in, or undefined if the package has none. */
 export function packageSlugFor(name: string): string | undefined {
   const slug = slugFor(name);
-  const target = PART_OF[slug] ?? slug;
-  return shippedSlugs().has(target) ? target : undefined;
+  if (shippedSlugs().has(slug)) return slug;
+  // A page with no folder of its own can still ship inside another component's
+  // folder (Radio group is RadioGroup, exported from radio/). Match on the export
+  // name so a new in-folder component needs no hand-kept mapping.
+  return findPageExport(name, COMPONENTS_DIR)?.folder;
+}
+
+/**
+ * Props interfaces to document on a page. A page for one part of a folder
+ * (Radio group in radio/) leaves out the other components' own props, and the
+ * folder's main page leaves out the props of parts that have a page of their own.
+ */
+export function propsForPage(
+  pageName: string,
+  folder: string,
+  allNames: string[],
+  props: PropsDoc[],
+): PropsDoc[] {
+  const exports = readBarrelExports(COMPONENTS_DIR, folder);
+  const own = pageExport(pageName, folder, exports);
+  if (own) {
+    // Drop the other exports' own interfaces, but keep shared bases such as
+    // BaseInputProps: PasswordInput and SearchInput inherit label, invalid and the rest from it.
+    const others = new Set(
+      exports.filter((e) => e.name !== own).map((e) => `${e.name}Props`),
+    );
+    return props.filter((p) => !others.has(p.name));
+  }
+  const claimed = new Set(
+    allNames
+      .filter((n) => n !== pageName && packageSlugFor(n) === folder)
+      .map((n) => pageExport(n, folder, exports))
+      .filter((e): e is string => !!e)
+      .map((e) => `${e}Props`),
+  );
+  return props.filter((p) => !claimed.has(p.name));
+}
+
+/**
+ * Mismatches worth a look between what is documented and what ships. Warnings,
+ * not failures: pointing at a documented component that isn't built yet (Modal)
+ * and exporting one whose page is still "In progress" are both legitimate states.
+ */
+export function guidanceWarnings(
+  have: Rendered[],
+  missing: Rendered[],
+): string[] {
+  const out: string[] = [];
+  for (const r of have) {
+    if (r.status.toLowerCase() !== 'ready') {
+      out.push(
+        `${r.name} is exported but its ZeroHeight status is "${r.status}".`,
+      );
+    }
+  }
+  for (const r of missing) {
+    // The signature of a mis-detected component: documented as ready to use, yet not found in the package.
+    if (r.status.toLowerCase() === 'ready') {
+      out.push(
+        `${r.name} is Ready in ZeroHeight but no matching component or export was found in the package.`,
+      );
+    }
+  }
+  const unshipped = new Map(missing.map((r) => [r.name.toLowerCase(), r.name]));
+  for (const r of have) {
+    const refs = [...(r.rules.useInstead ?? []), ...(r.rules.lookAlikes ?? [])];
+    for (const ref of new Set(refs)) {
+      const target = unshipped.get(ref.toLowerCase());
+      if (target) {
+        out.push(
+          `${r.name} points to ${target}, which has no guidance page in this package.`,
+        );
+      }
+    }
+  }
+  return out;
 }
 
 function shippedSlugs(): Set<string> {
@@ -310,13 +387,17 @@ export function renderComponent(
   const sections = splitSections(body);
   const rules = deriveForAgents(name, sections.get('Usage') ?? '', allNames);
   const lookAlikes = renderLookAlikes(rules);
-  const target = PART_OF[slug] ?? slug;
+  const target = packageSlugFor(name) ?? slug;
   const accessibility = extractAccessibility(sections);
   const built = code
     ? builtFrom(target, COMPONENTS_DIR, code.slugs, code.tokens)
     : undefined;
   const composition = built ? renderBuiltFrom(built) : '';
-  const props = code ? renderProps(readProps(target, COMPONENTS_DIR)) : '';
+  const props = code
+    ? renderProps(
+        propsForPage(name, target, allNames, readProps(target, COMPONENTS_DIR)),
+      )
+    : '';
   const markdown = [
     '---',
     `component: ${name}`,
@@ -571,7 +652,6 @@ async function main(): Promise<void> {
       version: string;
     }
   ).version;
-  const shipped = shippedSlugs();
   const slugs = [...exportedSlugs()];
   const tokens = readTokenNames(join(ROOT, 'tokens', 'css'));
   const code: CodeContext = { tokens, slugs };
@@ -598,9 +678,16 @@ async function main(): Promise<void> {
   );
 
   const isShipped = (r: Rendered): boolean =>
-    shipped.has(PART_OF[r.slug] ?? r.slug);
+    packageSlugFor(r.name) !== undefined;
   const have = rendered.filter(isShipped);
   const missing = rendered.filter((r) => !isShipped(r));
+
+  const warnings = guidanceWarnings(have, missing);
+  for (const w of warnings) console.warn(`warning: ${w}`);
+  // CI can pass --strict to fail on mismatches between ZeroHeight and the package.
+  if (args.includes('--strict') && warnings.length) {
+    throw new Error(`${warnings.length} guidance warning(s) with --strict.`);
+  }
 
   rmSync(GUIDANCE_DIR, { recursive: true, force: true });
   mkdirSync(join(GUIDANCE_DIR, 'components'), { recursive: true });

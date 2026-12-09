@@ -61,6 +61,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### NavPillProps
 
+Extends `AnchorHTMLAttributes<HTMLAnchorElement>`, except `href`, `aria-current`, `aria-disabled`, `role`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible label text. Must be a caller-supplied translated string. |

@@ -179,6 +179,39 @@ export const Demo = ({ size = 'sm', tone = 'a' }: DemoProps) => null;`,
     expect(out).toContain('- `size`: `sm`, `lg`');
   });
 
+  it('records what an interface extends, including omitted keys', () => {
+    mkdirSync(join(dir, 'ext'));
+    writeFileSync(
+      join(dir, 'ext', 'Ext.tsx'),
+      `interface BaseProps { label: string; icon?: string; mode?: string }
+export interface ExtProps extends Omit<BaseProps, 'icon' | 'mode'> {
+  extra: string;
+}
+export interface SoloProps extends Omit<BaseProps, 'icon'>, Plain {
+  more?: string;
+}
+export interface OtherProps extends Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> {
+  value?: string;
+}`,
+    );
+    const docs = Object.fromEntries(
+      readProps('ext', dir).map((d) => [d.name, d]),
+    );
+    expect(docs.ExtProps.extends).toEqual([
+      { name: 'BaseProps', omit: ['icon', 'mode'] },
+    ]);
+    expect(docs.SoloProps.extends).toEqual([
+      { name: 'BaseProps', omit: ['icon'] },
+      { name: 'Plain', omit: [] },
+    ]);
+    expect(docs.OtherProps.extends).toEqual([
+      { name: 'HTMLAttributes<HTMLDivElement>', omit: ['onChange'] },
+    ]);
+    const out = renderProps(readProps('ext', dir));
+    expect(out).toContain('Extends `BaseProps`, except `icon`, `mode`.');
+    expect(out).toContain('Extends `BaseProps`, except `icon`; `Plain`.');
+  });
+
   it('returns nothing for a missing component', () => {
     expect(readProps('nope', dir)).toEqual([]);
     expect(renderProps([])).toBe('');

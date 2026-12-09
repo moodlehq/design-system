@@ -4,11 +4,15 @@ import {
   collectComponentPages,
   compactTables,
   deriveForAgents,
+  guidanceWarnings,
   packageSlugFor,
+  propsForPage,
   renderComponent,
   slugFor,
   splitSections,
+  type Rendered,
 } from './build-guidance';
+import { pascalCase } from './lib/component-exports';
 import {
   formatPage,
   parsePage,
@@ -205,6 +209,109 @@ describe('packageSlugFor', () => {
     expect(packageSlugFor('Switch')).toBe('switch');
     expect(packageSlugFor('Password')).toBe('input');
     expect(packageSlugFor('Toast')).toBeUndefined();
+  });
+
+  // RadioGroup has no folder of its own: it is exported from components/radio/.
+  it('maps a page with no folder to the folder that exports it', () => {
+    expect(packageSlugFor('Radio group')).toBe('radio');
+    expect(packageSlugFor('Dropdown')).toBe('dropdown');
+  });
+
+  it('does not ship a page just because its name resembles an export', () => {
+    expect(packageSlugFor('Radio groups of everything')).toBeUndefined();
+  });
+});
+
+describe('page-to-export matching', () => {
+  // Pages named for part of a folder's component, matched without any hand-kept map.
+  it('maps Password and Search pages to the input folder', () => {
+    expect(packageSlugFor('Password')).toBe('input');
+    expect(packageSlugFor('Search')).toBe('input');
+  });
+
+  it('gives a page only its own props, and the main page the rest', () => {
+    const props = ['Radio', 'RadioGroup'].map((n) => ({
+      name: `${n}Props`,
+      props: [],
+    }));
+    const names = ['Radio button', 'Radio group'];
+    expect(
+      propsForPage('Radio group', 'radio', names, props).map((p) => p.name),
+    ).toEqual(['RadioGroupProps']);
+    expect(
+      propsForPage('Radio button', 'radio', names, props).map((p) => p.name),
+    ).toEqual(['RadioProps']);
+  });
+
+  it('keeps a shared base interface on a part page', () => {
+    const props = ['BaseInput', 'Input', 'PasswordInput', 'SearchInput'].map(
+      (n) => ({ name: `${n}Props`, props: [] }),
+    );
+    expect(
+      propsForPage('Password', 'input', ['Input', 'Password'], props).map(
+        (p) => p.name,
+      ),
+    ).toEqual(['BaseInputProps', 'PasswordInputProps']);
+  });
+
+  it('keeps every props interface when no part has its own page', () => {
+    const props = ['Dropdown', 'DropdownItemAction'].map((n) => ({
+      name: `${n}Props`,
+      props: [],
+    }));
+    expect(propsForPage('Dropdown', 'dropdown', ['Dropdown'], props)).toEqual(
+      props,
+    );
+  });
+});
+
+describe('pascalCase', () => {
+  it('turns a page name into the export name it would have', () => {
+    expect(pascalCase('Radio group')).toBe('RadioGroup');
+    expect(pascalCase('  progress-bar ')).toBe('ProgressBar');
+  });
+});
+
+describe('guidanceWarnings', () => {
+  const page = (
+    name: string,
+    status: string,
+    lookAlikes: string[] = [],
+  ): Rendered => ({
+    name,
+    slug: name.toLowerCase(),
+    status,
+    url: '',
+    intro: '',
+    markdown: '',
+    rules: { must: [], mustNot: [], useInstead: [], lookAlikes },
+  });
+
+  it('flags an exported component whose page is not Ready', () => {
+    expect(guidanceWarnings([page('Select', 'In progress')], [])).toEqual([
+      'Select is exported but its ZeroHeight status is "In progress".',
+    ]);
+  });
+
+  it('flags a reference to a documented component with no guidance page', () => {
+    expect(
+      guidanceWarnings(
+        [page('Alert', 'Ready', ['Modal'])],
+        [page('Modal', 'In progress')],
+      ),
+    ).toEqual([
+      'Alert points to Modal, which has no guidance page in this package.',
+    ]);
+  });
+
+  it('flags a Ready page that no component in the package matches', () => {
+    expect(guidanceWarnings([], [page('Date picker', 'Ready')])).toEqual([
+      'Date picker is Ready in ZeroHeight but no matching component or export was found in the package.',
+    ]);
+  });
+
+  it('stays quiet when everything lines up', () => {
+    expect(guidanceWarnings([page('Alert', 'Ready')], [])).toEqual([]);
   });
 });
 

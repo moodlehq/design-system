@@ -75,6 +75,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### BadgeProps
 
+Extends `HTMLAttributes<HTMLSpanElement>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `label` (required) | `string` |  | Visible badge text. Must be a caller-supplied translated string. |

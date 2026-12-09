@@ -59,6 +59,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### BreadcrumbProps
 
+Extends `ComponentPropsWithoutRef<'nav'>`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `items` (required) | `BreadcrumbItem[]` |  | Ordered list of breadcrumb items from root to current page. The last item is always the current page and is rendered as plain text. Must have at least 2 entries. |
