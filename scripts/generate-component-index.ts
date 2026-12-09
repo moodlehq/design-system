@@ -3,6 +3,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  collectSubcomponents,
+  findFirstExisting,
+  readGuidance,
+  readJsDoc,
+  type SubcomponentIndexItem,
+} from './lib/component-index';
+import {
   builtFrom,
   readTokenNames,
   type BuiltFrom,
@@ -26,14 +33,7 @@ interface ComponentIndexItem {
   implementationPath: string;
   /** Built component CSS inside the published package. */
   cssPath?: string;
-  subcomponents?: ComponentSubcomponentIndexItem[];
-}
-
-interface ComponentSubcomponentIndexItem {
-  name: string;
-  purpose: string;
-  exportName: string;
-  implementationPath: string;
+  subcomponents?: SubcomponentIndexItem[];
 }
 
 interface ComponentIndex {
@@ -53,99 +53,6 @@ const GUIDANCE_DIR = path.join(ROOT_DIR, 'docs', 'guidance', 'components');
 
 const RESERVED_DIR_NAMES = new Set(['assets']);
 
-const SUBCOMPONENTS: Record<string, ComponentSubcomponentIndexItem[]> = {
-  input: [
-    {
-      name: 'PasswordInput',
-      purpose:
-        'Password-specific input with a built-in visibility toggle and shared form-field states.',
-      exportName: 'PasswordInput',
-      implementationPath: 'dist/input/PasswordInput.js',
-    },
-    {
-      name: 'SearchInput',
-      purpose:
-        'Search field (<input type="search">) for finding or filtering content shown elsewhere, with a fixed magnifier, clear button, and debounced onDebouncedChange. Use instead of Input with a magnifier icon. If the user picks a row from a list that is saved with the form, use Combobox, not SearchInput. Pass landmark only for page- or site-level search.',
-      exportName: 'SearchInput',
-      implementationPath: 'dist/input/SearchInput.js',
-    },
-  ],
-  radio: [
-    {
-      name: 'RadioGroup',
-      purpose:
-        'Labelled form field for choosing exactly one of 2 to 5 options that stay in view: group label, required marker, info button, and supporting/error text, vertical or horizontal. Use Select for 6+ options, Checkbox for multiple, Switch for a single on/off setting, Choicebox when options need an icon or description.',
-      exportName: 'RadioGroup',
-      implementationPath: 'dist/radio/RadioGroup.js',
-    },
-  ],
-  dropdown: [
-    {
-      name: 'DropdownTrigger',
-      purpose: 'Trigger button that opens/closes the menu panel.',
-      exportName: 'DropdownTrigger',
-      implementationPath: 'dist/dropdown/DropdownTrigger.js',
-    },
-    {
-      name: 'DropdownMenu',
-      purpose: 'Menu container that hosts dropdown items.',
-      exportName: 'DropdownMenu',
-      implementationPath: 'dist/dropdown/Dropdown.js',
-    },
-    {
-      name: 'DropdownItemAction',
-      purpose: 'Standard clickable action item (button or link behavior).',
-      exportName: 'DropdownItemAction',
-      implementationPath: 'dist/dropdown/DropdownItemAction.js',
-    },
-    {
-      name: 'DropdownItemSelect',
-      purpose:
-        'Single-select item with selected state (menuitemradio semantics).',
-      exportName: 'DropdownItemSelect',
-      implementationPath: 'dist/dropdown/DropdownItemSelect.js',
-    },
-    {
-      name: 'DropdownItemMultiselect',
-      purpose:
-        'Multi-select item with checked state (menuitemcheckbox semantics).',
-      exportName: 'DropdownItemMultiselect',
-      implementationPath: 'dist/dropdown/DropdownItemMultiselect.js',
-    },
-    {
-      name: 'DropdownItemExpandable',
-      purpose: 'Item that opens a nested submenu.',
-      exportName: 'DropdownItemExpandable',
-      implementationPath: 'dist/dropdown/DropdownItemExpandable.js',
-    },
-    {
-      name: 'DropdownItemHeader',
-      purpose: 'Non-interactive section heading within the menu.',
-      exportName: 'DropdownItemHeader',
-      implementationPath: 'dist/dropdown/DropdownItemHeader.js',
-    },
-    {
-      name: 'DropdownItemDivider',
-      purpose: 'Visual separator between groups of items.',
-      exportName: 'DropdownItemDivider',
-      implementationPath: 'dist/dropdown/DropdownItemDivider.js',
-    },
-    {
-      name: 'DropdownItemCustom',
-      purpose:
-        'Wrapper for custom menu content when built-in item variants are not enough.',
-      exportName: 'DropdownItemCustom',
-      implementationPath: 'dist/dropdown/DropdownItemCustom.js',
-    },
-    {
-      name: 'DropdownItemGroup',
-      purpose: 'Semantic grouping container for related menu items.',
-      exportName: 'DropdownItemGroup',
-      implementationPath: 'dist/dropdown/DropdownItemGroup.js',
-    },
-  ],
-};
-
 function toPosix(filePath: string): string {
   return filePath.split(path.sep).join('/');
 }
@@ -155,53 +62,6 @@ function titleCaseFromSlug(slug: string): string {
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-}
-
-function findFirstExisting(filePaths: string[]): string | undefined {
-  return filePaths.find((filePath) => fs.existsSync(filePath));
-}
-
-interface GuidanceInfo {
-  intro?: string;
-  useInstead?: string[];
-  lookAlikes?: string[];
-}
-
-/**
- * Reads the generated guidance (docs/guidance) for a component. The intro comes
- * from the page; useInstead and lookAlikes from the structured rules.json
- * sidecar, so nothing is scraped from rendered prose.
- */
-function readGuidance(slug: string): GuidanceInfo | undefined {
-  const file = path.join(GUIDANCE_DIR, `${slug}.md`);
-  if (!fs.existsSync(file)) return undefined;
-  const md = fs.readFileSync(file, 'utf-8');
-  const intro = md.match(/^# .+\n\n(?!#)(.+)\n/m)?.[1]?.trim();
-  const rulesFile = path.join(GUIDANCE_DIR, `${slug}.rules.json`);
-  const rules = fs.existsSync(rulesFile)
-    ? (JSON.parse(fs.readFileSync(rulesFile, 'utf-8')) as GuidanceInfo)
-    : {};
-  return {
-    intro,
-    useInstead: rules.useInstead?.length ? rules.useInstead : undefined,
-    lookAlikes: rules.lookAlikes?.length ? rules.lookAlikes : undefined,
-  };
-}
-
-/** Text of the JSDoc block directly above the component's export. */
-function readJsDoc(file: string, name: string): string | undefined {
-  const src = fs.readFileSync(file, 'utf-8');
-  const block = src.match(
-    new RegExp(
-      `/\\*\\*((?:(?!\\*/)[\\s\\S])*?)\\*/\\s*export (?:const|function) ${name}\\b`,
-    ),
-  )?.[1];
-  const text = block
-    ?.split('\n')
-    .map((l) => l.replace(/^\s*\*\s?/, '').trim())
-    .filter((l) => l && !l.startsWith('@'))
-    .join(' ');
-  return text || undefined;
 }
 
 function collectComponent(
@@ -228,7 +88,7 @@ function collectComponent(
 
   // Purpose comes from the generated guidance, falling back to the component's
   // JSDoc, so a new component needs no hand-kept entry.
-  const guidance = readGuidance(slug);
+  const guidance = readGuidance(GUIDANCE_DIR, slug);
   const purpose = guidance?.intro ?? readJsDoc(implementation, componentName);
   if (!purpose) {
     throw new Error(
@@ -250,7 +110,7 @@ function collectComponent(
     implementationPath: `dist/components/${slug}/index.js`,
     // Vite emits each component's CSS as index.css next to its index.js.
     cssPath: css ? `dist/components/${slug}/index.css` : undefined,
-    subcomponents: SUBCOMPONENTS[slug],
+    subcomponents: collectSubcomponents(COMPONENTS_DIR, slug, componentName),
   };
 }
 

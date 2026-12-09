@@ -194,6 +194,7 @@ export interface RadioGroupProps extends Omit<
   infoTooltipLabel?: string;
 }
 
+/** Labelled field for choosing exactly one of 2 to 5 options that stay in view, with a group label, required marker, info button, and supporting or error text. Use instead of laying out loose Radio options by hand. */
 export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
   function RadioGroup(
     {
