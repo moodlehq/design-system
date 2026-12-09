@@ -378,6 +378,19 @@ export function renderBuiltFrom(b: BuiltFrom): string {
     .concat('\n');
 }
 
+/** Frontmatter lines for builtFrom, as YAML block lists (token names are plain scalars). */
+export function renderBuiltFromFrontmatter(b: BuiltFrom): string[] {
+  const list = (key: string, values: string[]): string[] =>
+    values.length
+      ? [`  ${key}:`, ...values.map((v) => `    - ${v}`)]
+      : [`  ${key}: []`];
+  return [
+    'builtFrom:',
+    ...list('components', b.components),
+    ...list('tokens', b.tokens),
+  ];
+}
+
 export interface FoundationSpec {
   file: string;
   title: string;
