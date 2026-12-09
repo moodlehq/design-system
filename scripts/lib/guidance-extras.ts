@@ -230,9 +230,17 @@ export interface PropDoc {
   values?: string[];
 }
 
+/** A type an interface extends, with any keys removed through `Omit`. */
+export interface PropsBase {
+  name: string;
+  omit: string[];
+}
+
 export interface PropsDoc {
   name: string;
   props: PropDoc[];
+  /** What the interface extends, so inherited props and omissions are visible. */
+  extends?: PropsBase[];
 }
 
 function literalValues(node: ts.TypeNode): string[] | undefined {
@@ -244,6 +252,40 @@ function literalValues(node: ts.TypeNode): string[] | undefined {
     } else return undefined;
   }
   return values;
+}
+
+/** Keys named in an `Omit<T, 'a' | 'b'>` second argument. */
+function omittedKeys(node: ts.TypeNode): string[] {
+  if (ts.isLiteralTypeNode(node) && ts.isStringLiteral(node.literal)) {
+    return [node.literal.text];
+  }
+  return literalValues(node) ?? [];
+}
+
+/**
+ * Reads the types an interface extends. `extends Omit<BaseInputProps, 'a'>` is
+ * recorded as BaseInputProps minus `a`, which a props table alone would hide:
+ * the base's table still lists `a`, so a reader would think it is accepted.
+ */
+function readExtends(
+  n: ts.InterfaceDeclaration,
+  sf: ts.SourceFile,
+): PropsBase[] {
+  const out: PropsBase[] = [];
+  for (const clause of n.heritageClauses ?? []) {
+    for (const e of clause.types) {
+      const args = e.typeArguments;
+      if (e.expression.getText(sf) === 'Omit' && args?.length === 2) {
+        out.push({
+          name: args[0].getText(sf).replace(/\s+/g, ' '),
+          omit: omittedKeys(args[1]),
+        });
+      } else {
+        out.push({ name: e.getText(sf).replace(/\s+/g, ' '), omit: [] });
+      }
+    }
+  }
+  return out;
 }
 
 /**
@@ -314,7 +356,14 @@ export function readProps(slug: string, componentsDir: string): PropsDoc[] {
           values,
         });
       }
-      if (props.length) out.push({ name: n.name.text, props });
+      const base = readExtends(n, sf);
+      if (props.length) {
+        out.push({
+          name: n.name.text,
+          props,
+          ...(base.length ? { extends: base } : {}),
+        });
+      }
     });
   }
   return out;
@@ -339,9 +388,25 @@ export function renderProps(docs: PropsDoc[]): string {
         (p) =>
           `- \`${p.name}\`: ${(p.values ?? []).map((v) => `\`${v}\``).join(', ')}`,
       );
+    const extendsLine = d.extends?.length
+      ? [
+          `Extends ${d.extends
+            .map(
+              (b) =>
+                `\`${b.name}\`${
+                  b.omit.length
+                    ? `, except ${b.omit.map((k) => `\`${k}\``).join(', ')}`
+                    : ''
+                }`,
+            )
+            .join('; ')}.`,
+          '',
+        ]
+      : [];
     return [
       `### ${d.name}`,
       '',
+      ...extendsLine,
       '| Prop | Type | Default | Description |',
       '| --- | --- | --- | --- |',
       ...rows,
