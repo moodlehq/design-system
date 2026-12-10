@@ -1,0 +1,129 @@
+/* Move and Resize handles for BoardTile (see DragHandle.tsx). */
+.mds-drag-handle {
+  position: relative;
+  display: grid;
+  flex: 0 0 var(--mds-scale-800);
+  place-items: center;
+  inline-size: var(--mds-scale-800);
+  block-size: var(--mds-scale-800);
+}
+
+.mds-drag-handle--pressed {
+  z-index: 2;
+}
+
+.mds-drag-handle-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--mds-scale-800);
+  block-size: var(--mds-scale-800);
+  margin: 0;
+  padding: 0;
+  color: var(--mds-text-muted);
+  cursor: grab;
+  background: transparent;
+  border: 0;
+  border-radius: var(--mds-border-radius-sm);
+  appearance: none;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.mds-drag-handle-control i {
+  inline-size: var(--mds-icons-xs);
+  block-size: var(--mds-icons-xs);
+  font-size: var(--mds-icons-xs);
+  line-height: 1;
+}
+
+.mds-drag-handle--resize .mds-drag-handle-control {
+  cursor: nwse-resize;
+}
+
+.mds-drag-handle-grip {
+  inline-size: var(--mds-icons-xs);
+  block-size: var(--mds-icons-xs);
+}
+
+@media (hover: hover) {
+  .mds-drag-handle-control:hover {
+    color: var(--mds-text-default);
+    background: transparent;
+  }
+}
+
+.mds-drag-handle-control[aria-pressed='true'] {
+  color: var(--mds-text-default);
+  cursor: grabbing;
+  background: transparent;
+}
+
+.mds-drag-handle-control:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.mds-drag-handle-control:focus-visible {
+  color: var(--mds-text-default);
+  outline: var(--mds-stroke-weight-md) solid var(--mds-focus-default);
+  outline-offset: var(--mds-spacing-offset);
+  box-shadow: none;
+}
+
+/* Pointer pickup focuses the handle so blur can drop it. ZeroHeight: the focus
+   ring "does not appear while pointing or dragging", so this is a deliberate
+   exception to the no-outline-none-on-:focus-visible rule. The attribute is
+   removed on the next keydown, so keyboard focus still shows the ring. */
+.mds-drag-handle-control[data-pointer-focus]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.mds-drag-handle-directions {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mds-drag-handle-direction {
+  position: absolute;
+  pointer-events: auto;
+}
+
+/* Direction buttons name screen edges, so they stay on those edges in RTL.
+   inset-inline-* would move the left control to the right. */
+.mds-drag-handle-direction--up {
+  bottom: calc(100% + var(--mds-spacing-xxs));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mds-drag-handle-direction--down {
+  top: calc(100% + var(--mds-spacing-xxs));
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.mds-drag-handle-direction--left {
+  top: 50%;
+  right: calc(100% + var(--mds-spacing-xxs));
+  transform: translateY(-50%);
+}
+
+.mds-drag-handle-direction--right {
+  top: 50%;
+  left: calc(100% + var(--mds-spacing-xxs));
+  transform: translateY(-50%);
+}
+
+[dir='rtl']
+  .mds-drag-handle--resize
+  .mds-drag-handle-control:not([aria-pressed='true']) {
+  cursor: nesw-resize;
+}
+
+[dir='rtl'] .mds-drag-handle-grip {
+  transform: scaleX(-1);
+}
