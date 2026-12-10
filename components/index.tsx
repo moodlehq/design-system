@@ -13,6 +13,17 @@ export type { AvatarProps, AvatarSize } from './avatar/index.js';
 export { Badge } from './badge/index.js';
 export type { BadgeProps } from './badge/index.js';
 
+export { BoardTile } from './board-tile/index.js';
+export type {
+  BoardTileAction,
+  BoardTileEvent,
+  BoardTileInteraction,
+  BoardTileLabels,
+  BoardTilePhase,
+  BoardTileProps,
+  BoardTileState,
+} from './board-tile/index.js';
+
 export { Breadcrumb } from './breadcrumb/index.js';
 export type { BreadcrumbItem, BreadcrumbProps } from './breadcrumb/index.js';
 
