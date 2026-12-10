@@ -2,7 +2,7 @@ import '@testing-library/jest-dom';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactElement } from 'react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { Button } from '../button/index.js';
 import { Tooltip } from './Tooltip.js';
 
@@ -190,6 +190,27 @@ describe('Tooltip: Unit Test', () => {
       await user.tab();
       expect(next).toHaveFocus();
       await waitFor(() => expect(tooltip).not.toHaveAttribute('data-open'));
+    });
+
+    it('stays closed and lets Escape through while disabled', async () => {
+      const user = userEvent.setup();
+      const onKeyDown = vi.fn();
+      render(
+        <div onKeyDown={onKeyDown}>
+          <Tooltip label="Info" disabled>
+            <Button label="Trigger" />
+          </Tooltip>
+        </div>,
+      );
+
+      await user.tab();
+      expect(screen.getByRole('tooltip', { hidden: true })).not.toHaveAttribute(
+        'data-open',
+      );
+      await user.keyboard('{Escape}');
+      expect(onKeyDown).toHaveBeenCalledWith(
+        expect.objectContaining({ key: 'Escape' }),
+      );
     });
 
     it('dismisses on Escape key after opening (WCAG 2.1 SC 1.4.13)', async () => {
