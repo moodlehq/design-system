@@ -118,3 +118,23 @@
   ~ .mds-radio-feedback {
   opacity: 0.5;
 }
+
+/* --- Forced colors (Windows High Contrast) ---------------------------------- */
+
+/* Bootstrap draws the selected dot as a white background-image on a filled
+   circle. Forced colors repaints that fill to Canvas, so selected and
+   unselected look identical. Fall back to the native radio, which the OS
+   renders with system colours.
+   The native control ignores the .is-invalid styling, so outline invalid inputs
+   with Highlight to keep the error visible on the control itself, not only in
+   the feedback text. The :focus-visible ring is left to its own rules. */
+@media (forced-colors: active) {
+  .mds-radio[class] .mds-radio-input {
+    appearance: auto;
+  }
+
+  .mds-radio[class] .mds-radio-input[class].is-invalid:not(:focus-visible) {
+    outline: var(--mds-stroke-weight-md) solid Highlight;
+    outline-offset: var(--mds-spacing-offset);
+  }
+}

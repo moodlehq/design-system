@@ -82,3 +82,19 @@
   inline-size: var(--mds-icons-sm);
   block-size: var(--mds-icons-sm);
 }
+
+/* --- Forced colors (Windows High Contrast) ---------------------------------- */
+
+/* The ✕ is a mask over background-color, which forced colors repaints to
+   Canvas, leaving an empty button. Paint the glyph with system colour keywords,
+   which forced colors leaves alone. */
+@media (forced-colors: active) {
+  .mds-close-button.btn-close::before {
+    background-color: ButtonText;
+  }
+
+  .mds-close-button.btn-close:disabled::before,
+  .mds-close-button.btn-close.disabled::before {
+    background-color: GrayText;
+  }
+}

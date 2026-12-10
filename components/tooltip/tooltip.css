@@ -100,3 +100,28 @@
 .mds-tooltip__bubble--light .mds-tooltip__arrow path {
   fill: var(--mds-bg-feedback-secondary-default);
 }
+
+/* --- Forced colors (Windows High Contrast) ---------------------------------- */
+
+/* The bubble's fill is repainted to Canvas and it has no border, so the text
+   floats without a container; the light variant's arrow also fades out.
+   Outline the bubble and paint both arrows CanvasText. */
+@media (forced-colors: active) {
+  .mds-tooltip__content {
+    outline: var(--mds-stroke-weight-sm) solid CanvasText;
+  }
+
+  .mds-tooltip__arrow path,
+  .mds-tooltip__bubble--light .mds-tooltip__arrow path {
+    forced-color-adjust: none;
+    fill: CanvasText;
+  }
+
+  /* The browser already paints the text in CanvasText, but getComputedStyle
+     still reports the authored token colour (inverse = near-white on the dark
+     variant) against the forced Canvas fill, so axe flags a 1.05:1 false
+     positive. Set it explicitly so the computed value matches what renders. */
+  .mds-tooltip__bubble .mds-tooltip__text {
+    color: CanvasText;
+  }
+}
