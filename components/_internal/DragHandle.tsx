@@ -22,6 +22,25 @@ export type DragHandleMode = 'move' | 'resize';
 // Hosts use the same distance for a press on a surface header.
 export const DRAG_THRESHOLD = 4;
 
+/**
+ * How an interaction happened, so the dashboard can tell a deliberate drop
+ * from focus simply leaving the handle.
+ * - `keyboard`: Enter, Space or an arrow key.
+ * - `pointer`: a mouse, touch or pen press.
+ * - `assistive`: a click from assistive technology, which has no pointer gesture.
+ * - `blur`: focus left the picked-up handle. A drop, not a cancel, by design,
+ *   so the behaviour is the same in every host.
+ * - `button`: a direction button.
+ */
+export type DragHandleSource =
+  'keyboard' | 'pointer' | 'assistive' | 'blur' | 'button';
+
+export interface DragHandleDetail<
+  S extends DragHandleSource = DragHandleSource,
+> {
+  source: S;
+}
+
 const DIRECTIONS = [
   { key: 'up', labelKey: 'up', icon: 'fa-arrow-up', x: 0, y: -1 },
   { key: 'down', labelKey: 'down', icon: 'fa-arrow-down', x: 0, y: 1 },
@@ -84,9 +103,15 @@ export interface DragHandleProps {
   /** Shows the direction buttons. Set only for a click or keyboard pickup. */
   arrows: boolean;
   /** Picked up without a drag: Enter, Space, an assistive click, or a short press. */
-  onActivate?: (mode: DragHandleMode) => void;
+  onActivate?: (
+    mode: DragHandleMode,
+    detail: DragHandleDetail<'keyboard' | 'pointer' | 'assistive'>,
+  ) => void;
   /** Dropped: Enter, Space, a second press, or focus leaving the handle. */
-  onCommit?: (mode: DragHandleMode) => void;
+  onCommit?: (
+    mode: DragHandleMode,
+    detail: DragHandleDetail<'keyboard' | 'pointer' | 'blur'>,
+  ) => void;
   /** Escape cancelled the pickup. */
   onCancel?: (mode: DragHandleMode) => void;
   /** Arrow key or direction button. -1 is screen left or up, 1 is screen right or down. */
@@ -94,6 +119,7 @@ export interface DragHandleProps {
     mode: DragHandleMode,
     horizontal: number,
     vertical: number,
+    detail: DragHandleDetail<'keyboard' | 'button'>,
   ) => void;
   /** A press moved at least the drag threshold, so it is a drag. */
   onHandlePointerDown?: (mode: DragHandleMode, event: PointerEvent) => void;
@@ -133,8 +159,8 @@ export const DragHandle = ({
 
     if ((event.key === 'Enter' || event.key === ' ') && fromHandle) {
       event.preventDefault();
-      if (pressed) onCommit?.(mode);
-      else onActivate?.(mode);
+      if (pressed) onCommit?.(mode, { source: 'keyboard' });
+      else onActivate?.(mode, { source: 'keyboard' });
       return;
     }
 
@@ -149,7 +175,7 @@ export const DragHandle = ({
 
     if (delta) {
       event.preventDefault();
-      onDirection?.(mode, delta.x, delta.y);
+      onDirection?.(mode, delta.x, delta.y, { source: 'keyboard' });
     }
   };
 
@@ -167,7 +193,7 @@ export const DragHandle = ({
       };
       const up = () => {
         stop();
-        onCommit?.(mode);
+        onCommit?.(mode, { source: 'pointer' });
       };
       gestureStop.current = stop;
       window.addEventListener('pointerup', up);
@@ -205,7 +231,7 @@ export const DragHandle = ({
     };
     const up = () => {
       stop();
-      if (!dragged) onActivate?.(mode);
+      if (!dragged) onActivate?.(mode, { source: 'pointer' });
     };
     const cancel = () => stop();
     gestureStop.current?.();
@@ -236,7 +262,7 @@ export const DragHandle = ({
           pressed &&
           (!(next instanceof Node) || !event.currentTarget.contains(next))
         ) {
-          onCommit?.(mode);
+          onCommit?.(mode, { source: 'blur' });
         }
       }}
     >
@@ -261,7 +287,7 @@ export const DragHandle = ({
             // also a pickup. A zero-detail click is assistive technology,
             // which does not produce a pointer gesture.
             if (event.detail !== 0 || pressed) return;
-            onActivate?.(mode);
+            onActivate?.(mode, { source: 'assistive' });
           }}
         >
           {mode === 'move' ? (
@@ -298,7 +324,11 @@ export const DragHandle = ({
                   aria-hidden="true"
                 />
               }
-              onClick={() => onDirection?.(mode, direction.x, direction.y)}
+              onClick={() =>
+                onDirection?.(mode, direction.x, direction.y, {
+                  source: 'button',
+                })
+              }
             />
           ))}
         </div>
