@@ -18,8 +18,6 @@ Shows that something is in progress when the length of the wait can't be measure
 
 Progress bar
 
-Use instead: [Progress bar](/76a5ba-progress-bar).
-
 
 ## Props
 
@@ -66,7 +64,7 @@ It doesn't show how long the wait will be or how far along it is. When the wait 
 
 #### ❌ When not to use
 
-* Don't use when the total is known or progress can be measured. Use a [Progress bar](/76a5ba-progress-bar) instead.
+* Don't use when the total is known or progress can be measured. Use a [Progress bar](https://zeroheight.com/98292f05f/v/latest/p/76a5ba-progress-bar) instead.
 * Don't use to load content for the first time when its layout is already known. Show a placeholder that matches the layout, and replace it when the content arrives.
 * Don't use for waits that finish almost straight away. Show nothing.
 * Don't use to cover content with a translucent layer. Show the wait where it happens: a placeholder for a first load, or a spinner next to the item for a save.

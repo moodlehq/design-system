@@ -8,6 +8,7 @@ Read the per-component guidance before choosing a component. Each component page
 
 - [Index](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/index.md): one line per page with status
 - [Modal](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/modal.md)
+- [Board tile](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/board-tile.md)
 - [Breadcrumb](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/breadcrumb.md)
 - [Link](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/link.md)
 - [Nav pill](https://cdn.jsdelivr.net/npm/@moodlehq/design-system@5.6.0/dist/guidance/components/nav-pill.md)
