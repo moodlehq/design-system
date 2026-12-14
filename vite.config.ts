@@ -9,6 +9,7 @@ import { playwright } from '@vitest/browser-playwright';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { PluginContext } from 'rollup';
+import { protectCssMathFunctions } from './scripts/lib/legacy-scss';
 const dirname = import.meta.dirname;
 
 // Automatically discover one entry per component directory so new components
@@ -172,8 +173,11 @@ function buildComponentsCssManifest(assets: ComponentCssAsset[]): string {
 function buildComponentsLegacyScssManifest(
   assets: ComponentCssAsset[],
 ): string {
+  // The source CSS stays standard; only the legacy output is adapted so that
+  // LibSass (SassC) does not try to evaluate `min()` / `max()` at compile time.
   const sections = assets.map(
-    (asset) => `/* ${asset.componentName}/index.css */\n${asset.source}`,
+    (asset) =>
+      `/* ${asset.componentName}/index.css */\n${protectCssMathFunctions(asset.source)}`,
   );
 
   return `${sections.join('\n\n')}\n`;
