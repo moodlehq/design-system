@@ -35,6 +35,35 @@ describe('protectCssMathFunctions', () => {
     expect(protectCssMathFunctions(css)).toBe(css);
   });
 
+  it('does not rewrite text inside strings', () => {
+    const css = [
+      'a::before { content: "max(1, 2)"; }',
+      "a::after { content: 'min(1, 2)'; }",
+      'a { content: "say \\"max(1)\\" then"; width: max(1px, 2px); }',
+    ].join('\n');
+
+    expect(protectCssMathFunctions(css)).toBe(
+      css.replace('width: max(', 'width: Max('),
+    );
+  });
+
+  it('does not rewrite url() payloads', () => {
+    const css = [
+      'a { background: url("https://example.com/min(icon).svg"); }',
+      "a { background: url('/icons/max(icon).svg'); }",
+      'a { background: url(/icons/min(icon).svg); }',
+      'a { background: URL( "/icons/max(icon).svg" ); }',
+    ].join('\n');
+
+    expect(protectCssMathFunctions(css)).toBe(css);
+  });
+
+  it('does not rewrite comments but still rewrites code after them', () => {
+    expect(
+      protectCssMathFunctions('/* max(1, 2) */ a { width: min(1px, 2px); }'),
+    ).toBe('/* max(1, 2) */ a { width: Min(1px, 2px); }');
+  });
+
   it('is idempotent', () => {
     const once = protectCssMathFunctions('a { width: max(1px, 2px); }');
 
