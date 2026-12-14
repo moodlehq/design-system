@@ -2,7 +2,7 @@
 component: Spinner
 slug: spinner
 package: "@moodlehq/design-system@5.6.0"
-status: Unknown
+status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/5321c6-spinner
 import: @moodlehq/design-system/components/spinner
 types: dist/components/spinner/index.d.ts

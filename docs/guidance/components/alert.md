@@ -16,7 +16,7 @@ A contextual message that draws attention to important information without inter
 
 ## Look-alikes
 
-Modal
+Toast · Modal
 
 Use instead: toast; inline field validation; Modal/Dialog; Modal.
 
