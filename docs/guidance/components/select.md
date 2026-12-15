@@ -217,7 +217,7 @@ Selection changes are announced automatically through the browser's own native `
 | | **Invalid (Default)** The chosen value has failed validation. |
 | | **Invalid (Hover)** The pointer is over a field that has failed validation. |
 | | **Invalid (Active)** The moment of mouse-down on a field that has failed validation. |
-| | **Invalid (Focus)** Focus ring uses a lighter danger tone than the resting border, so the ring itself stays legible against the solid red border. |
+| | **Invalid (Focus)** The border and the 2px focus ring both switch to the danger focus colour. |
 
 ### Layout and sizing
 

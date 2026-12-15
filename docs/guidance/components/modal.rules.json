@@ -1,0 +1,22 @@
+{
+  "component": "Modal",
+  "slug": "modal",
+  "must": [],
+  "mustNot": [
+    "Don't use Modal for passive feedback, such as \"Changes saved\". Use a toast instead.",
+    "Don't use Modal for short help about something on the page. Use a popover instead.",
+    "Don't use Modal when people need to keep using the page while the task is open. Use a drawer instead.",
+    "Don't use Modal as an extra page. A task with several steps, tabs, its own navigation, or a table to work through belongs on a full page.",
+    "Don't use generic titles such as \"Confirm\", \"Confirmation\", or \"Warning\".",
+    "Don't hide choices in tabs or accordions, and don't add links that take people away from the task."
+  ],
+  "useInstead": [
+    "toast",
+    "popover",
+    "drawer"
+  ],
+  "lookAlikes": [
+    "Toast",
+    "Link"
+  ]
+}
