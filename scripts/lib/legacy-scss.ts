@@ -33,8 +33,6 @@ export function protectCssMathFunctions(css: string): string {
   return css.replace(
     PROTECTED_OR_MATH_FUNCTION,
     (match: string, name?: string) =>
-      name === undefined
-        ? match
-        : `${name[0].toUpperCase()}${name.slice(1)}(`,
+      name === undefined ? match : `${name[0].toUpperCase()}${name.slice(1)}(`,
   );
 }
