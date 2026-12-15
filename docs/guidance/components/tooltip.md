@@ -42,6 +42,7 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 | `label` (required) | `string` |  | Tooltip text displayed in the popup. Must be a caller-supplied translated string. |
 | `placement` | `TooltipPlacement` | `'top'` | Preferred physical side of the trigger the tooltip appears on. Defaults to `top`. Auto-flips to avoid viewport edges. In RTL, `left` and `right` still mean viewport-left and viewport-right. |
 | `variant` | `TooltipVariant` | `'dark'` | Colour mode. `dark` uses a dark background with light text; `light` uses a light background with dark text. Defaults to `dark`. |
+| `disabled` | `boolean` | `false` | Keeps the tooltip closed while true, for example while the trigger is held for a drag. It also stops the tooltip claiming Escape. Defaults to `false`. |
 | `children` (required) | `ReactElement` |  | The trigger element. Must be a single React element that forwards refs. |
 
 Allowed values:

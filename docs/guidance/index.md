@@ -7,6 +7,7 @@ One page per shipped component. Check `status` and `package` in each page before
 ## Components
 
 - [Modal](components/modal.md) · Ready · A dialogue that sits on top of the page and asks people to respond before they can carry on.
+- [Board tile](components/board-tile.md) · In progress · A container for a single dashboard block that people can move, resize, hide, and remove.
 - [Breadcrumb](components/breadcrumb.md) · Ready · A horizontal trail of links showing where the current page sits in the hierarchy.
 - [Link](components/link.md) · Ready · A clickable element that let users navigate to another page, view, or resource.
 - [Nav pill](components/nav-pill.md) · Ready · A navigation link that lets users move between pages or sections within a nav bar.
@@ -45,6 +46,5 @@ One page per shipped component. Check `status` and `package` in each page before
 
 ## Documented but not in this package version
 
-- Board tile · In progress
 - Toast · In progress
 - Radio group · Ready
