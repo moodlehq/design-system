@@ -133,6 +133,11 @@
     "format": "prettier --config .github/linters/.prettierrc --ignore-path .prettierignore --write . '**/*.{ts,tsx,js,jsx,yml}'",
     "lint": "eslint . --ext .ts,.tsx,.js,.jsx --fix --config .github/linters/eslint.config.mjs",
     "prepare": "husky",
+    "check-generated": "tsx scripts/check-generated.ts",
+    "check-code-connect-syntax": "tsx scripts/check-code-connect-syntax.ts",
+    "code-connect-parse": "figma connect parse --exit-on-unreadable-files --skip-update-check",
+    "check-code-connect": "npm run check-code-connect-syntax && npm run --silent code-connect-parse > /dev/null",
+    "verify": "npm run format && npm run lint && npm run test-unit-coverage && npm run build && npm run check-generated && npm run check-code-connect && npm run test-storybook",
     "figma-connect": "figma connect publish"
   },
   "lint-staged": {
