@@ -264,7 +264,7 @@
   --mds-spinner-primary-track: var(--mds-color-blue-100);
   --mds-spinner-primary-indicator: var(--mds-color-blue-700);
   --mds-spinner-inverse-indicator: var(--mds-color-gray-white);
-  --mds-focus-danger: var(--mds-color-red-200);
+  --mds-focus-danger: var(--mds-color-red-400);
   --mds-border-subtle: var(--mds-color-gray-200);
   --mds-border-default: var(--mds-color-gray-300);
   --mds-border-interactive-secondary-disabled: var(--mds-color-gray-300);
