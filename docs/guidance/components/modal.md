@@ -1,11 +1,43 @@
 ---
 component: Modal
 slug: modal
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/32be84-modal
 import: @moodlehq/design-system/components/modal
 types: dist/components/modal/index.d.ts
+builtFrom:
+  components:
+    - button
+    - checkbox
+    - close-button
+    - link
+  tokens:
+    - --mds-bg-surface-default
+    - --mds-border-default
+    - --mds-border-radius-xl
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-headings-5
+    - --mds-font-size-headings-6
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-icons-md
+    - --mds-icons-sm
+    - --mds-icons-xs
+    - --mds-icons-xxs
+    - --mds-letter-spacing-default
+    - --mds-line-height-headings-5
+    - --mds-line-height-headings-6
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-lg
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-default
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->

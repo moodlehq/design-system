@@ -1,11 +1,47 @@
 ---
 component: Tag
 slug: tag
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/25b418-tag
 import: @moodlehq/design-system/components/tag
 types: dist/components/tag/index.d.ts
+builtFrom:
+  components:
+    - close-button
+  tokens:
+    - --mds-bg-feedback-danger-light
+    - --mds-bg-feedback-danger-subtle
+    - --mds-bg-feedback-primary-light
+    - --mds-bg-feedback-primary-subtle
+    - --mds-bg-surface-default
+    - --mds-bg-surface-subtle
+    - --mds-border-feedback-danger
+    - --mds-border-feedback-primary
+    - --mds-border-feedback-secondary
+    - --mds-border-radius-lg
+    - --mds-border-radius-md
+    - --mds-border-radius-pill
+    - --mds-border-radius-sm
+    - --mds-border-subtle
+    - --mds-focus-danger
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-offset
+    - --mds-spacing-sm
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-emphasis
+    - --mds-text-feedback-danger
+    - --mds-text-feedback-secondary
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -195,7 +231,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Removable](https://moodlehq.github.io/design-system/iframe.html?id=components-tag--removable)
 
-Props and types (TypeScript API): [Tag.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/tag/Tag.d.ts)
+Props and types (TypeScript API): [Tag.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/tag/Tag.d.ts)
 
 Full list of props and their types for Tag.
 

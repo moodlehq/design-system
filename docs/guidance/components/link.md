@@ -1,11 +1,31 @@
 ---
 component: Link
 slug: link
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/68cbc8-link
 import: @moodlehq/design-system/components/link
 types: dist/components/link/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-icons-xs
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-xs
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-text-default
+    - --mds-text-link-primary-default
+    - --mds-text-link-primary-disabled
+    - --mds-text-link-primary-hover
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -161,7 +181,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-link--default)
 
-Props and types (TypeScript API): [Link.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/link/Link.d.ts)
+Props and types (TypeScript API): [Link.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/link/Link.d.ts)
 
 Full list of props and their types for Link.
 

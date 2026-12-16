@@ -1,11 +1,26 @@
 ---
 component: Tooltip
 slug: tooltip
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/59b4a5-tooltip
 import: @moodlehq/design-system/components/tooltip
 types: dist/components/tooltip/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-feedback-secondary-dark
+    - --mds-bg-feedback-secondary-default
+    - --mds-border-radius-sm
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-text-default
+    - --mds-text-inverse
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -166,7 +181,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-tooltip--default)
 
-Props and types (TypeScript API): [Tooltip.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/tooltip/Tooltip.d.ts)
+Props and types (TypeScript API): [Tooltip.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/tooltip/Tooltip.d.ts)
 
 Full list of props and their types for Tooltip.
 

@@ -1,11 +1,33 @@
 ---
 component: Progress bar
 slug: progress-bar
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/76a5ba-progress-bar
 import: @moodlehq/design-system/components/progress-bar
 types: dist/components/progress-bar/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-feedback-danger-default
+    - --mds-bg-feedback-danger-subtle
+    - --mds-bg-feedback-primary-subtle
+    - --mds-bg-feedback-secondary-default
+    - --mds-bg-feedback-success-default
+    - --mds-bg-feedback-warning-default
+    - --mds-bg-feedback-warning-subtle
+    - --mds-bg-interactive-primary-default
+    - --mds-border-radius-pill
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-spacing-xxl
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -166,7 +188,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-progressbar--default)
 
-Props and types (TypeScript API): [ProgressBar.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/progress-bar/ProgressBar.d.ts)
+Props and types (TypeScript API): [ProgressBar.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/progress-bar/ProgressBar.d.ts)
 
 Full list of props and their types for Progress bar.
 

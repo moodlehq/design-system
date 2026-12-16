@@ -1,11 +1,42 @@
 ---
 component: Checkbox
 slug: checkbox
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/12e8f6-checkbox
 import: @moodlehq/design-system/components/checkbox
 types: dist/components/checkbox/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-bg-interactive-danger-default
+    - --mds-bg-interactive-primary-default
+    - --mds-bg-interactive-primary-disabled
+    - --mds-bg-interactive-secondary-disabled
+    - --mds-bg-surface-default
+    - --mds-border-feedback-danger
+    - --mds-border-interactive-danger-default
+    - --mds-border-interactive-secondary-default
+    - --mds-border-interactive-secondary-disabled
+    - --mds-border-radius-xs
+    - --mds-focus-default
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-line-height-paragraph-small
+    - --mds-spacing-none
+    - --mds-spacing-offset
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-danger
+    - --mds-text-default
+    - --mds-text-muted
+    - --mds-text-subtle
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -150,7 +181,7 @@ Use the panel below to test every prop, state, and variant of this component int
 
 [Default](https://moodlehq.github.io/design-system/iframe.html?id=components-checkbox--default)
 
-Props and types (TypeScript API): [Checkbox.d.ts](https://unpkg.com/@moodlehq/design-system@5.6.0/dist/components/checkbox/Checkbox.d.ts)
+Props and types (TypeScript API): [Checkbox.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/checkbox/Checkbox.d.ts)
 
 Full list of props and their types for Checkbox.
 

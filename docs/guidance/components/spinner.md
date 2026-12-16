@@ -1,11 +1,25 @@
 ---
 component: Spinner
 slug: spinner
-package: "@moodlehq/design-system@5.6.0"
+package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/5321c6-spinner
 import: @moodlehq/design-system/components/spinner
 types: dist/components/spinner/index.d.ts
+builtFrom:
+  components: []
+  tokens:
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-default
+    - --mds-font-weight-regular
+    - --mds-letter-spacing-default
+    - --mds-line-height-paragraph-default
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-xl
+    - --mds-text-default
+    - --mds-text-inverse
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -17,8 +31,6 @@ Shows that something is in progress when the length of the wait can't be measure
 ## Look-alikes
 
 Progress bar
-
-Use instead: [Progress bar](/76a5ba-progress-bar).
 
 
 ## Props
@@ -66,7 +78,7 @@ It doesn't show how long the wait will be or how far along it is. When the wait 
 
 #### ❌ When not to use
 
-* Don't use when the total is known or progress can be measured. Use a [Progress bar](/76a5ba-progress-bar) instead.
+* Don't use when the total is known or progress can be measured. Use a [Progress bar](https://zeroheight.com/98292f05f/v/latest/p/76a5ba-progress-bar) instead.
 * Don't use to load content for the first time when its layout is already known. Show a placeholder that matches the layout, and replace it when the content arrives.
 * Don't use for waits that finish almost straight away. Show nothing.
 * Don't use to cover content with a translucent layer. Show the wait where it happens: a placeholder for a first load, or a spinner next to the item for a save.
