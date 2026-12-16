@@ -10,11 +10,11 @@
  *                                     <dir>/<pageId>.md instead of the MCP.
  *
  * ZeroHeight stays the authoring source. Nothing generated here is hand-edited.
- * Requires ZEROHEIGHT_MCP_URL unless --fixtures or --dist is used.
+ * Requires ZeroHeight credentials (ZEROHEIGHT_CLIENT_ID and
+ * ZEROHEIGHT_ACCESS_TOKEN, or the deprecated ZEROHEIGHT_MCP_URL) unless
+ * --fixtures or --dist is used.
  */
 
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
 import {
   cpSync,
   existsSync,
@@ -47,12 +47,17 @@ import {
   type PropsDoc,
 } from './lib/guidance-extras';
 import {
+  STYLEGUIDE_ID,
+  connect,
+  credentialsFromEnv,
+  pageReader,
+} from './lib/zeroheight-client';
+import {
   demoteHeadings,
   parsePage,
   stripExpiringImages,
 } from './lib/zeroheight-format';
 
-const STYLEGUIDE_ID = 131542;
 const PUBLIC_HOST = 'design.moodle.com';
 const ROOT = resolve('.');
 const COMPONENTS_DIR = join(ROOT, 'components');
@@ -579,17 +584,13 @@ async function loadPages(fixtures: string | undefined): Promise<{
       read: async (p) => readFileSync(join(fixtures, `${p.id}.md`), 'utf-8'),
     };
   }
-  const url = process.env.ZEROHEIGHT_MCP_URL;
-  if (!url) throw new Error('ZEROHEIGHT_MCP_URL is required.');
-  const client = new Client({ name: 'mds-guidance-builder', version: '1.0.0' });
-  await client.connect(new StreamableHTTPClientTransport(new URL(url)));
-  const text = async (name: string, args: Record<string, unknown>) => {
-    const r = await client.callTool({ name, arguments: args });
-    return (r.content as Array<{ type: string; text?: string }>)
-      .filter((c) => c.type === 'text')
-      .map((c) => c.text ?? '')
-      .join('');
-  };
+  const creds = credentialsFromEnv(process.env);
+  if (!creds) {
+    throw new Error(
+      'ZeroHeight credentials are required: set ZEROHEIGHT_CLIENT_ID and ZEROHEIGHT_ACCESS_TOKEN (or ZEROHEIGHT_MCP_URL).',
+    );
+  }
+  const { text } = await connect(creds, 'mds-guidance-builder');
   // Endpoints bound to one styleguide reject a styleguideId argument, so try no
   // arguments first and fall back to the id for unscoped token URLs.
   const parseTree = (t: string): ({ pages?: Tree } & Tree) | null => {
@@ -599,13 +600,17 @@ async function loadPages(fixtures: string | undefined): Promise<{
       return null;
     }
   };
-  let bare = await text('list-pages', {});
+  // The team endpoint serves every styleguide, so it needs the id up front; a
+  // link URL is bound to one styleguide and rejects it.
+  const listArgs =
+    creds.kind === 'headers' ? { styleguideId: STYLEGUIDE_ID } : {};
+  let bare = await text('list-pages', listArgs);
   let data = parseTree(bare);
   // The ZeroHeight API intermittently returns "unknown error"; back off and retry.
   for (let attempt = 1; !data && attempt <= 3; attempt++) {
     console.warn(`list-pages retry ${attempt}: ${bare.slice(0, 120)}`);
     await new Promise((r) => setTimeout(r, 5000 * attempt));
-    bare = await text('list-pages', {});
+    bare = await text('list-pages', listArgs);
     data = parseTree(bare);
   }
   if (!data) {
@@ -617,28 +622,11 @@ async function loadPages(fixtures: string | undefined): Promise<{
       );
     }
   }
-  let first = true;
+  const readPage = pageReader(text);
   return {
     pages: collectComponentPages(data.pages ?? data),
     foundationPages: collectComponentPages(data.pages ?? data, 'Foundation'),
-    read: async (p) => {
-      // ZeroHeight allows 30 requests per 30 s.
-      // A valid page starts with YAML front matter; anything else is an error
-      // message (rate limit, auth) that must not be written out as content.
-      let last = '';
-      for (let attempt = 0; attempt < 4; attempt++) {
-        if (!first || attempt > 0) {
-          await new Promise((r) => setTimeout(r, 1100 * (attempt + 1)));
-        }
-        first = false;
-        last = await text('get-page', { pageId: p.id });
-        if (last.startsWith('---')) return last;
-        console.warn(`    retry ${attempt + 1}: ${last.slice(0, 120)}`);
-      }
-      throw new Error(
-        `get-page ${p.id} (${p.name}) failed: ${last.slice(0, 200)}`,
-      );
-    },
+    read: (p) => readPage(p.id, p.name),
   };
 }
 
