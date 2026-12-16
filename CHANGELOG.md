@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.8.0](https://github.com/moodlehq/design-system/compare/design-system-v5.7.0...design-system-v5.8.0) (2026-12-16)
+
+
+### Features
+
+* Check generated files and Code Connect in CI ([#441](https://github.com/moodlehq/design-system/issues/441)) ([abef2b7](https://github.com/moodlehq/design-system/commit/abef2b7c24609224c2c782429a9f8cb1c368f791))
+* Generate the component index from code with builtFrom ([#437](https://github.com/moodlehq/design-system/issues/437)) ([d8b2519](https://github.com/moodlehq/design-system/commit/d8b2519f694ccfd3988ef55b56265292d263de70))
+
+
+### Bug Fixes
+
+* Match guidance pages to package exports ([#438](https://github.com/moodlehq/design-system/issues/438)) ([a834da6](https://github.com/moodlehq/design-system/commit/a834da6aafcd14990e9b9060c7228d65c13904fd))
+* **tokens:** Darken the danger focus ring to meet 3:1 contrast ([#442](https://github.com/moodlehq/design-system/issues/442)) ([70628e2](https://github.com/moodlehq/design-system/commit/70628e2aec0d4b879dc4d95670e5ba9a3a5173bc))
+
 ## [5.7.0](https://github.com/moodlehq/design-system/compare/design-system-v5.6.0...design-system-v5.7.0) (2026-12-15)
 
 
