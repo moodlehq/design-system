@@ -1,6 +1,7 @@
 ---
 component: Favourite button
 slug: favourite-button
+folder: favourite-button
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/932a22-favourite-button
@@ -55,6 +56,8 @@ Use instead: labelled button; button with an icon and label.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### FavouriteButtonProps
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`, except `type`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

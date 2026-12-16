@@ -1,6 +1,7 @@
 ---
 component: Select
 slug: select
+folder: select
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/013ac0-select
@@ -73,6 +74,8 @@ Radio group · Switch · Combobox · Choicebox · Dropdown
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### SelectProps
+
+Extends `SelectHTMLAttributes<HTMLSelectElement>`, except `children`, `multiple`, `size`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -1,6 +1,7 @@
 ---
 component: Tag
 slug: tag
+folder: tag
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/25b418-tag
@@ -91,6 +92,8 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### TagLinkProps
 
+Extends `TagSharedProps`; `AnchorHTMLAttributes<HTMLAnchorElement>`, except `href`, `content`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `type` (required) | `Extract<TagType, 'link'>` |  | Discriminant — selects the link-mode prop shape. Renders a real `<a>`. |
@@ -102,6 +105,8 @@ Allowed values:
 - `variant`: `default`, `danger`
 
 ### TagRemovableProps
+
+Extends `TagSharedProps`; `TagIdentityProps`; `HTMLAttributes<HTMLSpanElement>`, except `content`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

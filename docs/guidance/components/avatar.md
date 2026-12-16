@@ -1,6 +1,7 @@
 ---
 component: Avatar
 slug: avatar
+folder: avatar
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/65838c-avatar
@@ -46,6 +47,8 @@ The avatar component displays a visual representation of a user.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### AvatarProps
+
+Extends `HTMLAttributes<HTMLSpanElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

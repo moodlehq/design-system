@@ -1,6 +1,7 @@
 ---
 component: Tooltip
 slug: tooltip
+folder: tooltip
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/59b4a5-tooltip
@@ -51,6 +52,8 @@ Link · Button
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### TooltipProps
+
+Extends `HTMLAttributes<HTMLDivElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

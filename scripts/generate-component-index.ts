@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { pageExport, readBarrelExports } from './lib/component-exports';
 import {
   collectSubcomponents,
   findFirstExisting,
@@ -64,6 +65,43 @@ function titleCaseFromSlug(slug: string): string {
     .join('');
 }
 
+/**
+ * Guidance pages that describe one part of a folder, keyed by the export they
+ * document. radio-group.md documents RadioGroup, and password.md documents
+ * PasswordInput. Matched the same way build-guidance matches pages to exports.
+ */
+function partPages(slug: string): Map<string, string> {
+  const out = new Map<string, string>();
+  if (!fs.existsSync(GUIDANCE_DIR)) return out;
+  const exports = readBarrelExports(COMPONENTS_DIR, slug);
+  for (const file of fs.readdirSync(GUIDANCE_DIR)) {
+    if (!file.endsWith('.md')) continue;
+    const md = fs.readFileSync(path.join(GUIDANCE_DIR, file), 'utf-8');
+    if (md.match(/^folder: (.+)$/m)?.[1] !== slug) continue;
+    const component = md.match(/^component: (.+)$/m)?.[1];
+    const exportName = component && pageExport(component, slug, exports);
+    if (exportName) out.set(exportName, file.replace(/\.md$/, ''));
+  }
+  return out;
+}
+
+/** Links each part that has a guidance page of its own (RadioGroup) to it. */
+function withGuidancePaths(
+  slug: string,
+  parts: SubcomponentIndexItem[] | undefined,
+): SubcomponentIndexItem[] | undefined {
+  if (!parts) return parts;
+  const pages = partPages(slug);
+  return parts.map((part) =>
+    pages.has(part.name)
+      ? {
+          ...part,
+          guidancePath: `dist/guidance/components/${pages.get(part.name)}.md`,
+        }
+      : part,
+  );
+}
+
 function collectComponent(
   slug: string,
   allSlugs: string[],
@@ -110,7 +148,10 @@ function collectComponent(
     implementationPath: `dist/components/${slug}/index.js`,
     // Vite emits each component's CSS as index.css next to its index.js.
     cssPath: css ? `dist/components/${slug}/index.css` : undefined,
-    subcomponents: collectSubcomponents(COMPONENTS_DIR, slug, componentName),
+    subcomponents: withGuidancePaths(
+      slug,
+      collectSubcomponents(COMPONENTS_DIR, slug, componentName),
+    ),
   };
 }
 

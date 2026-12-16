@@ -1,6 +1,7 @@
 ---
 component: Button
 slug: button
+folder: button
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/877c50-button
@@ -91,6 +92,8 @@ Use instead: Link; Secondary button and rely on confirmation copy.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### ButtonProps
+
+Extends `ButtonHTMLAttributes<HTMLButtonElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

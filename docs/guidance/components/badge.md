@@ -1,6 +1,7 @@
 ---
 component: Badge
 slug: badge
+folder: badge
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/28c702-badge
@@ -74,6 +75,8 @@ Alert · Button
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### BadgeProps
+
+Extends `HTMLAttributes<HTMLSpanElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

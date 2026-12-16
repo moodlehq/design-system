@@ -1,6 +1,7 @@
 ---
 component: Pagination
 slug: pagination
+folder: pagination
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/285b13-pagination
@@ -54,6 +55,8 @@ Lets users navigate between pages of content by showing their current position a
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### PaginationProps
+
+Extends `ComponentPropsWithoutRef<'nav'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

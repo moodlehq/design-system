@@ -1,6 +1,7 @@
 ---
 component: Alert
 slug: alert
+folder: alert
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/3918ca-alert
@@ -71,6 +72,8 @@ Use instead: toast; inline field validation; Modal/Dialog; Modal.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### AlertProps
+
+Extends `HTMLAttributes<HTMLDivElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

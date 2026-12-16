@@ -1,6 +1,7 @@
 ---
 component: Progress bar
 slug: progress-bar
+folder: progress-bar
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/76a5ba-progress-bar
@@ -56,6 +57,8 @@ A visual indicator that shows how much of a task is complete, using a progress b
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### ProgressBarProps
+
+Extends `HTMLAttributes<HTMLDivElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

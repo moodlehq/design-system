@@ -1,6 +1,7 @@
 ---
 component: Activity icons
 slug: activity-icon
+folder: activity-icon
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/220cec-activity-icons
@@ -45,6 +46,8 @@ Activity icons show the type of Moodle activity, resource, or file. They support
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### ActivityIconProps
+
+Extends `HTMLAttributes<HTMLSpanElement>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

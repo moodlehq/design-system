@@ -1,6 +1,7 @@
 ---
 component: Breadcrumb
 slug: breadcrumb
+folder: breadcrumb
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/89e46c-breadcrumb
@@ -58,6 +59,8 @@ Use instead: tabs; pagination.
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### BreadcrumbProps
+
+Extends `ComponentPropsWithoutRef<'nav'>`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

@@ -1,6 +1,7 @@
 ---
 component: Spinner
 slug: spinner
+folder: spinner
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/5321c6-spinner
@@ -38,6 +39,8 @@ Progress bar
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### SpinnerProps
+
+Extends `HTMLAttributes<HTMLSpanElement>`, except `children`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |

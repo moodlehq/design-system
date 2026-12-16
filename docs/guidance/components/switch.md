@@ -1,6 +1,7 @@
 ---
 component: Switch
 slug: switch
+folder: switch
 package: "@moodlehq/design-system@5.7.0"
 status: Ready
 source: https://design.moodle.com/98292f05f/v/latest/p/585368-switch
@@ -59,6 +60,8 @@ Checkbox · Radio group · Button
 Generated from the component TypeScript types, not from ZeroHeight. Inherited HTML attributes are not listed.
 
 ### SwitchProps
+
+Extends `InputHTMLAttributes<HTMLInputElement>`, except `type`.
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
