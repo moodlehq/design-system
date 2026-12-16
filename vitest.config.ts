@@ -10,6 +10,11 @@ export default defineConfig({
     include: ['react', 'react-dom', 'react/jsx-dev-runtime'],
   },
   test: {
+    // Components log dev-time warnings (e.g. disabled fields without
+    // supportingText) that many tests trigger on purpose. Show console output
+    // only when a test fails, where it helps debugging. Vitest reads `silent`
+    // from the root config only, so it also applies to the storybook project.
+    silent: 'passed-only',
     coverage: {
       provider: 'istanbul',
       include: ['components/**/*.{ts,tsx,js,jsx}'],
