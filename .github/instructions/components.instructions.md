@@ -90,6 +90,46 @@ Template conventions:
 - When collapsing or changing a template, compare the rendered snippet before and after across every property combination. Differences should only be fixes to previously unreachable or fall-through branches.
 - Run Prettier on new template files (`npm run format`) and `npx eslint components`.
 
+### Drift check: Figma vs code
+
+CI runs the drift check (`scripts/drift/check-drift.ts`) in its own `drift-check` job, after `lint-format-build`. The job reads the Code Connect parse output that job uploads, builds and serves Storybook from the PR, and compares ZeroHeight with `ZEROHEIGHT_MCP_URL`. Fork and Dependabot PRs get no secrets, so the ZeroHeight comparison prints a notice and is skipped without failing. The job writes the report to its run summary and keeps one comment on the PR up to date (fork and Dependabot PRs get only the summary), so findings and skipped comparisons can be read without opening the log. Locally, `npm run check-drift` runs the Figma vs code part. For each prop a template renders, it compares the string values Figma can send with the values the component's prop type accepts. It only looks at props typed as a string-literal union (variants, sizes, placements). Free text, booleans and props with no fixed list are skipped. Run it locally with `npm run check-drift`; the CI annotation names the component, prop and template file.
+
+- **Error: "sends X, which the component does not accept".** The Code Connect snippet would generate code that does not type-check. Fix the mapped value in the `.figma.ts` template if Figma is right, or add the value to the prop type if the design is right (a new prop value is a feat, a removed one is breaking).
+- **Warning: "accepts X, which the template never sends".** The component supports a value the design file has no option for. Add it to the `getEnum` mapping if Figma has the option. If the design genuinely has none, leave the warning; it does not fail CI. A value equal to the prop's destructuring default is not reported when the template leaves the prop off.
+- **What it cannot see.** Values chosen through `getPropertyValue` branches, enums that pick the component (Input's `Type`) and props set inside nested elements are not read. Only the root element's literal attributes count. Keep mappings in `getEnum` + `renderProp` form (see above) so the check can read them.
+
+#### Figma component sets (`--figma`)
+
+The check above only sees what a template maps. `--figma` also reads each template's Figma component set and compares the variant options Figma really has with the options the template's `getEnum` calls map, so a variant a designer adds or renames is caught even when nobody touched the template. It needs a read-only Figma token (`file_content:read`) in `FIGMA_ACCESS_TOKEN`. Without it the comparison is skipped with a notice and the run still passes.
+
+- **Error: "maps X, which Figma no longer has".** Figma renamed or removed the option, so Code Connect no longer matches it and shows no snippet. Update the key in the `getEnum` mapping to the new Figma name. Names are matched exactly, including case, as Code Connect matches them.
+- **Error: "reads the Figma property X, which the component set no longer has".** The whole property was renamed or removed. Update the property name in `getEnum`, or remove the mapping.
+- **Warning: "Figma has X, which the template never maps".** The design is ahead of the code. Add the option to the template and the component, or ask design whether it is intended. A toggle's "off" option (`No`, `false`, `None`) shows up here too, because the template leaves the prop off for it. Interaction states (`default`, `hover`, `focus`, `pressed`, `active` under a `State` property) are not reported, since code styles them with CSS.
+- **Design-helper properties.** Some Figma properties exist to show a design and not to drive a prop, such as Pagination's "Total pages". List them in `scripts/drift/drift-ignore.json` as `{ "component", "property", "options" (optional), "reason" }`. The reason is required and shows in the report under "Ignored by design". An entry silences only the "never maps" warning, never the errors, and the check warns when an entry stops silencing anything so the file does not go stale. Add an entry only after agreeing with design that the property is a helper.
+- **What it cannot see.** Enums read from a nested instance belong to another component set and are skipped. A node with no variants is skipped. `--figma-fixtures <file.json>` compares saved variant names instead of calling Figma, which is how the tests run.
+
+#### ZeroHeight pages (`--zeroheight`)
+
+`--zeroheight` reads each component's ZeroHeight page and compares what it says with the code. It needs read-only API credentials in `ZEROHEIGHT_CLIENT_ID` and `ZEROHEIGHT_ACCESS_TOKEN`. Without them the comparison is skipped with a notice and the run still passes. It only reads pages, so it never changes ZeroHeight, and the fix for every finding below is an edit in ZeroHeight or in the code. `--components Button,Tooltip` limits it to pages with those names (use the ZeroHeight page name, such as "Radio button"), which keeps the number of API calls down.
+
+- **Error: "lists X, which the component does not accept".** The page's Variants section names a value the prop type rejects. Edit the page if the code is right. If the page is right, add the value to the prop type (a new value is a feat, a removed one is breaking).
+- **Error: "says the default is X, but the component defaults to Y".** Correct the default on the page, or change the component's default.
+- **Warning: "accepts X, which the page does not mention under Variants".** Add the value to the page's Variants section. It is a warning so that a new prop value does not block a PR before the docs are written.
+- **Error: "links to the Storybook story X, which no stories file defines".** A Storybook link on the page uses an id that no longer exists, usually after a story title or export was renamed. Story ids come from the stories file `title` and export name (`Components/Radio/Radio` with `Default` is `components-radio-radio--default`). Update the link on the page, or restore the story.
+- **Error: "names --mds-x, which is not a token or a component custom property".** The page mentions a `--mds-*` variable that is in neither `tokens/css/` nor a component stylesheet. Correct the name on the page. If the token should exist, request it at <https://design.moodle.com/>. Do not add it by hand, since tokens are generated.
+- **What it cannot see.** It reads only props that have a subsection named after them under Variants (Variant, Size, Placement), written as code, bold or headings. Pages with no Variants section, such as Checkbox, and values written only in prose are not compared. A value that appears as a plain word in the section counts as documented.
+
+#### Running the full check and reading the report
+
+```bash
+export FIGMA_ACCESS_TOKEN=...            # read-only
+export ZEROHEIGHT_CLIENT_ID=...          # read-only API credentials
+export ZEROHEIGHT_ACCESS_TOKEN=...
+npm run check-drift -- --figma --zeroheight
+```
+
+Each comparison whose credentials are missing is skipped, and the others still run. Locally the findings are written to `scratch/drift-report.md` and the terminal shows only a summary and the file path. The report lists what was compared or skipped, then the errors and warnings grouped by check. `--report <path>` writes it elsewhere and `--no-report` skips it. In GitHub Actions the findings are printed as `::error` and `::warning` annotations on the PR instead, and no report file is written unless `--report` is given. Only errors fail the run.
+
 ## Composition pattern
 
 **Simple components** (single host element, no internal structure): use flat props. Accept all content via named string props rather than `children`. This keeps the API explicit, ensures all text is explicitly caller-supplied, and is straightforward to document.
