@@ -1,0 +1,79 @@
+[
+  {
+    "component": "Pagination",
+    "property": "Total pages",
+    "reason": "Design helper: shows the component with different page counts. The count comes from the data, so code has no prop for it."
+  },
+  {
+    "component": "Dropdown",
+    "property": "Open",
+    "options": ["false"],
+    "reason": "Shows the closed state. A click opens the menu in code, and the template maps only the open case (defaultOpen)."
+  },
+  {
+    "component": "Textarea",
+    "property": "Counter",
+    "options": ["no"],
+    "reason": "The counter shows when maxLength is a number, so Counter=no is just maxLength left unset. The template sets showCounter and maxLength only for yes."
+  },
+  {
+    "component": "Input",
+    "property": "isInvalid",
+    "options": ["No"],
+    "reason": "Valid is the default. The template sets invalid only for Yes, and code leaves it unset."
+  },
+  {
+    "component": "Select",
+    "property": "isInvalid",
+    "options": ["No"],
+    "reason": "Valid is the default. The template sets invalid only for Yes, and code leaves it unset."
+  },
+  {
+    "component": "NavPill",
+    "property": "Selected",
+    "options": ["No"],
+    "reason": "Not selected is the default. The template sets the selected prop only for Yes."
+  },
+  {
+    "component": "DropdownItemSelect",
+    "property": "Selected",
+    "options": ["false"],
+    "reason": "Not selected is the default. The template sets selected only for true."
+  },
+  {
+    "component": "DropdownItemAction",
+    "property": "Icon",
+    "options": ["false"],
+    "reason": "No icon means startIcon is left unset. The template maps only the true case."
+  },
+  {
+    "component": "DropdownItemAction",
+    "property": "Description",
+    "options": ["false"],
+    "reason": "No description means the prop is left unset. The template maps only the true case."
+  },
+  {
+    "component": "DropdownTrigger",
+    "property": "Icon",
+    "options": ["none"],
+    "reason": "No icon means startIcon is left unset. The template maps only the icon cases."
+  },
+  {
+    "component": "Checkbox",
+    "property": "State",
+    "options": ["Unchecked"],
+    "reason": "Unchecked is the default. The template sets checked only for Checked."
+  },
+  {
+    "component": "Badge",
+    "property": "Icon",
+    "options": ["None"],
+    "reason": "No icon means startIcon and endIcon are left unset. The template maps only the icon cases."
+  },
+  {
+    "component": "Badge",
+    "property": "Contrast",
+    "options": ["Default"],
+    "reason": "Default contrast is the default. The template sets subtle only for Subtle."
+  }
+]
