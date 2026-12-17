@@ -191,6 +191,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       disabled,
       required,
       onKeyDown,
+      onFocus,
       onBlur,
       ...props
     },
@@ -507,6 +508,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(
       value: inputValue,
       onChange: handleChange,
       onKeyDown: handleKeyDown,
+      onFocus: onFocus,
       onBlur: handleBlur,
     }) as InputHTMLAttributes<HTMLInputElement>;
 
