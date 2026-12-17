@@ -33,3 +33,6 @@ build-storybook.log
 debug-storybook.log
 /coverage/
 /scratch/
+
+# Code Connect parse output, written locally by npm run check-drift (CI uploads it as an artifact)
+/code-connect/
