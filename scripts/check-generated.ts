@@ -38,6 +38,17 @@ export interface Problem {
   message: string;
   /** Warnings annotate the run but do not fail it. Defaults to an error. */
   severity?: 'error' | 'warning';
+  /** Where to look at the thing that drifted: the Figma node or ZeroHeight page. */
+  source?: string;
+  /** Machine-readable fields for `--json`; the prose `message` stays for people. */
+  /** What kind of drift, e.g. `figma-option-unmapped`. A stable name tools can switch on. */
+  kind?: string;
+  component?: string;
+  prop?: string;
+  /** The values involved: the options, story ids or token names the message names. */
+  values?: string[];
+  /** The repo file to change, when there is one. */
+  file?: string;
 }
 
 /** Public component folders: same rule as build-guidance (`_` folders are private). */

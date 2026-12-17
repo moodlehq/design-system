@@ -105,6 +105,89 @@ jobs:
           name: code-connect-parse
           path: code-connect/parse.json
 
+  # Drift check (MDS-731): compares Figma (Code Connect), code, ZeroHeight and Storybook. It reads
+  # the parse output that lint-format-build uploads, so Code Connect is not parsed twice. Figma vs
+  # code and the Storybook built from this PR need no secret. The Figma component-set comparison
+  # (FIGMA_ACCESS_TOKEN) and the ZeroHeight comparison (ZEROHEIGHT_MCP_URL) read live services and
+  # need secrets, which fork and Dependabot PRs do not get: the script then prints a notice and
+  # skips that comparison without failing. Errors fail the job, warnings only
+  # annotate the PR.
+  drift-check:
+    needs: lint-format-build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Lets the job keep one comment on the PR up to date. Fork and Dependabot PRs get a read-only
+      # token, so the comment step is skipped for them and the run's summary page has the report.
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Download Code Connect parse output
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: code-connect-parse
+          path: code-connect
+
+      # The drift check reads a running Storybook's index.json and component manifest. Serving the
+      # static build of this PR (not the hosted site, which lags main) means a story renamed or
+      # removed here is seen straight away, and ZeroHeight links are checked against it.
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - name: Serve Storybook
+        run: |
+          python3 -m http.server 6006 --directory storybook-static > /dev/null 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:6006/index.json > /dev/null && exit 0
+            sleep 1
+          done
+          echo 'Storybook did not start' >&2
+          exit 1
+
+      - name: Check drift
+        run: >-
+          npx tsx scripts/drift/check-drift.ts code-connect/parse.json
+          --figma --zeroheight --storybook http://localhost:6006
+          --report drift-report.md
+        env:
+          FIGMA_ACCESS_TOKEN: ${{ secrets.FIGMA_ACCESS_TOKEN }}
+          ZEROHEIGHT_MCP_URL: ${{ secrets.ZEROHEIGHT_MCP_URL }}
+
+      # The report lists every finding, what each comparison covered, and which comparisons were
+      # skipped (a fork PR has no secrets), so nobody has to open the log to find out.
+      - name: Add the report to the run summary
+        if: ${{ always() }}
+        run: '[ -f drift-report.md ] && cat drift-report.md >> "$GITHUB_STEP_SUMMARY" || true'
+
+      # One comment per PR, edited on each push so it never piles up. A clean first run posts
+      # nothing; a later clean run edits the comment to say so.
+      - name: Comment the report on the PR
+        if: ${{ always() && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          [ -f drift-report.md ] || exit 0
+          marker='<!-- drift-check -->'
+          { echo "$marker"; head -c 60000 drift-report.md; } > drift-comment.md
+          id=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/comments" --paginate \
+            --jq ".[] | select(.body | startswith(\"$marker\")) | .id" | head -1)
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/comments/$id" -F body=@drift-comment.md > /dev/null
+          elif ! grep -q 'No drift found' drift-report.md; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -F body=@drift-comment.md > /dev/null
+          fi
+
   chromatic:
     if: ${{ !startsWith(github.head_ref, 'dependabot/') }}
     runs-on: ubuntu-latest
