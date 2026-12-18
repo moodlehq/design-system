@@ -95,6 +95,20 @@ When building or significantly changing a component, checklist items are enforce
 
 The full end-to-end component checklist is maintained internally by the Moodle HQ Design System team.
 
+## Keeping design and code in sync
+
+Design, docs and code each own different information. Edit the owning source first, then update the others to match. The PR template has a short checklist for this.
+
+| Information                                  | Owner                     | Where to edit first                                                        |
+| -------------------------------------------- | ------------------------- | -------------------------------------------------------------------------- |
+| Design intent, usage guidance, variants      | ZeroHeight and Figma      | ZeroHeight page / Figma component (design team)                            |
+| Props, types, defaults, runtime behaviour    | Code                      | Component source and its `.d.ts`; reflect changes in stories               |
+| Figma-to-React prop mapping                  | Code Connect              | `ComponentName.figma.ts` in the component folder                           |
+| Design tokens                                | ZeroHeight                | Request via <https://design.moodle.com/>; never edit `tokens/` directly    |
+| Agent guidance (`llms.txt`, `docs/guidance`) | Generated from ZeroHeight | Update the ZeroHeight page; do not edit by hand (`npm run build-guidance`) |
+
+If a drift check fails in CI, find the field in the table, fix it at its owner, then update anything downstream. Do not change the generated or read-only side to silence the check.
+
 ## Documentation Contributions
 
 Improvements to documentation are welcome! Please update relevant markdown files or Storybook docs as needed.
