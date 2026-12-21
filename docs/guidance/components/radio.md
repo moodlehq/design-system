@@ -171,7 +171,7 @@ wraps radio buttons with a group label, a validation message, and the layout.
 
 Use the panel below to test every prop, state, and variant of this component interactively. Changes you make here are reflected in the code snippet, so you can copy exactly what you need. For the full list of props and detailed documentation, click **View in Storybook**.
 
-[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-radio--default)
+[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-radio-radio--default)
 
 Props and types (TypeScript API): [Radio.d.ts](https://unpkg.com/@moodlehq/design-system@5.7.0/dist/components/radio/Radio.d.ts)
 
