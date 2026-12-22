@@ -54,6 +54,7 @@
 ## Cross-system parity
 
 - [ ] Component name, prop names, and variant names are consistent across code, Storybook, Figma, and Zeroheight
+- [ ] ZeroHeight page created or updated, so the weekly sync regenerates agent guidance (`llms.txt`, `docs/guidance`)
 
 ## Additional Notes
 

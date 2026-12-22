@@ -27,6 +27,13 @@
 - [ ] Breaking change assessment complete — no prop, export, or token removed/renamed without a major version bump
 - [ ] Instruction files updated if this change introduces new patterns or anti-patterns
 
+## Design and code drift
+
+- [ ] Code Connect mapping (`ComponentName.figma.ts`) updated, or not needed
+- [ ] Figma variants match the props and variants in code
+- [ ] ZeroHeight page updated so the weekly sync regenerates agent guidance (`llms.txt`, `docs/guidance`), or not needed (say why)
+- [ ] New or changed props are reflected in stories
+
 ## Additional Notes
 
 <!-- Add any other context or information reviewers should know -->
