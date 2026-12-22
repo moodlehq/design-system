@@ -1,11 +1,38 @@
 ---
 component: Board tile
 slug: board-tile
-package: "@moodlehq/design-system@5.6.0"
+folder: board-tile
+package: "@moodlehq/design-system@5.7.0"
 status: In progress
 source: https://design.moodle.com/98292f05f/v/latest/p/290252-board-tile
 import: @moodlehq/design-system/components/board-tile
 types: dist/components/board-tile/index.d.ts
+builtFrom:
+  components:
+    - badge
+    - button
+    - dropdown
+  tokens:
+    - --mds-bg-surface-default
+    - --mds-bg-surface-subtle
+    - --mds-blur-lg
+    - --mds-border-default
+    - --mds-border-interactive-primary-default
+    - --mds-border-interactive-primary-hover
+    - --mds-border-interactive-secondary-hover
+    - --mds-border-radius-lg
+    - --mds-border-subtle
+    - --mds-font-family-base
+    - --mds-font-size-paragraph-small
+    - --mds-font-weight-medium
+    - --mds-line-height-paragraph-small
+    - --mds-offset-lg
+    - --mds-spacing-md
+    - --mds-spacing-xs
+    - --mds-spacing-xxs
+    - --mds-stroke-weight-md
+    - --mds-stroke-weight-sm
+    - --mds-text-default
 ---
 
 <!-- Generated from ZeroHeight by npm run build-guidance. Do not edit. -->
@@ -20,20 +47,22 @@ Generated from the component TypeScript types, not from ZeroHeight. Inherited HT
 
 ### BoardTileProps
 
+Extends `HTMLAttributes<HTMLElement>`, except `children`, `content`, `title`.
+
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
-| `children` | `never` |  | Not rendered. Block markup belongs in `content`. Typed as `never` so TypeScript rejects it; a runtime value still warns. |
+| `children` | `never` |  | Not rendered. Block markup belongs in `content`. Typed as `never` so TypeScript rejects it; a runtime value still warns. Other props, including `data-*`, `style`, `className` and `id`, reach the root `<section>`. The root also carries `data-phase` (`picked`, `dragging` or `dropped`, from `interaction`) so tests can wait on it. It follows the prop, not the animation, so it is set under reduced motion too, when the `mds-board-tile--dropped` class is not. |
 | `title` (required) | `string` |  | Visible block title. Caller-supplied translated string. Rendered as a heading. |
 | `content` | `ReactNode` |  | Block content. The tile does not restyle this slot. Pass the block's own markup here. `children` are not rendered. |
 | `ariaLabel` | `string` |  | Accessible name for the tile when it should differ from `title`. When omitted, the tile is named by its heading. |
 | `labels` (required) | `BoardTileLabels` |  | Strings for every control the tile can show. Required even for view mode, so turning editing or hidden on never falls back to English. |
 | `editing` | `boolean` | `false` | Shows the move handle, resize handle, remove button, and actions menu. |
 | `hidden` | `boolean` | `false` | Hidden from students: dashed border, badge, and dimmed content. |
-| `interaction` | `BoardTileState \| null` |  | What the tile is doing: `picked`, `dragging` or `dropped`, for one handle. Omit or pass `null` at rest. Set it from `onInteraction` and clear it when the pickup is dropped or cancelled, and on `dropend`. |
+| `interaction` | `BoardTileState \| null` |  | What the tile is doing: `picked`, `dragging` or `dropped`, for one handle. Omit or pass `null` at rest. Set it from `onInteraction` and clear it when the pickup is cancelled. After a drop, set `dropped`: the tile plays the drop once and ends it itself, so there is nothing to clear afterwards. |
 | `actions` | `BoardTileAction[]` |  | Block actions, excluding remove. Rendered in a Dropdown. Omit or pass `[]` to hide the menu. |
 | `onRemove` | `() => void` |  | Shows the remove button and is called when it is pressed. |
-| `onInteraction` | `(event: BoardTileEvent) => void` |  | Called for everything the tile does: pickup, drop, cancel, direction moves, drag start and the end of the drop outline. Switch on `event.type`. |
-| `statusMessage` | `string` |  | Caller-supplied text announced through a polite live region while a tile is moved or resized. The wording is not decided in the design system. |
+| `onInteraction` | `(event: BoardTileEvent) => void` |  | Called for everything the tile does: pickup, drop, cancel, direction moves and drag start. Switch on `event.type`. Focus leaving a picked-up handle is reported as `commit` with source `blur`, the same as a deliberate drop. Clear `interaction` straight away and do slow work (saving, announcing) afterwards. Pressing the other handle sends this `commit` and then its `dragstart`, and a host that is still saving would otherwise miss the drag. The tile holds that `dragstart` until `interaction` is no longer `picked`, as a safety net. |
+| `statusMessage` | `string` |  | Caller-supplied text announced through a polite live region while a tile is moved or resized. The wording is not decided in the design system. The region is always rendered and is silent until this is set. If the page already has its own live region for moves, announce through one of the two, not both, or each move is read twice. |
 
 ## Built from
 

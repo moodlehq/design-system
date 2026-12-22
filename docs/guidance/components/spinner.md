@@ -33,6 +33,19 @@ Shows that something is in progress when the length of the wait can't be measure
 
 Progress bar
 
+## Accessibility
+
+- Keyboard:
+  - `Tab`: Moves focus past the Spinner. It isn't focusable.
+  - `Shift + Tab`: Moves focus back past the Spinner. It isn't focusable.
+- Role:
+  - The element that holds the accessible label uses `role="status"`, which is a polite live region.
+- Required attributes:
+  - An accessible label, passed as a prop and visually hidden by default. The graphic is decorative, so hide it from assistive technology with `aria-hidden="true"`. Don't put `role="status"` and `aria-hidden="true"` on the same element. The announcement is cancelled.
+- Announced:
+  - Because the spinner is a live region, screen readers announce its label when it appears.
+  - When the result isn't obvious from the content that replaces the spinner, announce the end of the wait in the consuming experience.
+- Focus: Not documented
 
 ## Props
 
@@ -182,6 +195,41 @@ Set with the `appearance` property. Appearance sets the colours of the spinner s
 **Progress bar**
 
 Use it instead when the total is known and you can show how much is done.
+
+## Code
+
+### Storybook
+
+[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-spinner--default)
+
+### Accessibility implementation
+
+#### Keyboard interaction
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves focus past the Spinner. It isn't focusable. |
+| `Shift + Tab` | Moves focus back past the Spinner. It isn't focusable. |
+
+#### ARIA
+
+* Role:
+    * The element that holds the accessible label uses `role="status"`, which is a polite live region.
+* Required attributes:
+    * An accessible label, passed as a prop and visually hidden by default.
+    * The graphic is decorative, so hide it from assistive technology with `aria-hidden="true"`.
+    * Don't put `role="status"` and `aria-hidden="true"` on the same element. The announcement is cancelled.
+* Optional attributes:
+    * `aria-busy="true"` on the region that's loading, while the spinner shows.
+
+#### Dynamic announcements
+
+* Because the spinner is a live region, screen readers announce its label when it appears.
+* When the result isn't obvious from the content that replaces the spinner, announce the end of the wait in the consuming experience.
+
+#### Reduced motion
+
+* Use `prefers-reduced-motion: reduce` to slow the rotation instead of stopping it, so the spinner still reads as activity.
 
 ## Specs
 
