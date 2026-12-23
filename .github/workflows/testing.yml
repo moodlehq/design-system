@@ -126,7 +126,9 @@ jobs:
         uses: chromaui/action@eebcb78905f6b78acdca530daa021bce5502cb90 # v18.19.1
         with:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
-          onlyChanged: true
+          # Snapshot every story on ZeroHeight token PRs, and only changed stories elsewhere.
+          # Otherwise Chromatic can miss a token change and show it on a later, unrelated PR.
+          onlyChanged: '!(zeroheight-tokens-*)'
           externals: '["tokens/**/*.css"]'
           storybookBaseDir: '.'
           autoAcceptChanges: 'main'
