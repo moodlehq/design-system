@@ -88,6 +88,21 @@
   z-index: 1060;
 }
 
+/* The panel's display:flex would otherwise win over the hidden attribute
+   that a keepMounted menu carries while closed. */
+.mds-dropdown-menu[hidden] {
+  display: none;
+}
+
+/* Inline submenu: it sits inside the parent panel, so it draws no panel of
+   its own and takes the parent's width. */
+.mds-dropdown-menu--inline {
+  min-inline-size: 0;
+  padding: 0;
+  padding-inline-start: var(--mds-spacing-sm);
+  border: 0;
+}
+
 /* ------------------------------------------------------------------ */
 /* Item rows — shared chrome                                           */
 /* ------------------------------------------------------------------ */
