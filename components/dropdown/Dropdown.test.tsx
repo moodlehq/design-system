@@ -129,3 +129,44 @@ describe('DropdownMenu: Unit Test', () => {
     expect(ref.current).toBeInstanceOf(HTMLDivElement);
   });
 });
+
+describe('Dropdown: rendering inline', () => {
+  it('portals the menu to the body by default', async () => {
+    const { container } = renderDropdown({ defaultOpen: true });
+    const menu = await screen.findByRole('menu');
+    expect(container).not.toContainElement(menu);
+  });
+
+  it('renders the menu inside the root element when portal is false', async () => {
+    const { container } = renderDropdown({ defaultOpen: true, portal: false });
+    const menu = await screen.findByRole('menu');
+    expect(container.firstChild).toContainElement(menu);
+  });
+
+  it('keeps a closed menu in the DOM but hidden when keepMounted is set', async () => {
+    const user = userEvent.setup();
+    const { container } = renderDropdown({ portal: false, keepMounted: true });
+    const menu = container.querySelector('[role="menu"]');
+    expect(menu).toHaveAttribute('hidden');
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Label' }));
+    expect(menu).not.toHaveAttribute('hidden');
+
+    await user.keyboard('{Escape}');
+    expect(menu).toHaveAttribute('hidden');
+    expect(menu).toBeInTheDocument();
+  });
+
+  it('moves focus through the items of a keepMounted menu once opened', async () => {
+    const user = userEvent.setup();
+    renderDropdown({ portal: false, keepMounted: true });
+    screen.getByRole('button', { name: 'Label' }).focus();
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() =>
+      expect(
+        screen.getByRole('menuitem', { name: 'Action item' }),
+      ).toHaveFocus(),
+    );
+  });
+});
