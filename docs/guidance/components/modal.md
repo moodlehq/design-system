@@ -53,6 +53,20 @@ Toast · Link
 
 Use instead: toast; popover; drawer.
 
+## Accessibility
+
+- Keyboard:
+  - `Tab`: Moves focus to the next focusable element inside the modal. From the last one, it moves back to the first.
+  - `Shift` + `Tab`: Moves focus to the previous focusable element inside the modal. From the first one, it moves to the last.
+  - `Esc`: Closes the topmost layer: a menu, list, or tooltip inside the modal first, then the modal. In a Combobox, the first press closes the list, the second clears the text, and the third closes the modal.
+  - `Tab` on the body: The body is a tab stop only while its content overflows, so people can scroll it with the keyboard.
+- Role:
+  - `dialog`. Use `alertdialog` for a confirmation that needs an immediate answer.
+- Required attributes:
+  - `aria-modal="true"`, and `aria-labelledby` pointing to the title.
+- Announced:
+  - Modal doesn't announce anything of its own. Status messages use a live region or a toast shown above the modal, never `aria-live` on the modal.
+- Focus: Not documented
 
 ## Props
 
@@ -247,6 +261,36 @@ The Link option in the footer.
 **Checkbox**
 
 The Checkbox option in the footer.
+
+## Code
+
+### Implementation
+
+[Default](https://moodlehq.github.io/design-system/iframe.html?id=components-modal--default)
+
+### Accessibility implementation
+
+#### Keyboard interaction
+
+| **Key** | **Action** |
+| --- | --- |
+| `Tab` | Moves focus to the next focusable element inside the modal. From the last one, it moves back to the first. |
+| `Shift` + `Tab` | Moves focus to the previous focusable element inside the modal. From the first one, it moves to the last. |
+| `Esc` | Closes the topmost layer: a menu, list, or tooltip inside the modal first, then the modal. In a Combobox, the first press closes the list, the second clears the text, and the third closes the modal. |
+| `Tab` on the body | The body is a tab stop only while its content overflows, so people can scroll it with the keyboard. |
+
+#### ARIA
+
+* Role: `dialog`. Use `alertdialog` for a confirmation that needs an immediate answer.
+* Required attributes: `aria-modal="true"`, and `aria-labelledby` pointing to the title.
+* Description: `aria-describedby` pointing to a short message, such as a confirmation's body. It's required for `alertdialog` and optional for `dialog`. Link it by hand, because Modal has no description field.
+* The title is an `h2`. Headings in the body start at `h3`.
+* The page behind the modal is inert, so keyboard and assistive technology can't reach it.
+* The Close button's accessible name is passed in as a translated string, such as "Close".
+
+#### Dynamic announcements
+
+* Modal doesn't announce anything of its own. Status messages use a live region or a toast shown above the modal, never `aria-live` on the modal.
 
 ## Specs
 
