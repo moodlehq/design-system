@@ -87,7 +87,7 @@ const interactionOptions = {
 } as const;
 
 const meta = {
-  title: 'Components/BoardTile',
+  title: 'Components/BoardTile/BoardTile',
   component: BoardTile,
   parameters: {
     layout: 'centered',
@@ -286,6 +286,125 @@ const tileStates = [
   { key: 'hidden', label: 'Hidden', props: { editing: true, hidden: true } },
 ];
 
+const menuActions = [
+  { id: 'configure', label: 'Configure block' },
+  { id: 'open', label: 'Open in new page', href: '#open' },
+  {
+    id: 'hide',
+    label: 'Hide block',
+    icon: <i className="fa-solid fa-eye-slash" aria-hidden="true" />,
+  },
+  { id: 'delete', label: 'Delete block', variant: 'danger' as const },
+];
+
+export const BlockActions: Story = {
+  name: 'Block actions',
+  args: { ...editingArgs, actions: menuActions },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          'The actions menu holds links, items with an icon, and a danger item. Remove is a separate button. Select the actions button to open the menu.',
+      },
+    },
+  },
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: labels.actions }));
+    // The menu renders in a portal outside the canvas, so it is queried on screen.
+    await expect(
+      await screen.findByRole('menuitem', { name: 'Configure block' }),
+    ).toBeVisible();
+    await expect(
+      screen.getByRole('menuitem', { name: 'Open in new page' }),
+    ).toHaveAttribute('href', '#open');
+    await expect(
+      screen.getByRole('menuitem', { name: 'Delete block' }),
+    ).toBeVisible();
+  },
+};
+
+type HandleMode = 'move' | 'resize';
+
+// Picks up each handle in turn, so both are covered in one story. A second click
+// drops a pickup, and focus leaving the handle drops it too, so only the last
+// pickup is still open for the snapshot. The two stories end on different handles.
+const pickedUp = (
+  order: HandleMode[],
+  rtl: boolean,
+  description: string,
+): Story => ({
+  name: rtl ? 'Picked up, RTL' : 'Picked up',
+  // Set in args, not only by the play function, because the Docs page does not
+  // run play functions. The play ends on this same handle.
+  args: rtl
+    ? {
+        ...editingArgs,
+        title: titleAr,
+        labels: labelsAr,
+        content: contentAr,
+        actions: actionsAr,
+        interaction: { mode: order[order.length - 1], phase: 'picked' },
+      }
+    : {
+        ...editingArgs,
+        interaction: { mode: order[order.length - 1], phase: 'picked' },
+      },
+  parameters: {
+    controls: { disable: true },
+    docs: {
+      canvas: { sourceState: 'none' as const },
+      description: { story: description },
+    },
+  },
+  decorators: rtl
+    ? [
+        (Story) => (
+          <div dir="rtl" lang="ar">
+            <Story />
+          </div>
+        ),
+      ]
+    : [],
+  play: async ({ canvas, userEvent }) => {
+    const copy = rtl ? labelsAr : labels;
+    const arrow = (name: string) => canvas.getByRole('button', { name });
+    for (const [index, mode] of order.entries()) {
+      const handle = canvas.getByRole('button', { name: copy[mode] });
+      const other = canvas.getByRole('button', {
+        name: copy[mode === 'move' ? 'resize' : 'move'],
+      });
+      await userEvent.click(handle);
+      await expect(handle).toHaveAttribute('aria-pressed', 'true');
+      await expect(other).toHaveAttribute('aria-pressed', 'false');
+      await expect(arrow(copy.up)).toBeVisible();
+      await expect(arrow(copy.down)).toBeVisible();
+      // Left and right are screen sides, so Left stays left in RTL.
+      const left = arrow(copy.left).getBoundingClientRect();
+      const right = arrow(copy.right).getBoundingClientRect();
+      await expect(left.left).toBeLessThan(right.left);
+      if (index < order.length - 1) {
+        await userEvent.click(handle);
+        await expect(handle).toHaveAttribute('aria-pressed', 'false');
+        await expect(
+          canvas.queryByRole('button', { name: copy.up }),
+        ).not.toBeInTheDocument();
+      }
+    }
+  },
+});
+
+export const PickedUp: Story = pickedUp(
+  ['resize', 'move'],
+  false,
+  'After a click, Enter or Space on a handle, its four direction buttons show. The story picks up the resize handle, drops it, then picks up the move handle and leaves that open.',
+);
+
+export const PickedUpRTL: Story = pickedUp(
+  ['move', 'resize'],
+  true,
+  'The direction buttons in RTL. Left and Right keep their screen sides. The story picks up the move handle, drops it, then picks up the resize handle and leaves that open.',
+);
+
 // Reduced motion has no story: it is a system setting, not a prop, and the unit
 // tests cover it.
 const droppedArgs = {
@@ -357,34 +476,6 @@ export const AfterDropVisualTest: Story = {
       description: {
         story:
           'A still frame of the outline animation, for visual regression only. Hidden from the sidebar.',
-      },
-    },
-  },
-};
-
-export const RightToLeft: Story = {
-  name: 'RTL',
-  args: {
-    ...editingArgs,
-    title: titleAr,
-    labels: labelsAr,
-    content: contentAr,
-    actions: actionsAr,
-  },
-  decorators: [
-    (Story) => (
-      <div dir="rtl" lang="ar">
-        <Story />
-      </div>
-    ),
-  ],
-  parameters: {
-    controls: { disable: true },
-    docs: {
-      canvas: { sourceState: 'none' as const },
-      description: {
-        story:
-          'Edit mode mirrored. The handles, actions and resize grip sit on the mirrored sides.',
       },
     },
   },
@@ -506,124 +597,32 @@ export const EdgeCases: Story = {
   ),
 };
 
-const menuActions = [
-  { id: 'configure', label: 'Configure block' },
-  { id: 'open', label: 'Open in new page', href: '#open' },
-  {
-    id: 'hide',
-    label: 'Hide block',
-    icon: <i className="fa-solid fa-eye-slash" aria-hidden="true" />,
+export const RightToLeft: Story = {
+  args: {
+    ...editingArgs,
+    title: titleAr,
+    labels: labelsAr,
+    content: contentAr,
+    actions: actionsAr,
   },
-  { id: 'delete', label: 'Delete block', variant: 'danger' as const },
-];
-
-export const BlockActions: Story = {
-  name: 'Block actions',
-  args: { ...editingArgs, actions: menuActions },
-  parameters: {
-    docs: {
-      description: {
-        story:
-          'The actions menu holds links, items with an icon, and a danger item. Remove is a separate button. Select the actions button to open the menu.',
-      },
-    },
-  },
-  play: async ({ canvas, userEvent }) => {
-    await userEvent.click(canvas.getByRole('button', { name: labels.actions }));
-    // The menu renders in a portal outside the canvas, so it is queried on screen.
-    await expect(
-      await screen.findByRole('menuitem', { name: 'Configure block' }),
-    ).toBeVisible();
-    await expect(
-      screen.getByRole('menuitem', { name: 'Open in new page' }),
-    ).toHaveAttribute('href', '#open');
-    await expect(
-      screen.getByRole('menuitem', { name: 'Delete block' }),
-    ).toBeVisible();
-  },
-};
-
-type HandleMode = 'move' | 'resize';
-
-// Picks up each handle in turn, so both are covered in one story. A second click
-// drops a pickup, and focus leaving the handle drops it too, so only the last
-// pickup is still open for the snapshot. The two stories end on different handles.
-const pickedUp = (
-  order: HandleMode[],
-  rtl: boolean,
-  description: string,
-): Story => ({
-  name: rtl ? 'Picked up, RTL' : 'Picked up',
-  // Set in args, not only by the play function, because the Docs page does not
-  // run play functions. The play ends on this same handle.
-  args: rtl
-    ? {
-        ...editingArgs,
-        title: titleAr,
-        labels: labelsAr,
-        content: contentAr,
-        actions: actionsAr,
-        interaction: { mode: order[order.length - 1], phase: 'picked' },
-      }
-    : {
-        ...editingArgs,
-        interaction: { mode: order[order.length - 1], phase: 'picked' },
-      },
+  decorators: [
+    (Story) => (
+      <div dir="rtl" lang="ar">
+        <Story />
+      </div>
+    ),
+  ],
   parameters: {
     controls: { disable: true },
     docs: {
       canvas: { sourceState: 'none' as const },
-      description: { story: description },
+      description: {
+        story:
+          'Edit mode mirrored. The handles, actions and resize grip sit on the mirrored sides.',
+      },
     },
   },
-  decorators: rtl
-    ? [
-        (Story) => (
-          <div dir="rtl" lang="ar">
-            <Story />
-          </div>
-        ),
-      ]
-    : [],
-  play: async ({ canvas, userEvent }) => {
-    const copy = rtl ? labelsAr : labels;
-    const arrow = (name: string) => canvas.getByRole('button', { name });
-    for (const [index, mode] of order.entries()) {
-      const handle = canvas.getByRole('button', { name: copy[mode] });
-      const other = canvas.getByRole('button', {
-        name: copy[mode === 'move' ? 'resize' : 'move'],
-      });
-      await userEvent.click(handle);
-      await expect(handle).toHaveAttribute('aria-pressed', 'true');
-      await expect(other).toHaveAttribute('aria-pressed', 'false');
-      await expect(arrow(copy.up)).toBeVisible();
-      await expect(arrow(copy.down)).toBeVisible();
-      // Left and right are screen sides, so Left stays left in RTL.
-      const left = arrow(copy.left).getBoundingClientRect();
-      const right = arrow(copy.right).getBoundingClientRect();
-      await expect(left.left).toBeLessThan(right.left);
-      if (index < order.length - 1) {
-        await userEvent.click(handle);
-        await expect(handle).toHaveAttribute('aria-pressed', 'false');
-        await expect(
-          canvas.queryByRole('button', { name: copy.up }),
-        ).not.toBeInTheDocument();
-      }
-    }
-  },
-});
-
-export const PickedUp: Story = pickedUp(
-  ['resize', 'move'],
-  false,
-  'After a click, Enter or Space on a handle, its four direction buttons show. The story picks up the resize handle, drops it, then picks up the move handle and leaves that open.',
-);
-
-export const PickedUpRTL: Story = pickedUp(
-  ['move', 'resize'],
-  true,
-  'The direction buttons in RTL. Left and Right keep their screen sides. The story picks up the move handle, drops it, then picks up the resize handle and leaves that open.',
-);
+};
 
 const handleColumns = (
   type: 'move' | 'resize',

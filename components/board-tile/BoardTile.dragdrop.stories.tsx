@@ -354,7 +354,7 @@ const GridHost = ({ rtl = false }: { rtl?: boolean }) => {
 };
 
 const meta = {
-  title: 'Components/BoardTile/Drag and drop',
+  title: 'Components/BoardTile/Move and resize',
   component: BoardTile,
   parameters: {
     layout: 'padded',
@@ -522,13 +522,13 @@ const pointerDescription =
   'Drag the resize grip, the move handle and the title to change the layout. The tile follows the pointer and snaps to the cell. A move or resize onto an occupied cell or off the grid is ignored. A press on Remove is not a drag. A cancelled pointer puts the tile back.';
 
 export const Pointer: Story = {
-  name: 'Pointer drag, drop and resize',
+  name: 'Pointer',
   parameters: { docs: { description: { story: pointerDescription } } },
   play: pointerPlay(false),
 };
 
 export const PointerRTL: Story = {
-  name: 'Pointer drag, drop and resize, RTL',
+  name: 'Pointer, RTL',
   parameters: {
     docs: {
       canvas: { sourceState: 'none' as const },
@@ -617,13 +617,13 @@ const keyboardPlay =
   };
 
 export const Keyboard: Story = {
-  name: 'Keyboard move and resize',
+  name: 'Keyboard',
   parameters: { docs: { description: { story: keyboardDescription } } },
   play: keyboardPlay(false),
 };
 
 export const KeyboardRTL: Story = {
-  name: 'Keyboard move and resize, RTL',
+  name: 'Keyboard, RTL',
   parameters: {
     docs: {
       canvas: { sourceState: 'none' as const },
