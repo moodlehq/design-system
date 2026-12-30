@@ -1,6 +1,7 @@
 import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ComponentProps } from 'react';
 import { expect, fn, screen, waitFor, within } from 'storybook/test';
+import { Button } from '../button/index.js';
 import { BoardTile } from './BoardTile.js';
 import {
   actions,
@@ -97,7 +98,7 @@ const meta = {
       },
     },
   },
-  tags: ['autodocs', 'test', 'beta'],
+  tags: ['autodocs', 'test', 'stable'],
   decorators: [
     // The tile fills its container, so args-driven stories get a fixed frame.
     // It is a decorator so the code example shows only the BoardTile. Stories
@@ -292,15 +293,50 @@ const droppedArgs = {
   interaction: { mode: 'move' as const, phase: 'dropped' as const },
 };
 
+/**
+ * The drop plays once on load, which is over before a reader scrolls to it on
+ * the Docs page. The button changes `interaction.key`, which plays it again.
+ * It is a decorator so the code example stays just the BoardTile, and it draws
+ * its own frame (see `parameters.frame`).
+ */
+const ReplayDrop: Decorator = (Story, { args }) => {
+  const [replays, setReplays] = useState(0);
+  return (
+    <div style={{ display: 'grid', gap: 'var(--mds-spacing-md)' }}>
+      <div>
+        <Button
+          label="Replay drop"
+          variant="outline-secondary"
+          onClick={() => setReplays((count) => count + 1)}
+        />
+      </div>
+      <div style={frameStyle}>
+        <Story
+          args={{
+            ...args,
+            interaction: {
+              mode: 'move',
+              phase: 'dropped',
+              key: replays,
+            },
+          }}
+        />
+      </div>
+    </div>
+  );
+};
+
 export const AfterDrop: Story = {
   name: 'After drop',
   args: droppedArgs,
+  decorators: [ReplayDrop],
   parameters: {
+    frame: false,
     chromatic: { disableSnapshot: true },
     docs: {
       description: {
         story:
-          'After a drop, the tile moves into place and an outline animation fades. It plays once when the story loads. With reduced motion set in the system the tile still moves and the outline is not shown.',
+          'After a drop, the tile moves into place and an outline animation fades. It plays once when the story loads. Select Replay drop to play it again. With reduced motion set in the system nothing plays and the tile stays where it is.',
       },
     },
   },
@@ -488,7 +524,7 @@ export const BlockActions: Story = {
     docs: {
       description: {
         story:
-          'The actions menu holds links, items with an icon, and a danger item. Remove is a separate button.',
+          'The actions menu holds links, items with an icon, and a danger item. Remove is a separate button. Select the actions button to open the menu.',
       },
     },
   },
@@ -518,6 +554,8 @@ const pickedUp = (
   description: string,
 ): Story => ({
   name: rtl ? 'Picked up, RTL' : 'Picked up',
+  // Set in args, not only by the play function, because the Docs page does not
+  // run play functions. The play ends on this same handle.
   args: rtl
     ? {
         ...editingArgs,
@@ -525,8 +563,12 @@ const pickedUp = (
         labels: labelsAr,
         content: contentAr,
         actions: actionsAr,
+        interaction: { mode: order[order.length - 1], phase: 'picked' },
       }
-    : editingArgs,
+    : {
+        ...editingArgs,
+        interaction: { mode: order[order.length - 1], phase: 'picked' },
+      },
   parameters: {
     controls: { disable: true },
     docs: {
@@ -604,7 +646,7 @@ export const StateMatrix: Story = {
       canvas: { sourceState: 'none' as const },
       description: {
         story:
-          'The tile states first: View has no editing controls, Edit adds the handles, remove and the actions menu, Edit hover changes the border, Active is a picked-up handle with a 2px primary border and large shadow, and Hidden has a dashed border, a badge and dimmed content. Below that, each handle Type (Move, Resize) against each State (Rest, Hover, Focus, Active). Active is the border and shadow only, with no direction buttons.',
+          'The tile states first: View has no editing controls, Edit adds the handles, remove and the actions menu, Edit hover changes the border, Active is a picked-up handle with a 2px primary border and large shadow, and Hidden has a dashed border, a badge and dimmed content. Below that, each handle Type (Move, Resize) against each State (Rest, Hover, Focus, Active). Active is a handle that is picked up, so its four direction buttons show.',
       },
     },
     pseudo: {
@@ -620,9 +662,10 @@ export const StateMatrix: Story = {
     },
   },
   play: async ({ canvas }) => {
+    // Only the two Active handle cells are picked up, so only they show arrows.
     await expect(
-      canvas.queryByRole('button', { name: labels.up }),
-    ).not.toBeInTheDocument();
+      canvas.getAllByRole('button', { name: labels.up }),
+    ).toHaveLength(2);
     // Edit hover: the border takes the hover colour, not the resting one.
     const hovered = canvas.getByRole('region', {
       name: 'Block title, Edit hover',
@@ -700,9 +743,7 @@ export const StateMatrix: Story = {
                     labels={labels}
                     content={content}
                     editing
-                    interaction={
-                      index === 3 ? { mode, phase: 'dragging' } : null
-                    }
+                    interaction={index === 3 ? { mode, phase: 'picked' } : null}
                     onRemove={() => undefined}
                     actions={actions}
                   />

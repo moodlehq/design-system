@@ -64,7 +64,7 @@
 
 .mds-board-tile--dragging {
   transition: none;
-  will-change: transform, width, height;
+  will-change: transform;
 }
 
 .mds-board-tile--dragging .mds-board-tile-header {
@@ -103,6 +103,7 @@
 
 .mds-board-tile-title {
   flex: 1 1 auto;
+  color: var(--mds-text-default);
   min-inline-size: 0;
   margin: 0;
   overflow: hidden;
@@ -187,8 +188,8 @@
     mds-board-tile-drop-fade 0.85s ease-in-out both;
 }
 
-/* The move into place. It does not depend on the outline, so reduced
-   motion can keep this and drop the border animation. */
+/* The move into place. BoardTile.tsx only adds this class when reduced motion
+   is off, so no media query is needed here. */
 .mds-board-tile--dropped {
   transition: none;
   animation: mds-board-tile-drop-settle 0.42s both;

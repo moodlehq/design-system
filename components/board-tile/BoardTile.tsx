@@ -1,8 +1,11 @@
 import type {
+  ButtonHTMLAttributes,
   HTMLAttributes,
+  HTMLProps,
   ReactElement,
   ReactNode,
   PointerEvent as ReactPointerEvent,
+  Ref,
 } from 'react';
 import {
   forwardRef,
@@ -20,7 +23,12 @@ import type {
 import { DRAG_THRESHOLD, DragHandle } from '../_internal/DragHandle.js';
 import { Badge } from '../badge/index.js';
 import { Button } from '../button/index.js';
-import { Dropdown, DropdownItemAction } from '../dropdown/index.js';
+import {
+  Dropdown,
+  DropdownItemAction,
+  DropdownTrigger,
+} from '../dropdown/index.js';
+import { Tooltip } from '../tooltip/index.js';
 
 export type BoardTileInteraction = DragHandleMode;
 
@@ -261,6 +269,68 @@ const HEADER_CONTROLS =
 const isIconElement = (el: unknown): el is ReactElement<'i' | 'svg'> =>
   isValidElement(el) && (el.type === 'i' || el.type === 'svg');
 
+// The actions menu trigger, passed to Dropdown's `trigger` so the Tooltip can
+// wrap the button itself: a Tooltip around the whole Dropdown would attach to
+// its outer div. Dropdown clones this element with the ref and the menu's
+// ARIA and click props, which are handed on to the button unchanged.
+const ActionsTrigger = ({
+  label,
+  startIcon,
+  ref,
+  ...props
+}: HTMLProps<HTMLElement> & {
+  label: string;
+  startIcon: ReactElement<'i' | 'svg'>;
+  ref?: Ref<HTMLElement>;
+}) => {
+  const open = props['aria-expanded'] === true;
+  const trigger = (
+    // `props` are button props from Dropdown; HTMLProps<HTMLElement> is typed
+    // wider (for example `type` is a string), so the cast only narrows the type. `aria-label` repeats
+    // the Tooltip text on purpose: Tooltip then leaves it out of the
+    // description and screen readers do not say it twice.
+    <DropdownTrigger
+      {...(props as ButtonHTMLAttributes<HTMLButtonElement>)}
+      ref={ref as Ref<HTMLButtonElement>}
+      label={label}
+      aria-label={label}
+      iconOnly
+      appearance="subtle"
+      startIcon={startIcon}
+      open={open}
+    />
+  );
+  // Without a label there is nothing to show, and Tooltip needs a string.
+  if (!label) return trigger;
+  // An open menu opens below the button, so the tooltip would stack on it.
+  return (
+    <Tooltip label={label} disabled={open}>
+      {trigger}
+    </Tooltip>
+  );
+};
+
+const RemoveButton = ({
+  label,
+  onClick,
+}: {
+  label: string;
+  onClick: () => void;
+}) => {
+  const button = (
+    <Button
+      variant="secondary"
+      size="lg"
+      className="mds-board-tile-remove"
+      aria-label={label}
+      startIcon={<i className="fa-solid fa-minus" aria-hidden="true" />}
+      onClick={onClick}
+    />
+  );
+  // Same as ActionsTrigger: no text, no tooltip.
+  return label ? <Tooltip label={label}>{button}</Tooltip> : button;
+};
+
 const prefersReducedMotion = (): boolean => {
   if (
     typeof window === 'undefined' ||
@@ -368,6 +438,7 @@ export const BoardTile = forwardRef<HTMLElement, BoardTileProps>(
       title,
       content,
       ariaLabel,
+      'aria-label': ariaLabelAttribute,
       labels,
       editing = false,
       hidden = false,
@@ -582,7 +653,10 @@ export const BoardTile = forwardRef<HTMLElement, BoardTileProps>(
     if (pointerDragging) classes.push('mds-board-tile--dragging');
     if (className) classes.push(className);
 
-    const accessibleName = ariaLabel?.trim() ? ariaLabel : undefined;
+    // A plain `aria-label` is honoured like `ariaLabel`; without this the
+    // always-set aria-labelledby would win and silently ignore it.
+    const requestedName = ariaLabel ?? ariaLabelAttribute;
+    const accessibleName = requestedName?.trim() ? requestedName : undefined;
     const menuActions = actions ?? [];
     const directionLabels = {
       up: labels?.up ?? '',
@@ -691,28 +765,21 @@ export const BoardTile = forwardRef<HTMLElement, BoardTileProps>(
           {editing && (onRemove || menuActions.length > 0) && (
             <div className="mds-board-tile-actions">
               {onRemove && (
-                <Button
-                  variant="secondary"
-                  size="lg"
-                  className="mds-board-tile-remove"
-                  aria-label={labels?.remove ?? ''}
-                  startIcon={
-                    <i className="fa-solid fa-minus" aria-hidden="true" />
-                  }
-                  onClick={onRemove}
-                />
+                <RemoveButton label={labels?.remove ?? ''} onClick={onRemove} />
               )}
               {menuActions.length > 0 && (
                 <Dropdown
                   className="mds-board-tile-menu"
-                  label={labels?.actions ?? ''}
-                  iconOnly
-                  appearance="subtle"
                   placement="bottom-end"
-                  startIcon={
-                    <i
-                      className="fa-solid fa-ellipsis-vertical"
-                      aria-hidden="true"
+                  trigger={
+                    <ActionsTrigger
+                      label={labels?.actions ?? ''}
+                      startIcon={
+                        <i
+                          className="fa-solid fa-ellipsis-vertical"
+                          aria-hidden="true"
+                        />
+                      }
                     />
                   }
                 >

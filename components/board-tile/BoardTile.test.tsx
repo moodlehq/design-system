@@ -1,4 +1,11 @@
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
@@ -88,6 +95,23 @@ describe('BoardTile', () => {
     expect(tile.tagName).toBe('SECTION');
     expect(ref.current).toBe(tile);
     expect(tile).toHaveAttribute('aria-describedby', 'hint');
+  });
+
+  it('honours a plain aria-label as the accessible name', () => {
+    renderTile({ 'aria-label': 'Plain label block' });
+    expect(
+      screen.getByRole('region', { name: 'Plain label block' }),
+    ).not.toHaveAttribute('aria-labelledby');
+  });
+
+  it('does not describe a handle with its own name, only its instructions', () => {
+    renderTile({ editing: true });
+    const handle = screen.getByRole('button', { name: labels.move });
+    const describedBy = (handle.getAttribute('aria-describedby') ?? '')
+      .split(/\s+/)
+      .filter(Boolean);
+    expect(describedBy).toHaveLength(1);
+    expect(describedBy[0]).toContain('move-instructions');
   });
 
   it('uses a caller ariaLabel as the accessible name', () => {
@@ -231,6 +255,54 @@ describe('BoardTile', () => {
     renderTile({ editing: true, onRemove });
     await user.click(screen.getByRole('button', { name: labels.remove }));
     expect(onRemove).toHaveBeenCalledOnce();
+  });
+
+  describe('remove and actions tooltips', () => {
+    const actions = [{ label: 'Edit settings', onClick: () => undefined }];
+    // Tooltip bubbles stay in the DOM and only carry data-open while shown.
+    const openTooltips = () =>
+      screen
+        .queryAllByRole('tooltip', { hidden: true })
+        .filter((bubble) => bubble.hasAttribute('data-open'));
+    const allTooltips = () => screen.getAllByRole('tooltip', { hidden: true });
+
+    it('shows the label as a tooltip on hover, without repeating it as a description', async () => {
+      const user = userEvent.setup();
+      renderTile({ editing: true, onRemove: () => undefined, actions });
+      for (const name of [labels.remove, labels.actions]) {
+        const button = screen.getByRole('button', { name });
+        await user.hover(button);
+        // Tooltip waits 200ms after hover before it opens.
+        await waitFor(() => expect(openTooltips()).toHaveLength(1));
+        expect(openTooltips()[0]).toHaveTextContent(name);
+        expect(button).not.toHaveAccessibleDescription(name);
+        await user.unhover(button);
+      }
+    });
+
+    it('keeps the tooltip closed while the actions menu is open', async () => {
+      const user = userEvent.setup();
+      renderTile({ editing: true, actions });
+      const trigger = screen.getByRole('button', { name: labels.actions });
+      await user.click(trigger);
+      expect(trigger).toHaveAttribute('aria-expanded', 'true');
+      expect(screen.getByRole('menu')).toBeInTheDocument();
+      expect(openTooltips()).toHaveLength(0);
+    });
+
+    it('adds no tooltip when there is no label', () => {
+      renderTile({ editing: true, onRemove: () => undefined, actions });
+      const withLabels = allTooltips().length;
+      cleanup();
+      renderTile({
+        editing: true,
+        onRemove: () => undefined,
+        actions,
+        labels: { ...labels, remove: undefined, actions: undefined },
+      });
+      // The two handle tooltips remain; remove and actions are gone.
+      expect(allTooltips()).toHaveLength(withLabels - 2);
+    });
   });
 
   it('picks up, moves, and cancels from the keyboard', async () => {
