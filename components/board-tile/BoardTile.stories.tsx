@@ -201,10 +201,10 @@ const meta = {
         type: { summary: '() => void' },
       },
     },
-    ariaLabel: {
+    'aria-label': {
       control: { type: 'text' },
       description:
-        'Accessible name of the tile when it should differ from `title`.',
+        'Accessible name of the tile when it should differ from `title`. Without it the tile is named by its heading. Caller-supplied translated string.',
       table: {
         category: 'Accessibility',
         type: { summary: 'string' },

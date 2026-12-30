@@ -114,13 +114,6 @@ describe('BoardTile', () => {
     expect(describedBy[0]).toContain('move-instructions');
   });
 
-  it('uses a caller ariaLabel as the accessible name', () => {
-    renderTile({ ariaLabel: 'Timeline block' });
-    expect(
-      screen.getByRole('region', { name: 'Timeline block' }),
-    ).toBeInTheDocument();
-  });
-
   it('hides editing controls in view mode', () => {
     renderTile();
     expect(

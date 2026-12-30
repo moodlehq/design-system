@@ -210,11 +210,6 @@ export interface BoardTileProps extends Omit<
    */
   content?: ReactNode;
   /**
-   * Accessible name for the tile when it should differ from `title`.
-   * When omitted, the tile is named by its heading.
-   */
-  ariaLabel?: string;
-  /**
    * Strings for every control the tile can show. Required even for view mode,
    * so turning editing or hidden on never falls back to English.
    */
@@ -437,8 +432,7 @@ export const BoardTile = forwardRef<HTMLElement, BoardTileProps>(
     {
       title,
       content,
-      ariaLabel,
-      'aria-label': ariaLabelAttribute,
+      'aria-label': ariaLabel,
       labels,
       editing = false,
       hidden = false,
@@ -653,10 +647,9 @@ export const BoardTile = forwardRef<HTMLElement, BoardTileProps>(
     if (pointerDragging) classes.push('mds-board-tile--dragging');
     if (className) classes.push(className);
 
-    // A plain `aria-label` is honoured like `ariaLabel`; without this the
-    // always-set aria-labelledby would win and silently ignore it.
-    const requestedName = ariaLabel ?? ariaLabelAttribute;
-    const accessibleName = requestedName?.trim() ? requestedName : undefined;
+    // `aria-label` is read here, not left to the root spread: the tile always
+    // sets aria-labelledby to the title, which would win and silently ignore it.
+    const accessibleName = ariaLabel?.trim() ? ariaLabel : undefined;
     const menuActions = actions ?? [];
     const directionLabels = {
       up: labels?.up ?? '',
