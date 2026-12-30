@@ -30,6 +30,8 @@ export interface TooltipProps extends HTMLAttributes<HTMLDivElement> {
   placement?: TooltipPlacement;
   /** Colour mode. `dark` uses a dark background with light text; `light` uses a light background with dark text. Defaults to `dark`. */
   variant?: TooltipVariant;
+  /** Keeps the tooltip closed while true, for example while the trigger is held for a drag. It also stops the tooltip claiming Escape. Defaults to `false`. */
+  disabled?: boolean;
   /** The trigger element. Must be a single React element that forwards refs. */
   children: ReactElement;
 }
@@ -67,6 +69,7 @@ export const Tooltip = ({
   label,
   placement = 'top',
   variant = 'dark',
+  disabled = false,
   children,
   className,
   ...props
@@ -76,7 +79,8 @@ export const Tooltip = ({
     props as TooltipProps & { 'data-forced-open'?: string };
   const [isOpen, setIsOpen] = useState(false);
   const isForcedOpen = dataForcedOpen !== undefined;
-  const isTooltipOpen = isForcedOpen || isOpen;
+  // `disabled` wins over a forced-open story so a held trigger never shows it.
+  const isTooltipOpen = !disabled && (isForcedOpen || isOpen);
   // useState (not useRef) is intentional: updating the state triggers a re-render
   // so Floating UI re-measures the arrow element after it mounts.
   const [arrowEl, setArrowEl] = useState<SVGSVGElement | null>(null);
@@ -217,11 +221,16 @@ export const Tooltip = ({
   }
 
   const existingDescribedBy = triggerElement.props['aria-describedby'] ?? '';
+  const existingAriaLabel = triggerElement.props['aria-label'];
+  // When the trigger is already named by the same text as the tooltip, adding
+  // the tooltip as its description makes screen readers say it twice.
+  const repeatsAccessibleName =
+    existingAriaLabel !== undefined &&
+    existingAriaLabel.trim() === label.trim();
   const describedByIds = new Set([
     ...existingDescribedBy.split(/\s+/).filter(Boolean),
-    context.floatingId,
+    ...(repeatsAccessibleName ? [] : [context.floatingId]),
   ]);
-  const existingAriaLabel = triggerElement.props['aria-label'];
   const hasLikelyAccessibleName =
     Boolean(existingAriaLabel) ||
     Boolean(triggerElement.props['aria-labelledby']) ||
@@ -235,7 +244,7 @@ export const Tooltip = ({
     ...getReferenceProps(triggerElement.props),
     ...(resolvedAriaStrategy === 'description'
       ? {
-          'aria-describedby': Array.from(describedByIds).join(' '),
+          'aria-describedby': Array.from(describedByIds).join(' ') || undefined,
         }
       : {
           // In label mode, the tooltip text becomes the trigger's accessible name.

@@ -1,0 +1,18 @@
+{
+  "component": "Board tile",
+  "slug": "board-tile",
+  "must": [
+    "MUST NOT use a generic label such as \"Block title\" or \"Untitled\".",
+    "MUST name the handles after the same block as the title: \"Move Timeline\" and \"Resize Timeline\", supplied in `labels.move` and `labels.resize`.",
+    "MUST keep the Hidden from students badge and the dashed border when a block is hidden. MUST NOT rely on colour or opacity alone."
+  ],
+  "mustNot": [
+    "Don't use Board tile as a general page card, course card, or content card outside the Flexible dashboard board. Use a page or course layout instead.",
+    "Don't use Board tile to define the board grid, column counts, or placement. The board layout handles that.",
+    "Don't shorten it to \"Hidden\" if that hides who it is hidden from."
+  ],
+  "useInstead": [
+    "page or course layout"
+  ],
+  "lookAlikes": []
+}

@@ -177,7 +177,7 @@ Names and values come from `tokens/css`. Use the CSS custom property, never the 
 | `--mds-text-feedback-success` | `var(--mds-color-green-800)` |
 | `--mds-text-feedback-secondary` | `var(--mds-color-gray-800)` |
 | `--mds-text-feedback-primary` | `var(--mds-color-blue-800)` |
-| `--mds-focus-danger` | `var(--mds-color-red-200)` |
+| `--mds-focus-danger` | `var(--mds-color-red-400)` |
 | `--mds-border-subtle` | `var(--mds-color-gray-200)` |
 | `--mds-border-default` | `var(--mds-color-gray-300)` |
 | `--mds-border-interactive-secondary-disabled` | `var(--mds-color-gray-300)` |
