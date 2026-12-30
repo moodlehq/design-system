@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/mrbROleDjBVBBQENbK8gXw/Block-tile?node-id=16973-123
+// url=https://www.figma.com/design/bPRkRtSszcbWw9f9p9rXvA/Moodle-Design-System?node-id=16968-650
 // source=https://github.com/moodlehq/design-system/blob/main/components/_internal/DragHandle.tsx
 // component=DragHandle
 
