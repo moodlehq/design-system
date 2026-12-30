@@ -221,11 +221,16 @@ export const Tooltip = ({
   }
 
   const existingDescribedBy = triggerElement.props['aria-describedby'] ?? '';
+  const existingAriaLabel = triggerElement.props['aria-label'];
+  // When the trigger is already named by the same text as the tooltip, adding
+  // the tooltip as its description makes screen readers say it twice.
+  const repeatsAccessibleName =
+    existingAriaLabel !== undefined &&
+    existingAriaLabel.trim() === label.trim();
   const describedByIds = new Set([
     ...existingDescribedBy.split(/\s+/).filter(Boolean),
-    context.floatingId,
+    ...(repeatsAccessibleName ? [] : [context.floatingId]),
   ]);
-  const existingAriaLabel = triggerElement.props['aria-label'];
   const hasLikelyAccessibleName =
     Boolean(existingAriaLabel) ||
     Boolean(triggerElement.props['aria-labelledby']) ||
@@ -239,7 +244,7 @@ export const Tooltip = ({
     ...getReferenceProps(triggerElement.props),
     ...(resolvedAriaStrategy === 'description'
       ? {
-          'aria-describedby': Array.from(describedByIds).join(' '),
+          'aria-describedby': Array.from(describedByIds).join(' ') || undefined,
         }
       : {
           // In label mode, the tooltip text becomes the trigger's accessible name.

@@ -76,6 +76,19 @@ describe('Tooltip: Unit Test', () => {
       expect(trigger).toHaveAttribute('aria-describedby', tooltip.id);
     });
 
+    it('does not describe a trigger whose aria-label repeats the tooltip text', () => {
+      render(
+        <Tooltip label="Move">
+          <button type="button" aria-label="Move" aria-describedby="hint">
+            <span aria-hidden="true">*</span>
+          </button>
+        </Tooltip>,
+      );
+
+      const trigger = screen.getByRole('button', { name: 'Move' });
+      expect(trigger).toHaveAttribute('aria-describedby', 'hint');
+    });
+
     it('uses aria-label in auto mode when the trigger has no likely accessible name', () => {
       render(
         <Tooltip label="Icon action">
