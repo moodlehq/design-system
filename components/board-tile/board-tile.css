@@ -45,13 +45,11 @@
   border-style: dashed;
 }
 
-/* Figma uses 60% opacity. At 0.6, default text on the surface background
-   measures 4.32:1, under WCAG AA 4.5:1. 0.62 is the nearest value that
-   stays at 4.5:1 for --mds-text-default on --mds-bg-surface-default.
-   There is no opacity token. */
-.mds-board-tile--hidden .mds-board-tile-content {
-  opacity: 0.62;
-}
+/* The hidden state is the dashed border and the badge. Figma fades the content
+   to 60%, but block content is consumer markup: at that opacity links, muted
+   text and focus rings inside it fall to about 2.3-2.6:1, under WCAG AA
+   (1.4.3, 1.4.11), and teachers still read and use hidden blocks. Contrast
+   only holds above about 0.95, so there is no opacity worth applying. */
 
 .mds-board-tile--active,
 .mds-board-tile--active:hover {

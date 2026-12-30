@@ -160,7 +160,7 @@ const meta = {
     hidden: {
       control: { type: 'boolean' },
       description:
-        'The block is hidden from students. Dashed border, a badge and dimmed content. Needs `labels.hidden`.',
+        'The block is hidden from students. Dashed border and a badge. Needs `labels.hidden`.',
       table: {
         category: 'State',
         type: { summary: 'boolean' },
@@ -646,7 +646,7 @@ export const StateMatrix: Story = {
       canvas: { sourceState: 'none' as const },
       description: {
         story:
-          'The tile states first: View has no editing controls, Edit adds the handles, remove and the actions menu, Edit hover changes the border, Active is a picked-up handle with a 2px primary border and large shadow, and Hidden has a dashed border, a badge and dimmed content. Below that, each handle Type (Move, Resize) against each State (Rest, Hover, Focus, Active). Active is a handle that is picked up, so its four direction buttons show.',
+          'The tile states first: View has no editing controls, Edit adds the handles, remove and the actions menu, Edit hover changes the border, Active is a picked-up handle with a 2px primary border and large shadow, and Hidden has a dashed border and a badge. Below that, each handle Type (Move, Resize) against each State (Rest, Hover, Focus, Active). Active is a handle that is picked up, so its four direction buttons show.',
       },
     },
     pseudo: {

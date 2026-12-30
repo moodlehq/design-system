@@ -221,7 +221,7 @@ export interface BoardTileProps extends Omit<
   labels: BoardTileLabels;
   /** Shows the move handle, resize handle, remove button, and actions menu. */
   editing?: boolean;
-  /** Hidden from students: dashed border, badge, and dimmed content. */
+  /** Hidden from students: dashed border and badge. */
   hidden?: boolean;
   /**
    * What the tile is doing: `picked`, `dragging` or `dropped`, for one handle.
