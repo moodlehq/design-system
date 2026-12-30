@@ -39,6 +39,12 @@ export interface DropdownItemExpandableProps extends ButtonHTMLAttributes<HTMLBu
   /** Submenu placement relative to the expandable row. Defaults to 'right-start'.
    *  flip() will invert to the opposite side when space is insufficient. */
   placement?: Placement;
+  /**
+   * Renders the submenu in place, directly below the row and inside the parent
+   * menu, instead of floating beside it. `placement` is ignored.
+   * @default false
+   */
+  inline?: boolean;
 }
 
 // Offset the submenu relative to the expandable button:
@@ -73,6 +79,7 @@ export const DropdownItemExpandable = forwardRef<
     defaultOpen = false,
     onOpenChange,
     placement = 'right-start',
+    inline = false,
     onClick,
     className,
     disabled,
@@ -186,6 +193,46 @@ export const DropdownItemExpandable = forwardRef<
     classes.push(className);
   }
 
+  // guards={false}: same reason as the parent Dropdown — no focus trapping
+  // needed in modal={false} mode; guards cause aria-hidden-focus violations.
+  const submenu = isOpen && (
+    <FloatingFocusManager context={submenuContext} modal={false} guards={false}>
+      <FloatingList
+        elementsRef={submenuElementsRef}
+        labelsRef={submenuLabelsRef}
+      >
+        <DropdownMenu
+          ref={submenuRefs.setFloating}
+          className={inline ? 'mds-dropdown-menu--inline' : undefined}
+          dir={inline ? undefined : submenuDirection}
+          style={inline ? undefined : submenuFloatingStyles}
+          aria-labelledby={labelId}
+          {...getFloatingProps({
+            // Left Arrow (LTR) / Right Arrow (RTL) closes the submenu and
+            // returns focus to the expandable row via FloatingFocusManager.
+            // A portaled submenu won't inherit the app-level dir attribute, so
+            // read direction from the reference (button) element instead.
+            onKeyDown(e: React.KeyboardEvent) {
+              const refEl = submenuContext.refs.domReference
+                .current as HTMLElement | null;
+              const isRtl =
+                getComputedStyle(refEl ?? (e.currentTarget as HTMLElement))
+                  .direction === 'rtl';
+              const closeKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
+              if (e.key === closeKey) {
+                e.preventDefault();
+                e.stopPropagation();
+                setOpen(false);
+              }
+            },
+          })}
+        >
+          {children}
+        </DropdownMenu>
+      </FloatingList>
+    </FloatingFocusManager>
+  );
+
   return (
     // Re-provide the context with this expandable's own getItemProps and
     // activeIndex so nested items participate in the submenu's list navigation
@@ -247,53 +294,7 @@ export const DropdownItemExpandable = forwardRef<
           />
         )}
       </button>
-      {isOpen &&
-        createPortal(
-          /* guards={false}: same reason as the parent Dropdown — no focus trapping
-             needed in modal={false} mode; guards cause aria-hidden-focus violations. */
-          <FloatingFocusManager
-            context={submenuContext}
-            modal={false}
-            guards={false}
-          >
-            <FloatingList
-              elementsRef={submenuElementsRef}
-              labelsRef={submenuLabelsRef}
-            >
-              <DropdownMenu
-                ref={submenuRefs.setFloating}
-                dir={submenuDirection}
-                style={submenuFloatingStyles}
-                aria-labelledby={labelId}
-                {...getFloatingProps({
-                  // Left Arrow (LTR) / Right Arrow (RTL) closes the submenu and
-                  // returns focus to the expandable row via FloatingFocusManager.
-                  // The submenu is portaled to document.body so e.currentTarget
-                  // won't inherit the app-level dir attribute. Read direction from
-                  // the reference (button) element instead, which is in the correct
-                  // DOM context (e.g. inside a dir="rtl" wrapper).
-                  onKeyDown(e: React.KeyboardEvent) {
-                    const refEl = submenuContext.refs.domReference
-                      .current as HTMLElement | null;
-                    const isRtl =
-                      getComputedStyle(
-                        refEl ?? (e.currentTarget as HTMLElement),
-                      ).direction === 'rtl';
-                    const closeKey = isRtl ? 'ArrowRight' : 'ArrowLeft';
-                    if (e.key === closeKey) {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      setOpen(false);
-                    }
-                  },
-                })}
-              >
-                {children}
-              </DropdownMenu>
-            </FloatingList>
-          </FloatingFocusManager>,
-          document.body,
-        )}
+      {inline || !submenu ? submenu : createPortal(submenu, document.body)}
     </DropdownContext.Provider>
   );
 });

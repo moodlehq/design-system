@@ -156,6 +156,19 @@ export interface DropdownProps extends HTMLAttributes<HTMLDivElement> {
   /** When true, the menu panel grows to be at least as wide as the trigger.
    *  Useful when the trigger label is wider than the default 217px minimum. */
   matchTriggerWidth?: boolean;
+  /**
+   * Whether the menu is rendered in a portal under `document.body`. Set to
+   * false when the menu must stay inside its container, for example so that
+   * delegated scripts or styles scoped to an ancestor still reach the items.
+   * An inline menu can be clipped by an ancestor's `overflow`.
+   * @default true
+   */
+  portal?: boolean;
+  /**
+   * Keeps the menu and its items in the DOM, hidden, while closed.
+   * @default false
+   */
+  keepMounted?: boolean;
   /** Menu content (Dropdown item components). */
   children?: ReactNode;
 }
@@ -180,6 +193,8 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       placement = 'bottom-start',
       allowPlacementFlip = true,
       matchTriggerWidth = false,
+      portal = true,
+      keepMounted = false,
       className,
       children,
       ...props
@@ -305,35 +320,38 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(
       />
     );
 
+    // modal={false}: the menu is not a dialog — focus can leave via Tab.
+    // guards={false}: focus-sentinel spans are not needed since modal={false}
+    // does not trap focus; without this, Floating UI renders aria-hidden
+    // focusable spans that axe-core flags as aria-hidden-focus violations.
+    const menu = (open || keepMounted) && (
+      <FloatingFocusManager
+        context={context}
+        disabled={!open}
+        modal={false}
+        guards={false}
+      >
+        <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
+          <DropdownMenu
+            ref={setFloating}
+            // A portaled menu needs the trigger's direction; an inline one inherits it.
+            dir={portal ? menuDirection : undefined}
+            style={floatingStyles}
+            hidden={!open}
+            aria-labelledby={triggerId}
+            {...getFloatingProps()}
+          >
+            {children}
+          </DropdownMenu>
+        </FloatingList>
+      </FloatingFocusManager>
+    );
+
     return (
       <DropdownContext.Provider value={{ getItemProps, activeIndex }}>
         <div ref={ref} className={classes.join(' ')} {...props}>
           {renderedTrigger}
-          {open && (
-            <FloatingPortal>
-              {/* modal={false}: the menu is not a dialog — focus can leave via Tab.
-                  guards={false}: focus-sentinel spans are not needed since modal={false}
-                  does not trap focus; without this, Floating UI renders aria-hidden
-                  focusable spans that axe-core flags as aria-hidden-focus violations. */}
-              <FloatingFocusManager
-                context={context}
-                modal={false}
-                guards={false}
-              >
-                <FloatingList elementsRef={elementsRef} labelsRef={labelsRef}>
-                  <DropdownMenu
-                    ref={setFloating}
-                    dir={menuDirection}
-                    style={floatingStyles}
-                    aria-labelledby={triggerId}
-                    {...getFloatingProps()}
-                  >
-                    {children}
-                  </DropdownMenu>
-                </FloatingList>
-              </FloatingFocusManager>
-            </FloatingPortal>
-          )}
+          {portal && menu ? <FloatingPortal>{menu}</FloatingPortal> : menu}
         </div>
       </DropdownContext.Provider>
     );

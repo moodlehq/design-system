@@ -520,3 +520,26 @@ export const MatchTriggerWidth: Story = {
     }
   },
 };
+
+/** `portal={false}` keeps the menu inside its container, and an `inline`
+ *  expandable opens its submenu in place. */
+export const Inline: Story = {
+  parameters: showcaseParameters,
+  render: () => (
+    <Dropdown label="Label" portal={false}>
+      <DropdownItemAction label="Action item" />
+      <DropdownItemExpandable label="More options" inline>
+        <DropdownItemAction label="Sub item" />
+      </DropdownItemExpandable>
+    </Dropdown>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(canvas.getByRole('button', { name: 'Label' }));
+    await userEvent.click(
+      await canvas.findByRole('menuitem', { name: 'More options' }),
+    );
+    await expect(
+      await canvas.findByRole('menuitem', { name: 'Sub item' }),
+    ).toBeVisible();
+  },
+};

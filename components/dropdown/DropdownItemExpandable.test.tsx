@@ -1,6 +1,7 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { DropdownMenu } from './Dropdown.js';
 import { DropdownItemAction } from './DropdownItemAction.js';
 import { DropdownItemExpandable } from './DropdownItemExpandable.js';
 
@@ -74,5 +75,50 @@ describe('DropdownItemExpandable: Unit Test', () => {
     await user.click(item);
     // Still no expanded state after click.
     expect(item).not.toHaveAttribute('aria-expanded');
+  });
+});
+
+describe('DropdownItemExpandable: inline', () => {
+  const renderInline = () =>
+    render(
+      <DropdownMenu aria-label="Parent">
+        <DropdownItemExpandable label="More options" inline>
+          <DropdownItemAction label="Child" />
+        </DropdownItemExpandable>
+      </DropdownMenu>,
+    );
+
+  it('renders the submenu inside the parent menu', async () => {
+    const user = userEvent.setup();
+    renderInline();
+    await user.click(screen.getByRole('menuitem', { name: 'More options' }));
+    const submenu = screen.getByRole('menu', { name: 'More options' });
+    expect(screen.getByRole('menu', { name: 'Parent' })).toContainElement(
+      submenu,
+    );
+    expect(submenu).toHaveClass('mds-dropdown-menu--inline');
+    expect(submenu).not.toHaveAttribute('style');
+  });
+
+  it('opens with ArrowRight and closes with ArrowLeft, returning focus', async () => {
+    const user = userEvent.setup();
+    renderInline();
+    const row = screen.getByRole('menuitem', { name: 'More options' });
+    row.focus();
+    await user.keyboard('{ArrowRight}');
+    // Same as the floating submenu: focus lands on the panel, arrows then move
+    // through its items.
+    await waitFor(() =>
+      expect(screen.getByRole('menu', { name: 'More options' })).toHaveFocus(),
+    );
+    await user.keyboard('{ArrowDown}');
+    await waitFor(() =>
+      expect(screen.getByRole('menuitem', { name: 'Child' })).toHaveFocus(),
+    );
+    await user.keyboard('{ArrowLeft}');
+    expect(
+      screen.queryByRole('menu', { name: 'More options' }),
+    ).not.toBeInTheDocument();
+    await waitFor(() => expect(row).toHaveFocus());
   });
 });
